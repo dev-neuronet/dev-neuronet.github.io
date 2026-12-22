@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Vision for Nutrition | Debasis Pani</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="logo" href="index.html">DP.</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#about">About</a>
+            <a href="https://github.com/dev-neuronet">GitHub</a>
+        </div>
+    </nav>
+
+    <main class="case-study">
+
+        <!-- Project introduction -->
+        <section class="case-intro">
+
+            <a href="index.html#projects">← All projects</a>
+
+            <p class="eyebrow">DEEP LEARNING · COMPUTER VISION</p>
+
+            <h1>Estimating Meal Nutrition from Food Photos</h1>
+
+            <p>
+                Can a deep learning model estimate the nutritional
+                content of a meal using only a photograph?
+            </p>
+
+            <p>
+                University of Denver | Deep Learning Final Project | 2026
+            </p>
+
+        </section>
+
+
+        <!-- Key results -->
+        <section class="achievements">
+
+            <div class="stat">
+                <h2>3,262</h2>
+                <p>Food images</p>
+            </div>
+
+            <div class="stat">
+                <h2>70.06</h2>
+                <p>Calorie MAE in kcal</p>
+            </div>
+
+            <div class="stat">
+                <h2>58.4%</h2>
+                <p>Lower calorie MAE than the mean baseline</p>
+            </div>
+
+        </section>
+
+
+        <!-- Motivation -->
+        <section>
+
+            <h2>Project Motivation</h2>
+
+            <p>
+                Tracking nutrition manually can be time-consuming.
+                I wanted to explore whether computer vision could
+                simplify this process by estimating calories,
+                protein, carbohydrates and fat from a food image.
+            </p>
+
+        </section>
+
+
+        <!-- Dataset -->
+        <section>
+
+            <h2>Dataset and Preparation</h2>
+
+            <p>
+                The project used 3,262 overhead RGB food images
+                from the Nutrition5k research dataset.
+            </p>
+
+            <ul>
+                <li>Training images: 2,279</li>
+                <li>Validation images: 476</li>
+                <li>Test images: 507</li>
+                <li>Image dimensions: 224 x 224 pixels</li>
+                <li>Four continuous nutrition prediction targets</li>
+            </ul>
+
+            <p>
+                Related images were grouped by collection day
+                when creating the training and validation sets
+                to reduce the risk of data leakage.
+            </p>
+
+        </section>
+
+
+        <!-- Methodology -->
+        <section>
+
+            <h2>Model Development</h2>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <h3>Baseline</h3>
+                    <p>
+                        Predicted average nutrition values
+                        calculated from the training data.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Custom CNNs</h3>
+                    <p>
+                        Developed two convolutional neural
+                        networks from scratch.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Transfer Learning</h3>
+                    <p>
+                        Evaluated frozen and partially fine-tuned
+                        EfficientNetB0 and MobileNetV2 models.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Results -->
+        <section>
+
+            <h2>Model Performance</h2>
+
+            <p>
+                Calorie Mean Absolute Error on the
+                same 507 test images:
+            </p>
+
+            <table class="results-table">
+
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>MAE (kcal)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Mean baseline</td>
+                        <td>168.41</td>
+                    </tr>
+
+                    <tr>
+                        <td>CNN 1</td>
+                        <td>79.83</td>
+                    </tr>
+
+                    <tr>
+                        <td>CNN 2</td>
+                        <td>79.19</td>
+                    </tr>
+
+                    <tr>
+                        <td>MobileNetV2 frozen</td>
+                        <td>90.24</td>
+                    </tr>
+
+                    <tr>
+                        <td>MobileNetV2 fine-tuned</td>
+                        <td>90.23</td>
+                    </tr>
+
+                    <tr>
+                        <td>EfficientNetB0 frozen</td>
+                        <td>78.03</td>
+                    </tr>
+
+                    <tr>
+                        <td>EfficientNetB0 fine-tuned</td>
+                        <td>70.06</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <p>
+                Fine-tuned EfficientNetB0 was selected based
+                on validation performance and achieved the
+                lowest test error across all four nutrition targets.
+            </p>
+
+        </section>
+
+
+        <!-- Limitations -->
+        <section>
+
+            <h2>Limitations and Future Improvements</h2>
+
+            <ul>
+                <li>Food quantity cannot be reliably determined from a single image.</li>
+                <li>Hidden ingredients and cooking oils may affect predictions.</li>
+                <li>The training images primarily represent cafeteria meals.</li>
+                <li>Further testing on diverse cuisines and measured portions is needed.</li>
+            </ul>
+
+            <p>
+                Future development will focus on improving
+                generalization and deploying the model as
+                an interactive application.
+            </p>
+
+        </section>
+
+
+        <!-- Technologies -->
+        <section>
+
+            <h2>Technologies Used</h2>
+
+            <p>
+                Python · TensorFlow · Keras · NumPy · Pandas ·
+                Matplotlib · EfficientNetB0 · MobileNetV2 · Google Colab
+            </p>
+
+            <a href="https://github.com/google-research-datasets/Nutrition5k">
+                Original Nutrition5k dataset
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Debasis Pani | Denver, Colorado</p>
+        <a href="https://github.com/dev-neuronet">GitHub</a>
+    </footer>
+
+</body>
+</html>
