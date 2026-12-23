@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             <a href="index.html">Home</a>
             <a href="projects.html">Projects</a>
+            <a href="lab.html">Lab</a>
             <a href="experience.html">Experience</a>
             <a href="skills.html">Skills</a>
             <a href="about.html">About</a>
