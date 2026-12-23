@@ -508,3 +508,84 @@ footer {
         padding: 12px;
     }
 }
+
+/* Model performance visualization */
+
+.model-chart {
+    background: #131e30;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.model-chart h3 {
+    font-size: 24px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.chart-description {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.chart-row {
+    margin-bottom: 22px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.chart-track {
+    width: 100%;
+    height: 14px;
+    background: #273449;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    background: #93c5fd;
+    border-radius: 4px;
+}
+
+.best-model .chart-fill {
+    background: #34d399;
+}
+
+.best-model .chart-label {
+    color: #6ee7b7;
+    font-weight: bold;
+}
+
+.chart-summary {
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    margin-top: 30px;
+}
+
+.chart-summary strong {
+    display: block;
+    color: #6ee7b7;
+    font-size: 40px;
+}
+
+.chart-summary p {
+    color: #cbd5e1;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .model-chart {
+        padding: 20px;
+    }
+}
