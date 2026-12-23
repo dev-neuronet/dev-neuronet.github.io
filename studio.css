@@ -640,3 +640,285 @@ body.studio-page {
     }
 
 }
+
+
+/* =========================================
+   FEATURED WORK — FLAGSHIP PROJECT LAYOUT
+   ========================================= */
+
+#work {
+    scroll-margin-top: 100px;
+    padding-top: 40px;
+}
+
+#featured-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* Flagship inventory intelligence project */
+
+#featured-projects
+.studio-project[data-project="inventory-intelligence"] {
+
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.12fr);
+
+    grid-template-areas: "content visual";
+
+    border-radius: 18px;
+
+    border: 1px solid #cbd4e2;
+
+    background: var(--surface);
+
+}
+
+
+/* Flagship content */
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-content {
+
+    grid-area: content;
+
+    padding: clamp(28px, 3.5vw, 48px);
+
+    justify-content: center;
+
+}
+
+#featured-projects
+[data-project="inventory-intelligence"] h3 {
+
+    font-size: clamp(28px, 3vw, 42px);
+
+    letter-spacing: -0.045em;
+
+    line-height: 1.12;
+
+    margin-bottom: 18px;
+
+}
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-highlight {
+
+    color: var(--accent);
+
+    font-size: 17px;
+
+    padding-left: 14px;
+
+    border-left: 3px solid var(--accent);
+
+}
+
+
+/* Flagship visualization */
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-figure {
+
+    grid-area: visual;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    background: var(--midnight);
+
+    margin: 0;
+
+    min-width: 0;
+
+}
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-media {
+
+    aspect-ratio: auto;
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 270px;
+
+    padding: 22px;
+
+}
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-media img {
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+#featured-projects
+[data-project="inventory-intelligence"]
+figcaption {
+
+    color: #a7b9d2;
+
+    background: var(--midnight);
+
+    border-top: 1px solid var(--panel-line);
+
+}
+
+
+/* Supporting case studies */
+
+#featured-projects
+.studio-project:not([data-project="inventory-intelligence"])
+.studio-project-content {
+
+    padding: 24px;
+
+}
+
+#featured-projects
+.studio-project:not([data-project="inventory-intelligence"]) h3 {
+
+    font-size: clamp(21px, 1.8vw, 26px);
+
+    letter-spacing: -0.035em;
+
+}
+
+#featured-projects
+.studio-project:not([data-project="inventory-intelligence"])
+.studio-project-media {
+
+    aspect-ratio: 16 / 10;
+
+    min-height: 260px;
+
+}
+
+#featured-projects
+.studio-project:not([data-project="inventory-intelligence"])
+.studio-project-figure figcaption {
+
+    min-height: 58px;
+
+    font-size: 11px;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+
+/* More compact project technology labels */
+
+#featured-projects .studio-tech {
+
+    gap: 6px;
+
+}
+
+#featured-projects .studio-tech span {
+
+    font-size: 10px;
+
+    padding: 5px 8px;
+
+}
+
+
+/* Supporting project actions */
+
+#featured-projects .hero-actions {
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+/* Tablet adjustments */
+
+@media (max-width: 1100px) {
+
+    #featured-projects {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+
+    #featured-projects {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #featured-projects
+    .studio-project[data-project="inventory-intelligence"] {
+
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "visual"
+            "content";
+
+    }
+
+    #featured-projects
+    [data-project="inventory-intelligence"]
+    .studio-project-media {
+
+        min-height: 0;
+
+        padding: 16px;
+
+    }
+
+    #featured-projects
+    [data-project="inventory-intelligence"]
+    .studio-project-content {
+
+        padding: 24px;
+
+    }
+
+    #featured-projects
+    .studio-project:not([data-project="inventory-intelligence"])
+    .studio-project-media {
+
+        min-height: 260px;
+
+    }
+
+}
