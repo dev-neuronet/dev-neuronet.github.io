@@ -154,107 +154,91 @@
                 same 507 test images:
             </p>
 
-            <table class="results-table">
+            
+<div class="model-chart">
 
-                <thead>
-                    <tr>
-                        <th>Model</th>
-                        <th>MAE (kcal)</th>
-                    </tr>
-                </thead>
+    <h3>Calorie Prediction Error</h3>
 
-                <tbody>
-                    <tr>
-                        <td>Mean baseline</td>
-                        <td>168.41</td>
-                    </tr>
+    <p class="chart-description">
+        Test MAE (kcal) · Lower is better · Scale: 0–180 kcal
+    </p>
 
-                    <tr>
-                        <td>CNN 1</td>
-                        <td>79.83</td>
-                    </tr>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>Mean baseline</span>
+            <span>168.41</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 93.56%;"></div>
+        </div>
+    </div>
 
-                    <tr>
-                        <td>CNN 2</td>
-                        <td>79.19</td>
-                    </tr>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>CNN 1</span>
+            <span>79.83</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 44.35%;"></div>
+        </div>
+    </div>
 
-                    <tr>
-                        <td>MobileNetV2 frozen</td>
-                        <td>90.24</td>
-                    </tr>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>CNN 2</span>
+            <span>79.19</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 43.99%;"></div>
+        </div>
+    </div>
 
-                    <tr>
-                        <td>MobileNetV2 fine-tuned</td>
-                        <td>90.23</td>
-                    </tr>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>MobileNetV2 frozen</span>
+            <span>90.24</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 50.13%;"></div>
+        </div>
+    </div>
 
-                    <tr>
-                        <td>EfficientNetB0 frozen</td>
-                        <td>78.03</td>
-                    </tr>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>MobileNetV2 fine-tuned</span>
+            <span>90.23</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 50.13%;"></div>
+        </div>
+    </div>
 
-                    <tr>
-                        <td>EfficientNetB0 fine-tuned</td>
-                        <td>70.06</td>
-                    </tr>
-                </tbody>
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>EfficientNetB0 frozen</span>
+            <span>78.03</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 43.35%;"></div>
+        </div>
+    </div>
 
-            </table>
+    <div class="chart-row best-model">
+        <div class="chart-label">
+            <span>EfficientNetB0 fine-tuned</span>
+            <span>70.06</span>
+        </div>
+        <div class="chart-track" aria-hidden="true">
+            <div class="chart-fill" style="width: 38.92%;"></div>
+        </div>
+    </div>
 
-            <p>
-                Fine-tuned EfficientNetB0 was selected based
-                on validation performance and achieved the
-                lowest test error across all four nutrition targets.
-            </p>
+    <div class="chart-summary">
+        <strong>58.4%</strong>
+        <p>
+            Reduction in calorie prediction error
+            compared with the mean baseline.
+        </p>
+    </div>
 
-        </section>
-
-
-        <!-- Limitations -->
-        <section>
-
-            <h2>Limitations and Future Improvements</h2>
-
-            <ul>
-                <li>Food quantity cannot be reliably determined from a single image.</li>
-                <li>Hidden ingredients and cooking oils may affect predictions.</li>
-                <li>The training images primarily represent cafeteria meals.</li>
-                <li>Further testing on diverse cuisines and measured portions is needed.</li>
-            </ul>
-
-            <p>
-                Future development will focus on improving
-                generalization and deploying the model as
-                an interactive application.
-            </p>
-
-        </section>
-
-
-        <!-- Technologies -->
-        <section>
-
-            <h2>Technologies Used</h2>
-
-            <p>
-                Python · TensorFlow · Keras · NumPy · Pandas ·
-                Matplotlib · EfficientNetB0 · MobileNetV2 · Google Colab
-            </p>
-
-            <a href="https://github.com/google-research-datasets/Nutrition5k">
-                Original Nutrition5k dataset
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-        <p>Debasis Pani | Denver, Colorado</p>
-        <a href="https://github.com/dev-neuronet">GitHub</a>
-    </footer>
-
-</body>
-</html>
+</div>
