@@ -742,3 +742,120 @@ footer {
     }
 
 }
+/* ===================================
+   PROFESSIONAL DESIGN REFINEMENTS
+=================================== */
+
+/* Page spacing */
+
+.case-study .case-intro {
+    padding: 34px 0 28px;
+}
+
+.case-study .case-intro h1 {
+    margin: 0 0 16px;
+    letter-spacing: -1.5px;
+}
+
+.case-study .case-intro p {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.case-study section {
+    padding: 32px 0;
+}
+
+.case-study section > h2 {
+    margin: 0 0 24px;
+}
+
+
+/* Project cards */
+
+.project-card {
+    border-radius: 14px;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+
+    .project-card:hover {
+        transform: translateY(-4px);
+        border-color: #60a5fa;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+}
+
+.project-card h3 {
+    margin: 0 0 14px;
+    line-height: 1.35;
+}
+
+.project-card p {
+    margin: 0 0 14px;
+}
+
+.project-card .category {
+    margin: 0 0 12px;
+}
+
+.project-card p.tech-stack {
+    margin: 10px 0 0;
+    padding-top: 14px;
+}
+
+.project-card > .case-link {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+
+/* Achievement highlights */
+
+.project-card p.project-award,
+.experience-item p.award-note {
+    color: #6ee7b7;
+    font-weight: 600;
+}
+
+
+/* Mobile refinement */
+
+@media (max-width: 700px) {
+
+    .case-study .case-intro {
+        padding: 24px 0;
+    }
+
+    .case-study .case-intro h1 {
+        font-size: clamp(30px, 7vw, 44px);
+    }
+
+    .case-study section {
+        padding: 24px 0;
+    }
+
+    .project-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card {
+        transition: none;
+    }
+
+    .project-card:hover {
+        transform: none;
+    }
+
+}
