@@ -955,3 +955,46 @@ footer {
     margin-bottom: 20px;
 
 }
+/* Research Workflow Preview */
+
+.project-preview.research-preview {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 12px;
+
+    color: #93c5fd;
+
+}
+
+.research-node {
+
+    background: #1e293b;
+
+    border: 1px solid #475569;
+
+    border-radius: 6px;
+
+    padding: 7px 12px;
+
+    width: 90%;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    font-size: clamp(10px, 1vw, 14px);
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+}
