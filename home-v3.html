@@ -146,163 +146,284 @@
                 </div>
 
 
-                <!-- Real model evaluation -->
+               
+<!-- Interactive model evaluation -->
 
-                <aside class="engineering-panel"
-                       aria-label="Deep learning model evaluation">
+<aside class="engineering-panel"
+       aria-label="Interactive deep learning model evaluation">
 
-                    <div class="panel-heading">
+    <div class="panel-heading">
 
-                        <div>
+        <div>
 
-                            <div class="panel-label">
-                                Selected experiment
-                            </div>
+            <div class="panel-label">
+                Deep learning · Held-out test results
+            </div>
 
-                            <h3>
-                                Deep Learning Model Evaluation
-                            </h3>
+            <h3>
+                Model Performance Explorer
+            </h3>
 
-                        </div>
+        </div>
 
-                        <span class="panel-status">
-                            ● Completed
-                        </span>
+    </div>
 
-                    </div>
 
+    <!-- Model selector -->
 
-                    <p class="panel-label">
-                        Calorie prediction · Test MAE in kcal
-                        · Lower is better
-                    </p>
+    <div style="margin-top: 24px;">
 
+        <label class="panel-label"
+               for="model-select">
 
-                    <div class="model-chart">
+            Select a trained model
 
-                        <div>
+        </label>
 
-                            <div class="model-label">
+        <select id="model-select"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin-top: 9px;
+                    background: #111f33;
+                    color: #ffffff;
+                    border: 1px solid #40536d;
+                    border-radius: 6px;
+                    font: inherit;
+                    font-size: 14px;
+                ">
 
-                                <span>Mean baseline</span>
+            <option value="79.83">
+                Custom CNN 1
+            </option>
 
-                                <span class="model-value">
-                                    168.41
-                                </span>
+            <option value="79.19">
+                Custom CNN 2
+            </option>
 
-                            </div>
+            <option value="90.24">
+                MobileNetV2 frozen
+            </option>
 
-                            <div class="model-track">
+            <option value="90.23">
+                MobileNetV2 fine-tuned
+            </option>
 
-                                <div class="model-fill"
-                                     style="width: 93.56%">
+            <option value="78.03">
+                EfficientNetB0 frozen
+            </option>
 
-                                </div>
+            <option value="70.06" selected>
+                EfficientNetB0 fine-tuned
+            </option>
 
-                            </div>
+        </select>
 
-                        </div>
+    </div>
 
 
-                        <div>
+    <!-- Evaluation chart -->
 
-                            <div class="model-label">
+    <div class="model-chart">
 
-                                <span>Custom CNN 1</span>
+        <div>
 
-                                <span class="model-value">
-                                    79.83
-                                </span>
+            <div class="model-label">
 
-                            </div>
+                <span>Mean baseline</span>
 
-                            <div class="model-track">
+                <span class="model-value">
+                    168.41 kcal
+                </span>
 
-                                <div class="model-fill"
-                                     style="width: 44.35%">
+            </div>
 
-                                </div>
+            <div class="model-track">
 
-                            </div>
+                <div class="model-fill"
+                     style="width: 93.56%">
 
-                        </div>
+                </div>
 
+            </div>
 
-                        <div>
+        </div>
 
-                            <div class="model-label">
 
-                                <span>MobileNetV2 fine-tuned</span>
+        <div>
 
-                                <span class="model-value">
-                                    90.23
-                                </span>
+            <div class="model-label">
 
-                            </div>
+                <span id="selected-model-name">
+                    EfficientNetB0 fine-tuned
+                </span>
 
-                            <div class="model-track">
+                <span class="model-value"
+                      id="selected-model-value">
 
-                                <div class="model-fill"
-                                     style="width: 50.13%">
+                    70.06 kcal
 
-                                </div>
+                </span>
 
-                            </div>
+            </div>
 
-                        </div>
+            <div class="model-track">
 
+                <div class="model-fill best"
+                     id="selected-model-bar"
+                     style="
+                        width: 38.92%;
+                        transition: width 300ms ease;
+                     ">
 
-                        <div>
+                </div>
 
-                            <div class="model-label">
+            </div>
 
-                                <span>EfficientNetB0 fine-tuned</span>
+        </div>
 
-                                <span class="model-value">
-                                    70.06
-                                </span>
+    </div>
 
-                            </div>
 
-                            <div class="model-track">
+    <div class="panel-label">
 
-                                <div class="model-fill best"
-                                     style="width: 38.92%">
+        Test MAE · Scale: 0–180 kcal
+        · Lower is better
 
-                                </div>
+    </div>
 
-                            </div>
 
-                        </div>
+    <!-- Dynamic evaluation results -->
 
-                    </div>
+    <div class="panel-result"
+         style="margin-top: 24px;"
+         aria-live="polite">
 
+        <div class="panel-result-number"
+             id="model-improvement">
 
-                    <div class="panel-result">
+            58.4%
 
-                        <div class="panel-result-number">
-                            58.4%
-                        </div>
+        </div>
 
-                        <div class="panel-result-description">
-                            Reduction in test calorie prediction MAE
-                            compared with the mean baseline.
-                        </div>
+        <div class="panel-result-description">
 
-                    </div>
+            Reduction in test calorie prediction MAE
+            compared with the mean baseline.
 
-                    <p>
+        </div>
 
-                        <a href="nutrition.html"
-                           style="color: #89b4f5; font-size: 13px;">
+        <div style="margin-top: 18px;">
 
-                            Explore the full experiment →
+            <span id="absolute-improvement"
+                  style="
+                    color: #ffffff;
+                    font-family: monospace;
+                    font-size: 22px;
+                    font-weight: 600;
+                  ">
 
-                        </a>
+                98.35 kcal
 
-                    </p>
+            </span>
 
-                </aside>
+            <div class="panel-result-description">
+
+                Absolute reduction in test MAE
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <p>
+
+        <a href="nutrition.html"
+           style="color: #89b4f5; font-size: 13px;">
+
+            View methodology and full results →
+
+        </a>
+
+    </p>
+
+</aside>
+
+
+<!-- Model evaluation logic -->
+
+<script>
+
+    const modelSelect = document.getElementById(
+        "model-select"
+    );
+
+    const baselineMAE = 168.41;
+
+    const chartMaximum = 180;
+
+
+    function updateModelEvaluation() {
+
+        const selectedMAE = Number(modelSelect.value);
+
+        const selectedName =
+            modelSelect.options[
+                modelSelect.selectedIndex
+            ].text;
+
+
+        const absoluteReduction =
+            baselineMAE - selectedMAE;
+
+
+        const percentageReduction =
+            (absoluteReduction / baselineMAE) * 100;
+
+
+        document.getElementById(
+            "selected-model-name"
+        ).textContent = selectedName;
+
+
+        document.getElementById(
+            "selected-model-value"
+        ).textContent =
+            selectedMAE.toFixed(2) + " kcal";
+
+
+        document.getElementById(
+            "selected-model-bar"
+        ).style.width =
+            (selectedMAE / chartMaximum * 100) + "%";
+
+
+        document.getElementById(
+            "model-improvement"
+        ).textContent =
+            percentageReduction.toFixed(1) + "%";
+
+
+        document.getElementById(
+            "absolute-improvement"
+        ).textContent =
+            absoluteReduction.toFixed(2) + " kcal";
+
+    }
+
+
+    modelSelect.addEventListener(
+        "change",
+        updateModelEvaluation
+    );
+
+
+    updateModelEvaluation();
+
+</script>
+
 
             </div>
 
