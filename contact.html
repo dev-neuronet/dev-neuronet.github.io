@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Resume | Debasis Pani</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-email {
+            overflow-wrap: anywhere;
+        }
+
+        .contact-location {
+            color: #93c5fd;
+            margin-bottom: 30px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: #131e30;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .contact-card h2 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .contact-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="case-study">
+
+    <a class="case-link" href="index.html">
+        ← Back to portfolio
+    </a>
+
+    <header class="case-intro">
+
+        <h1>Let's Connect</h1>
+
+        <p class="contact-location">
+            Denver, Colorado, United States
+        </p>
+
+        <p>
+            I'm interested in opportunities in data science,
+            applied artificial intelligence, machine learning
+            engineering and analytics.
+        </p>
+
+        <p>
+            I'm always happy to connect with professionals,
+            researchers and teams working on interesting
+            problems through data and technology.
+        </p>
+
+    </header>
+
+    <div class="contact-grid">
+
+        <!-- Email -->
+
+        <article class="contact-card">
+
+            <h2>Email</h2>
+
+            <p>
+                For professional opportunities, project discussions
+                or collaboration, feel free to reach out.
+            </p>
+
+            <p class="contact-email">
+                debasis.pani@du.edu
+            </p>
+
+            <a class="case-link"
+               href="mailto:debasis.pani@du.edu">
+                Send an email →
+            </a>
+
+        </article>
+
+
+        <!-- Resume -->
+
+        <article class="contact-card">
+
+            <h2>Résumé</h2>
+
+            <p>
+                Explore my professional experience,
+                educational background, technical skills
+                and selected projects.
+            </p>
+
+            <a class="case-link"
+               href="mailto:debasis.pani@du.edu?subject=Resume%20Request">
+                Request résumé →
+            </a>
+
+            <!--
+            When the updated resume.pdf is uploaded
+            to the assets folder, replace the link above
+            with a download link to assets/resume.pdf.
+            -->
+
+        </article>
+
+
+        <!-- GitHub -->
+
+        <article class="contact-card">
+
+            <h2>GitHub</h2>
+
+            <p>
+                Explore my technical projects,
+                code repositories and ongoing experiments.
+            </p>
+
+            <a class="case-link"
+               href="https://github.com/dev-neuronet"
+               target="_blank"
+               rel="noopener noreferrer">
+                View GitHub profile →
+            </a>
+
+        </article>
+
+
+        <!-- Professional Experience -->
+
+        <article class="contact-card">
+
+            <h2>Professional Background</h2>
+
+            <p>
+                Learn more about my experience across
+                telecommunications, technology operations,
+                data science and applied AI.
+            </p>
+
+            <a class="case-link" href="experience.html">
+                Explore my experience →
+            </a>
+
+        </article>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
