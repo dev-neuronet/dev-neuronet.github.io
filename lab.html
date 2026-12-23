@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Lab | Debasis Pani</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="navigation.js" defer></script>
+
+    <style>
+
+        .lab-projects {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lab-preview {
+            background: #0b1220;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lab-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 120px;
+        }
+
+        .mini-bar {
+            flex: 1;
+            background: #93c5fd;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .mini-bar.predicted {
+            background: #34d399;
+        }
+
+        .mini-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .mini-kpi {
+            background: #131e30;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .mini-kpi strong {
+            display: block;
+            color: #93c5fd;
+            font-size: 22px;
+        }
+
+        .mini-kpi span {
+            color: #cbd5e1;
+            font-size: 11px;
+        }
+
+        .mini-track {
+            background: #263346;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .mini-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 700px) {
+
+            .lab-projects {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="case-study">
+
+    <header class="case-intro">
+
+        <h1>Interactive Lab</h1>
+
+        <p>
+            Experiment with forecasting methods, explore
+            analytical dashboards and interact with simplified
+            implementations of data science concepts.
+        </p>
+
+    </header>
+
+
+    <div class="project-grid lab-projects">
+
+        <!-- Forecasting Lab -->
+
+        <article class="project-card">
+
+            <div class="lab-preview" aria-hidden="true">
+
+                <div class="mini-chart">
+
+                    <div class="mini-bar" style="height: 25%"></div>
+                    <div class="mini-bar" style="height: 40%"></div>
+                    <div class="mini-bar" style="height: 70%"></div>
+                    <div class="mini-bar" style="height: 95%"></div>
+                    <div class="mini-bar" style="height: 75%"></div>
+                    <div class="mini-bar" style="height: 45%"></div>
+                    <div class="mini-bar" style="height: 30%"></div>
+                    <div class="mini-bar" style="height: 55%"></div>
+                    <div class="mini-bar predicted" style="height: 80%"></div>
+                    <div class="mini-bar predicted" style="height: 95%"></div>
+                    <div class="mini-bar predicted" style="height: 65%"></div>
+                    <div class="mini-bar predicted" style="height: 40%"></div>
+
+                </div>
+
+            </div>
+
+            <p class="category">PREDICTIVE ANALYTICS</p>
+
+            <h3>Demand Forecasting Lab</h3>
+
+            <p>
+                Compare three forecasting methods across stable,
+                seasonal and intermittent demand. Explore model
+                selection, rolling validation and forecast generation
+                using synthetic data.
+            </p>
+
+            <p class="tech-stack">
+                Time Series · RMSE · Model Evaluation
+            </p>
+
+            <div class="lab-links">
+
+                <a class="case-link" href="forecast-demo.html">
+                    Launch demo →
+                </a>
+
+                <a class="case-link" href="forecasting.html">
+                    Read case study →
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Analytics Lab -->
+
+        <article class="project-card">
+
+            <div class="lab-preview" aria-hidden="true">
+
+                <div class="mini-dashboard">
+
+                    <div class="mini-kpi">
+
+                        <strong>240</strong>
+
+                        <span>Responses</span>
+
+                    </div>
+
+                    <div class="mini-kpi">
+
+                        <strong>4.1</strong>
+
+                        <span>Satisfaction</span>
+
+                    </div>
+
+                    <div class="mini-kpi">
+
+                        <strong>+42</strong>
+
+                        <span>NPS</span>
+
+                    </div>
+
+                </div>
+
+                <div class="mini-track">
+
+                    <div class="mini-fill"
+                         style="width: 70%; background: #34d399;">
+                    </div>
+
+                </div>
+
+                <div class="mini-track">
+
+                    <div class="mini-fill"
+                         style="width: 45%; background: #93c5fd;">
+                    </div>
+
+                </div>
+
+                <div class="mini-track">
+
+                    <div class="mini-fill"
+                         style="width: 20%; background: #f87171;">
+                    </div>
+
+                </div>
+
+                <p style="font-size: 11px; margin-bottom: 0;">
+                    Illustrative fictional dashboard preview
+                </p>
+
+            </div>
+
+            <p class="category">BUSINESS INTELLIGENCE</p>
+
+            <h3>Career Services Analytics Lab</h3>
+
+            <p>
+                Filter synthetic survey records, explore
+                satisfaction ratings, calculate Net Promoter
+                Score and investigate response patterns.
+            </p>
+
+            <p class="tech-stack">
+                KPI Analytics · Data Visualization · JavaScript
+            </p>
+
+            <div class="lab-links">
+
+                <a class="case-link" href="analytics-demo.html">
+                    Launch demo →
+                </a>
+
+                <a class="case-link" href="career-services.html">
+                    Read case study →
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
