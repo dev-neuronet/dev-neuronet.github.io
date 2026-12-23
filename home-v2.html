@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Debasis Pani | Portfolio Preview</title>
+
+    <style>
+
+        :root {
+            --paper: #f8f7f4;
+            --white: #ffffff;
+            --ink: #111c30;
+            --muted: #526075;
+            --blue: #244dc1;
+            --line: #d9dce0;
+            --green: #77e4bc;
+            --display: Georgia, "Times New Roman", serif;
+            --body: "Avenir Next", "Segoe UI", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--body);
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 6px;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        h1, h2, h3, p, figure {
+            margin: 0;
+        }
+
+        .shell {
+            width: min(1200px, calc(100% - 80px));
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 20px;
+            top: -100px;
+            padding: 12px 18px;
+            background: var(--ink);
+            color: white;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+
+        /* HEADER */
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 84px;
+            position: relative;
+        }
+
+        .wordmark {
+            font-size: 23px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .wordmark span {
+            color: var(--blue);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .desktop-nav a:hover,
+        .text-link:hover {
+            color: var(--blue);
+        }
+
+        .nav-contact {
+            border: 1px solid var(--ink);
+            padding: 9px 18px;
+            border-radius: 4px;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr 0.7fr;
+            gap: clamp(40px, 7vw, 100px);
+            align-items: center;
+            padding: 90px 0 70px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 2px;
+            color: var(--blue);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: var(--display);
+            font-size: clamp(44px, 5.2vw, 76px);
+            font-weight: 400;
+            letter-spacing: -2.8px;
+            line-height: 1.07;
+            max-width: 760px;
+        }
+
+        .hero h1 em {
+            color: var(--blue);
+            font-weight: inherit;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            margin-top: 30px;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        .primary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 48px;
+            background: var(--blue);
+            color: white;
+            padding: 13px 22px;
+            border-radius: 4px;
+            font-weight: 650;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .primary-link:hover {
+            background: #173a9e;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            font-weight: 650;
+            padding: 8px 0;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 3px;
+        }
+
+        .portrait-frame figcaption {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+
+        /* EVIDENCE STRIP */
+
+        .evidence {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            padding: 27px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .evidence-item {
+            padding: 5px 24px;
+            border-left: 1px solid var(--line);
+        }
+
+        .evidence-item:first-child {
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .evidence-item strong {
+            display: block;
+            font-family: var(--display);
+            font-size: clamp(26px, 3vw, 38px);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .evidence-item span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+
+        /* WORK SECTION */
+
+        .work-section {
+            padding: 90px 0 80px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .section-heading h2,
+        .experience-heading h2 {
+            font-family: var(--display);
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: 400;
+            letter-spacing: -1.8px;
+            line-height: 1.1;
+        }
+
+        .section-heading > a {
+            color: var(--blue);
+            white-space: nowrap;
+        }
+
+
+        /* FLAGSHIP PROJECT */
+
+        .featured-project {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            align-items: center;
+            gap: 45px;
+            background: var(--ink);
+            color: white;
+            padding: clamp(28px, 4vw, 55px);
+            border-radius: 8px;
+        }
+
+        .project-context {
+            color: #aabbd8;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .featured-project h3 {
+            font-family: var(--display);
+            font-size: clamp(30px, 3.4vw, 46px);
+            font-weight: 400;
+            letter-spacing: -1px;
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+
+        .featured-project p.project-summary {
+            color: #c3cfe0;
+            font-size: 15px;
+        }
+
+        .award {
+            color: var(--green);
+            border-left: 2px solid var(--green);
+            padding-left: 12px;
+            font-weight: 650;
+            font-size: 14px;
+            margin-top: 24px;
+        }
+
+        .featured-project .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .featured-project .text-link {
+            color: #a4c6ff;
+        }
+
+        .project-media img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            background: #0b1220;
+            border: 1px solid #34435c;
+            border-radius: 5px;
+        }
+
+        .project-media figcaption {
+            color: #aabbd8;
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+
+        /* ADDITIONAL SELECTED WORK */
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 38px;
+            margin-top: 45px;
+        }
+
+        .work-article {
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 28px;
+        }
+
+        .work-image {
+            background: #0b1220;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+
+        .work-article figcaption {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .work-article .project-context {
+            color: var(--blue);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .work-article h3 {
+            font-size: 25px;
+            letter-spacing: -0.7px;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .work-article p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .work-article .result {
+            color: var(--blue);
+            font-weight: 650;
+            margin-top: 14px;
+        }
+
+        .work-article .text-link {
+            margin-top: 18px;
+            color: var(--blue);
+        }
+
+        .research-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding: 30px 0;
+        }
+
+        .research-row .project-context {
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .research-row h3 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .research-row p {
+            max-width: 780px;
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .research-row .text-link {
+            color: var(--blue);
+        }
+
+
+        /* PROFESSIONAL EXPERIENCE */
+
+        .career-section {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            padding: 70px 0 90px;
+            border-top: 1px solid var(--line);
+        }
+
+        .experience-heading p {
+            color: var(--muted);
+            margin-top: 22px;
+            font-size: 16px;
+        }
+
+        .experience-heading .text-link {
+            color: var(--blue);
+            margin-top: 20px;
+        }
+
+        .career-entry {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 20px;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .career-entry:first-child {
+            padding-top: 0;
+        }
+
+        .career-entry time {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .career-entry h3 {
+            font-size: 19px;
+            line-height: 1.35;
+        }
+
+        .career-entry p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+
+        /* CONTACT FOOTER */
+
+        .site-footer {
+            background: var(--ink);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding-bottom: 45px;
+        }
+
+        .footer-main h2 {
+            font-family: var(--display);
+            font-size: 42px;
+            font-weight: 400;
+            letter-spacing: -1.5px;
+        }
+
+        .footer-main p {
+            color: #b7c5db;
+            margin-top: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #93c5fd;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34435c;
+            padding-top: 22px;
+            font-size: 12px;
+            color: #aabbd8;
+        }
+
+
+        /* RESPONSIVE LAYOUT */
+
+        @media (max-width: 900px) {
+
+            .shell {
+                width: calc(100% - 48px);
+            }
+
+            .desktop-nav {
+                gap: 18px;
+            }
+
+            .hero {
+                gap: 40px;
+                padding: 65px 0;
+            }
+
+            .career-section {
+                gap: 40px;
+            }
+
+            .evidence-item {
+                padding: 4px 15px;
+            }
+
+        }
+
+        @media (max-width: 720px) {
+
+            .shell {
+                width: calc(100% - 36px);
+            }
+
+            .header-inner {
+                min-height: 70px;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .mobile-menu summary {
+                cursor: pointer;
+                font-weight: 650;
+                padding: 10px 0;
+            }
+
+            .mobile-menu nav {
+                position: absolute;
+                z-index: 20;
+                right: 0;
+                top: 62px;
+                display: grid;
+                gap: 12px;
+                width: min(260px, 85vw);
+                background: var(--white);
+                padding: 24px;
+                border: 1px solid var(--line);
+                box-shadow: 0 10px 30px #111c301a;
+            }
+
+            .hero,
+            .featured-project,
+            .work-grid,
+            .career-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 45px 0;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: clamp(39px, 9vw, 56px);
+                letter-spacing: -1.5px;
+            }
+
+            .portrait-frame {
+                max-width: 350px;
+            }
+
+            .evidence {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px 10px;
+            }
+
+            .evidence-item {
+                padding: 4px 8px;
+                border-left: none;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .work-section,
+            .career-section {
+                padding: 50px 0;
+            }
+
+            .featured-project {
+                gap: 28px;
+            }
+
+            .research-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .career-entry {
+                grid-template-columns: 90px 1fr;
+                gap: 12px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+
+    <div class="shell header-inner">
+
+        <a class="wordmark" href="home-v2.html">
+            Debasis Pani<span>.</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+
+            <a href="projects.html">Work</a>
+            <a href="lab.html">Lab</a>
+            <a href="experience.html">Experience</a>
+            <a href="skills.html">Skills</a>
+            <a href="about.html">About</a>
+            <a class="nav-contact" href="contact.html">Contact</a>
+
+        </nav>
+
+        <details class="mobile-menu">
+
+            <summary>Menu</summary>
+
+            <nav aria-label="Mobile navigation">
+
+                <a href="projects.html">Work</a>
+                <a href="lab.html">Lab</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html">Skills</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+
+            </nav>
+
+        </details>
+
+    </div>
+
+</header>
+
+
+<main id="main-content" class="shell">
+
+    <!-- INTRODUCTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <p class="eyebrow">Data Science & Applied AI</p>
+
+            <h1>
+                Turning complex data into
+                <em>intelligent decisions</em>
+                for the future.
+            </h1>
+
+            <p class="hero-description">
+
+                I'm Debasis Pani, a technology professional pursuing
+                an MS in Applied Data Science & AI at the University
+                of Denver. I combine more than a decade of industry
+                experience with hands-on machine learning,
+                forecasting and business analytics.
+
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="primary-link" href="#work">
+                    Explore my work <span aria-hidden="true">↗</span>
+                </a>
+
+                <a class="text-link" href="lab.html">
+                    Try interactive demos →
+                </a>
+
+            </div>
+
+        </div>
+
+        <figure class="portrait-frame">
+
+            <img src="assets/profile.jpg"
+                 alt="Professional portrait of Debasis Pani">
+
+            <figcaption>
+
+                <span>Denver, Colorado</span>
+
+                <span>University of Denver</span>
+
+            </figcaption>
+
+        </figure>
+
+    </section>
+
+
+    <!-- PROFESSIONAL EVIDENCE -->
+
+    <section class="evidence" aria-label="Career highlights">
+
+        <div class="evidence-item">
+
+            <strong>10+</strong>
+
+            <span>Years in technology</span>
+
+        </div>
+
+        <div class="evidence-item">
+
+            <strong>4.0</strong>
+
+            <span>Graduate GPA</span>
+
+        </div>
+
+        <div class="evidence-item">
+
+            <strong>58.4%</strong>
+
+            <span>Reduction in calorie prediction MAE vs. baseline</span>
+
+        </div>
+
+        <div class="evidence-item">
+
+            <strong>Best Project</strong>
+
+            <span>Hercules Industries Internship Award</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- SELECTED PROJECTS -->
+
+    <section class="work-section" id="work">
+
+        <div class="section-heading">
+
+            <h2>Selected work</h2>
+
+            <a class="text-link" href="projects.html">
+                View all projects ↗
+            </a>
+
+        </div>
+
+
+        <!-- FLAGSHIP CASE STUDY -->
+
+        <article class="featured-project">
+
+            <div>
+
+                <p class="project-context">
+                    HERCULES INDUSTRIES · DATA SCIENTIST INTERN
+                </p>
+
+                <h3>AI-Powered Inventory Intelligence</h3>
+
+                <p class="project-summary">
+
+                    An inventory intelligence framework combining
+                    demand forecasting, automated model selection
+                    and machine learning-based segmentation
+                    to support future inventory planning.
+
+                </p>
+
+                <p class="award">
+                    Best Internship Project Award · 2026
+                </p>
+
+                <div class="project-actions">
+
+                    <a class="text-link" href="forecasting.html">
+                        Read case study ↗
+                    </a>
+
+                    <a class="text-link" href="forecast-demo.html">
+                        Launch demo ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <figure class="project-media">
+
+                <img src="assets/forecasting-preview.png"
+                     alt="Interactive demand forecasting demonstration"
+                     loading="lazy">
+
+                <figcaption>
+                    Synthetic forecasting demonstration
+                </figcaption>
+
+            </figure>
+
+        </article>
+
+
+        <!-- OTHER PROJECTS -->
+
+        <div class="work-grid">
+
+            <article class="work-article">
+
+                <figure>
+
+                    <div class="work-image">
+
+                        <img src="assets/nutrition-results.png"
+                             alt="Comparison of deep learning calorie prediction errors"
+                             loading="lazy">
+
+                    </div>
+
+                    <figcaption>
+                        Held-out test set model evaluation
+                    </figcaption>
+
+                </figure>
+
+                <p class="project-context">
+                    COMPUTER VISION · DEEP LEARNING
+                </p>
+
+                <h3>Meal Nutrition Estimation</h3>
+
+                <p>
+
+                    Evaluated convolutional neural networks and
+                    transfer learning architectures to estimate
+                    nutritional information from food images.
+
+                </p>
+
+                <p class="result">
+                    58.4% lower test calorie MAE than the mean baseline.
+                </p>
+
+                <a class="text-link" href="nutrition.html">
+                    Explore methodology and results ↗
+                </a>
+
+            </article>
+
+
+            <article class="work-article">
+
+                <figure>
+
+                    <div class="work-image">
+
+                        <img src="assets/analytics-preview.png"
+                             alt="Interactive dashboard displaying synthetic survey metrics"
+                             loading="lazy">
+
+                    </div>
+
+                    <figcaption>
+                        Interactive dashboard using synthetic data
+                    </figcaption>
+
+                </figure>
+
+                <p class="project-context">
+                    UNIVERSITY OF DENVER · BUSINESS INTELLIGENCE
+                </p>
+
+                <h3>Career Services Analytics</h3>
+
+                <p>
+
+                    Interactive reporting, survey feedback
+                    analysis and visualization of student
+                    satisfaction and career advising engagement.
+
+                </p>
+
+                <a class="text-link" href="career-services.html">
+                    Read case study ↗
+                </a>
+
+                <a class="text-link" href="analytics-demo.html">
+                    Launch dashboard ↗
+                </a>
+
+            </article>
+
+        </div>
+
+
+        <article class="research-row">
+
+            <div>
+
+                <p class="project-context">
+                    ONGOING RESEARCH · UNIVERSITY OF DENVER
+                </p>
+
+                <h3>Student Career Outcomes Intelligence</h3>
+
+                <p>
+
+                    Exploring graduate career outcomes, internship
+                    participation and career service engagement
+                    through statistical and exploratory analysis.
+
+                </p>
+
+            </div>
+
+            <a class="text-link" href="career-outcomes.html">
+                View research ↗
+            </a>
+
+        </article>
+
+    </section>
+
+
+    <!-- CAREER HISTORY -->
+
+    <section class="career-section">
+
+        <div class="experience-heading">
+
+            <h2>From engineering to applied AI.</h2>
+
+            <p>
+
+                My background in telecommunications and enterprise
+                technology informs how I approach data science:
+                understanding the system, investigating the problem
+                and developing practical solutions.
+
+            </p>
+
+            <a class="text-link" href="experience.html">
+                View professional experience ↗
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <article class="career-entry">
+
+                <time>2026</time>
+
+                <div>
+
+                    <h3>Data Scientist Intern</h3>
+
+                    <p>Hercules Industries · Denver</p>
+
+                </div>
+
+            </article>
+
+
+            <article class="career-entry">
+
+                <time>2026–Present</time>
+
+                <div>
+
+                    <h3>Data Analyst Assistant</h3>
+
+                    <p>University of Denver</p>
+
+                </div>
+
+            </article>
+
+
+            <article class="career-entry">
+
+                <time>2012–2025</time>
+
+                <div>
+
+                    <h3>Telecommunications & Technology Operations</h3>
+
+                    <p>du · Dubai, UAE</p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="shell">
+
+        <div class="footer-main">
+
+            <div>
+
+                <h2>Let's connect.</h2>
+
+                <p>Data Science · Applied AI · Technology</p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="contact.html">
+                    Contact & résumé ↗
+                </a>
+
+                <a href="https://github.com/dev-neuronet"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="https://www.linkedin.com/in/debasis-pani-63663097/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            Debasis Pani · Denver, Colorado
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>
