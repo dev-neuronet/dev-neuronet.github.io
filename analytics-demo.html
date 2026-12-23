@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics Lab | Debasis Pani</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="navigation.js" defer></script>
+
+    <style>
+
+        .dashboard-filters,
+        .dashboard-metrics,
+        .dashboard-grid {
+            display: grid;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .dashboard-filters,
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dashboard-metrics {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .dashboard-card {
+            background: #131e30;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .dashboard-card h3 {
+            margin-top: 0;
+        }
+
+        .dashboard-value {
+            color: #93c5fd;
+            font-size: 34px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .dashboard-filters select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+            padding: 12px;
+            background: #0b1220;
+            color: #ffffff;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .dashboard-bar-row {
+            margin: 20px 0;
+        }
+
+        .dashboard-bar-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-bar-track {
+            background: #263346;
+            border-radius: 6px;
+            height: 13px;
+            overflow: hidden;
+        }
+
+        .dashboard-bar-fill {
+            border-radius: 6px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .synthetic-note {
+            color: #93c5fd;
+            border-left: 3px solid #93c5fd;
+            background: #131e30;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        @media (max-width: 700px) {
+
+            .dashboard-filters,
+            .dashboard-metrics,
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="case-study">
+
+    <a class="case-link" href="career-services.html">
+        ← Back to Career Services Analytics
+    </a>
+
+    <header class="case-intro">
+
+        <h1>Career Services Analytics Lab</h1>
+
+        <p>
+            Explore survey response patterns, student satisfaction
+            and Net Promoter Score through an interactive
+            analytical dashboard.
+        </p>
+
+        <p class="synthetic-note">
+            This demonstration uses entirely synthetic survey
+            records. It does not represent actual University
+            of Denver students or institutional performance.
+        </p>
+
+    </header>
+
+
+    <!-- Interactive Filters -->
+
+    <div class="dashboard-filters">
+
+        <div class="dashboard-card">
+
+            <label for="yearFilter">Academic Year</label>
+
+            <select id="yearFilter">
+
+                <option value="all">All Academic Years</option>
+                <option value="2023-24">2023–24</option>
+                <option value="2024-25">2024–25</option>
+                <option value="2025-26">2025–26</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <label for="topicFilter">Appointment Topic</label>
+
+            <select id="topicFilter">
+
+                <option value="all">All Topics</option>
+                <option>Resume Review</option>
+                <option>Interview Preparation</option>
+                <option>Career Exploration</option>
+                <option>Job Search</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- KPI Cards -->
+
+    <div class="dashboard-metrics" aria-live="polite">
+
+        <div class="dashboard-card">
+
+            <p>Survey Responses</p>
+
+            <div class="dashboard-value" id="totalResponses"></div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <p>Average Satisfaction</p>
+
+            <div class="dashboard-value" id="averageRating"></div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <p>Net Promoter Score</p>
+
+            <div class="dashboard-value" id="npsScore"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Visualizations -->
+
+    <div class="dashboard-grid">
+
+        <article class="dashboard-card">
+
+            <h3>NPS Distribution</h3>
+
+            <div id="npsChart"></div>
+
+        </article>
+
+
+        <article class="dashboard-card">
+
+            <h3>Survey Responses by Topic</h3>
+
+            <div id="topicChart"></div>
+
+        </article>
+
+
+        <article class="dashboard-card">
+
+            <h3>Satisfaction Rating Distribution</h3>
+
+            <div id="ratingChart"></div>
+
+        </article>
+
+
+        <article class="dashboard-card">
+
+            <h3>Average Satisfaction by Topic</h3>
+
+            <div id="topicRatingChart"></div>
+
+        </article>
+
+    </div>
+
+
+    <!-- Metric Definitions -->
+
+    <section>
+
+        <h2>Understanding the Metrics</h2>
+
+        <ul>
+
+            <li>
+                <strong>Survey responses:</strong>
+                Number of survey records matching the selected filters.
+            </li>
+
+            <li>
+                <strong>Average satisfaction:</strong>
+                Mean satisfaction rating on a scale of 1 to 5.
+            </li>
+
+            <li>
+                <strong>Net Promoter Score:</strong>
+                Percentage of promoters minus percentage of detractors.
+            </li>
+
+            <li>
+                <strong>Promoters:</strong> NPS responses of 9 or 10.
+            </li>
+
+            <li>
+                <strong>Passives:</strong> NPS responses of 7 or 8.
+            </li>
+
+            <li>
+                <strong>Detractors:</strong> NPS responses from 0 to 6.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <section>
+
+        <h2>About This Demonstration</h2>
+
+        <p>
+            This browser-based dashboard recreates selected
+            analytical concepts from my career services work
+            using fictional data and JavaScript.
+        </p>
+
+        <p>
+            The original institutional dashboard was developed
+            using Tableau and Python. No confidential student
+            feedback or internal reporting data is included here.
+        </p>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    // Define fictional survey categories
+
+    const years = ["2023-24", "2024-25", "2025-26"];
+
+    const topics = [
+        "Resume Review",
+        "Interview Preparation",
+        "Career Exploration",
+        "Job Search"
+    ];
+
+    const ratings = [2, 3, 3, 4, 4, 4, 5, 5, 5];
+
+    const npsValues = [5, 6, 7, 8, 8, 9, 9, 10, 10];
+
+
+    // Generate reproducible fictional records
+
+    let seed = 197;
+
+    function random() {
+
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+
+        return seed / 4294967296;
+
+    }
+
+    function pick(array) {
+
+        return array[Math.floor(random() * array.length)];
+
+    }
+
+    const records = [];
+
+    years.forEach((year, index) => {
+
+        const count = 60 + index * 20;
+
+        for (let i = 0; i < count; i++) {
+
+            records.push({
+
+                year: year,
+
+                topic: pick(topics),
+
+                rating: pick(ratings),
+
+                nps: pick(npsValues)
+
+            });
+
+        }
+
+    });
+
+
+    // Reusable chart component
+
+    function drawBars(containerId, items, scale, suffix) {
+
+        const container = document.getElementById(containerId);
+
+        container.innerHTML = items.map(item => {
+
+            const percentage = scale > 0
+                ? item.value / scale * 100
+                : 0;
+
+            return `
+
+                <div class="dashboard-bar-row">
+
+                    <div class="dashboard-bar-label">
+
+                        <span>${item.label}</span>
+
+                        <span>${item.display ?? item.value}${suffix}</span>
+
+                    </div>
+
+                    <div class="dashboard-bar-track">
+
+                        <div class="dashboard-bar-fill"
+                             style="width: ${percentage}%;
+                                    background: ${item.color};">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    // Calculate dashboard metrics
+
+    function updateDashboard() {
+
+        const selectedYear = document
+            .getElementById("yearFilter").value;
+
+        const selectedTopic = document
+            .getElementById("topicFilter").value;
+
+
+        // Apply filters
+
+        const filtered = records.filter(record =>
+
+            (selectedYear === "all" ||
+                record.year === selectedYear) &&
+
+            (selectedTopic === "all" ||
+                record.topic === selectedTopic)
+
+        );
+
+        const total = filtered.length;
+
+        const average = total > 0
+            ? filtered.reduce((sum, r) => sum + r.rating, 0) / total
+            : 0;
+
+        const promoters = filtered.filter(r => r.nps >= 9).length;
+
+        const passives = filtered.filter(
+            r => r.nps >= 7 && r.nps <= 8
+        ).length;
+
+        const detractors = filtered.filter(r => r.nps <= 6).length;
+
+        const nps = total > 0
+            ? (promoters - detractors) / total * 100
+            : 0;
+
+
+        // Update KPI cards
+
+        document.getElementById("totalResponses").textContent =
+            total;
+
+        document.getElementById("averageRating").textContent =
+            total ? average.toFixed(2) + " / 5" : "—";
+
+        document.getElementById("npsScore").textContent =
+            total ? Math.round(nps) : "—";
+
+
+        // NPS distribution
+
+        const npsGroups = [
+
+            {
+                label: "Promoters",
+                count: promoters,
+                color: "#34d399"
+            },
+
+            {
+                label: "Passives",
+                count: passives,
+                color: "#93c5fd"
+            },
+
+            {
+                label: "Detractors",
+                count: detractors,
+                color: "#f87171"
+            }
+
+        ];
+
+        drawBars(
+            "npsChart",
+
+            npsGroups.map(group => ({
+
+                label: group.label,
+
+                value: total ? group.count / total * 100 : 0,
+
+                display: total
+                    ? (group.count / total * 100).toFixed(1)
+                    : "0.0",
+
+                color: group.color
+
+            })),
+
+            100,
+            "%"
+        );
+
+
+        // Response volume by topic
+
+        const topicCounts = topics.map(topic => ({
+
+            label: topic,
+
+            value: filtered.filter(r => r.topic === topic).length,
+
+            color: "#93c5fd"
+
+        }));
+
+        drawBars("topicChart", topicCounts, total, "");
+
+
+        // Satisfaction rating distribution
+
+        const ratingCounts = [1, 2, 3, 4, 5].map(rating => ({
+
+            label: "Rating " + rating,
+
+            value: filtered.filter(r => r.rating === rating).length,
+
+            color: "#60a5fa"
+
+        }));
+
+        drawBars("ratingChart", ratingCounts, total, "");
+
+
+        // Average satisfaction per topic
+
+        const topicAverages = topics.map(topic => {
+
+            const group = filtered.filter(r => r.topic === topic);
+
+            const mean = group.length
+                ? group.reduce((sum, r) => sum + r.rating, 0) /
+                    group.length
+                : 0;
+
+            return {
+
+                label: topic,
+
+                value: mean,
+
+                display: group.length ? mean.toFixed(2) : "N/A",
+
+                color: "#34d399"
+
+            };
+
+        });
+
+        drawBars("topicRatingChart", topicAverages, 5, "");
+
+    }
+
+
+    // Connect dashboard filters
+
+    document.getElementById("yearFilter")
+        .addEventListener("change", updateDashboard);
+
+    document.getElementById("topicFilter")
+        .addEventListener("change", updateDashboard);
+
+
+    // Initial dashboard rendering
+
+    updateDashboard();
+
+</script>
+
+</body>
+
+</html>
