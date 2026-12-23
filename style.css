@@ -931,3 +931,27 @@ footer {
     }
 
 }
+
+/* Project Preview Images */
+
+.project-preview {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+
+    background: #0b1220;
+
+    border: 1px solid #334155;
+
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    margin-bottom: 20px;
+
+}
