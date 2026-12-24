@@ -1,283 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Experience | Debasis Pani</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
-
-    <style>
-        .experience-timeline {
-            border-left: 2px solid #334155;
-            margin: 40px 0 40px 8px;
-            padding-left: 30px;
-        }
-
-        .experience-item {
-            position: relative;
-            background: #131e30;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-
-        .experience-item::before {
-            content: "";
-            position: absolute;
-            left: -39px;
-            top: 35px;
-            width: 14px;
-            height: 14px;
-            background: #93c5fd;
-            border-radius: 50%;
-            border: 3px solid #0b1220;
-        }
-
-        .experience-date {
-            color: #93c5fd;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .experience-item h2 {
-            color: #ffffff;
-            margin: 12px 0 5px;
-        }
-
-        .company-name {
-            color: #93c5fd;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .experience-item li {
-            color: #cbd5e1;
-            margin-bottom: 12px;
-            line-height: 1.7;
-        }
-
-        .award-note {
-            color: #6ee7b7;
-            font-weight: 600;
-        }
-
-        @media (max-width: 600px) {
-            .experience-timeline {
-                padding-left: 20px;
-            }
-
-            .experience-item {
-                padding: 20px;
-            }
-
-            .experience-item::before {
-                left: -29px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Debasis Pani's professional experience in applied data science, enterprise technology and telecommunications engineering.">
+<title>Professional Experience | Debasis Pani</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#101828;--muted:#526178;--border:#dbe2eb;--blue:#2452d8;--green:#08785a;--blue-soft:#edf2ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #7899fa;outline-offset:4px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1370px;margin:auto;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:22px;font-weight:780;letter-spacing:-1.2px;color:var(--ink)}.brand span{color:var(--blue)}.nav-links{display:flex;flex-wrap:wrap;gap:25px}.nav-links a{font-size:14px;color:var(--ink)}.nav-links a.active{color:var(--blue)}
+main{max-width:1370px;margin:auto;padding:45px 30px 85px}.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 27px}.breadcrumb span{padding:0 9px}.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.55fr);align-items:end;gap:55px;margin-bottom:35px}.hero h1{font-size:clamp(45px,6.5vw,83px);letter-spacing:-.065em;line-height:1.03;margin:0 0 18px}.hero h1 span{color:var(--blue)}.hero p{font-size:19px;max-width:800px;margin:0;color:var(--muted);line-height:1.65}.hero-note{border-left:2px solid var(--blue);padding:6px 0 6px 22px}.hero-note strong{font-size:16px}.hero-note p{font-size:13px;margin:7px 0 0}.evidence{border-block:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;margin-bottom:46px}.evidence>div{border-left:1px solid var(--border);padding:0 22px}.evidence>div:first-child{padding-left:0;border:0}.evidence strong{display:block;font-size:26px;line-height:1.3;letter-spacing:-.5px}.evidence span{display:block;font-size:13px;color:var(--muted);margin-top:4px}.section-heading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:0 0 18px}.section-heading h2{font-size:29px;letter-spacing:-.9px;margin:0}.section-heading p{font-size:14px;margin:0;color:var(--muted)}
+.timeline{position:relative;list-style:none;margin:0;padding:0}.timeline::before{content:"";position:absolute;left:12px;top:15px;bottom:30px;width:2px;background:linear-gradient(180deg,#2452d8 0%,#517ae3 36%,#c7d3e7 100%)}.job{position:relative;padding-left:37px;margin:0 0 17px}.job::before{content:"";position:absolute;left:6px;top:26px;width:14px;height:14px;background:var(--node,#2452d8);border:3px solid var(--bg);border-radius:50%;box-sizing:content-box;transform:translateX(-3px)}.job-panel{background:var(--paper);border:1px solid var(--border);border-left:3px solid var(--node,#2452d8);border-radius:14px;padding:25px 29px;display:grid;grid-template-columns:minmax(0,205px) minmax(0,1fr);gap:28px;box-shadow:0 5px 20px rgba(12,23,40,.035)}.job-meta{padding:3px 14px 3px 0;border-right:1px solid var(--border)}.date{font:650 13px/1.5 var(--mono);color:#3153a2;display:block}.place{font-size:13px;color:var(--muted);display:block;margin-top:6px}.job-meta .status{font-weight:650;font-size:12px;margin-top:13px;color:var(--green);display:inline-block;padding:4px 8px;border-radius:5px;background:#eaf9f4}.job-copy h3{font-size:25px;letter-spacing:-.75px;line-height:1.2;margin:0 0 5px}.organization{font-size:15px;font-weight:650;margin:0 0 15px;color:#35465e}.summary{font-size:15px;color:var(--muted);margin:0 0 10px}.job-copy ul{padding-left:18px;margin:0 0 15px;font-size:14px;color:var(--muted)}.job-copy li{padding-left:2px;margin:7px 0;line-height:1.6}.award{border-left:3px solid var(--green);background:#edfaf6;border-radius:6px;padding:10px 13px;margin:15px 0;color:var(--green);font-size:13px;font-weight:700}.award span{display:block;color:#405e54;font-weight:400;font-size:12px;line-height:1.5;margin-top:3px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.tags span{font:500 11px/1.4 var(--mono);padding:5px 8px;color:#2e4c8a;background:#edf2ff;border-radius:5px}.links{display:flex;align-items:center;flex-wrap:wrap;gap:17px;margin-top:15px}.links a{font-size:13px}.links .primary{display:inline-flex;border-radius:7px;align-items:center;justify-content:center;background:var(--blue);color:white;padding:10px 14px}.links .primary:hover{filter:brightness(.94);text-decoration:none}.roles{margin:15px 0 16px;border-top:1px solid var(--border)}.role{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:start;gap:10px;font-size:14px}.role strong{font-weight:650}.role span{color:var(--muted);font:500 12px/1.5 var(--mono);text-align:right}.job.previous .job-panel{box-shadow:none}.education-card{border:1px solid var(--border);border-radius:14px;background:#fff;padding:25px 29px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px;margin:0 0 20px}.education-card .school{font-weight:650;color:#35465e;margin:0 0 6px}.education-card h3{font-size:22px;letter-spacing:-.6px;margin:0 0 5px}.education-card p{font-size:14px;color:var(--muted);margin:5px 0 0}.education-section{margin-top:42px}.footer{max-width:1370px;padding:24px 30px;margin:auto;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:23px}.hero-note{max-width:620px}.job-panel,.education-card{grid-template-columns:165px minmax(0,1fr);gap:20px;padding:22px}.job-meta{padding-right:12px}}@media(max-width:640px){main{padding:30px 16px 58px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:45px}.hero p{font-size:16px}.hero-note p{font-size:13px}.evidence{grid-template-columns:1fr;gap:13px;padding:16px 0;margin-bottom:27px}.evidence>div{border:0;border-bottom:1px solid var(--border);padding:0 0 12px}.evidence>div:first-child{border-bottom:1px solid var(--border)}.evidence>div:last-child{border:0;padding-bottom:0}.evidence strong{font-size:22px}.section-heading{align-items:flex-start;flex-direction:column;gap:3px}.job{padding-left:23px}.timeline::before{left:5px}.job::before{left:-1px;width:12px;height:12px}.job-panel,.education-card{grid-template-columns:1fr;gap:12px;padding:18px}.job-meta{border-right:0;border-bottom:1px solid var(--border);padding-bottom:12px}.job-meta .status{margin-top:7px}.job-copy h3{font-size:22px}.role{flex-direction:column;gap:3px}.role span{text-align:left}.footer{padding:20px 16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-<main class="case-study">
-
-    <a class="case-link" href="index.html">
-        ← Back to portfolio
-    </a>
-
-    <header class="case-intro">
-
-        <p class="category">PROFESSIONAL JOURNEY</p>
-
-        <h1>Professional Experience</h1>
-
-        <p>
-            My career spans more than a decade of experience
-            in telecommunications, technology operations,
-            data analytics and applied artificial intelligence.
-        </p>
-
-        <p>
-            Today, I bring together my engineering background,
-            operational experience and graduate training in
-            data science to solve real-world business problems.
-        </p>
-
-    </header>
-
-    <div class="experience-timeline">
-
-        <!-- Hercules Industries -->
-
-        <article class="experience-item">
-
-            <p class="experience-date">Summer 2026 · Denver, Colorado</p>
-
-            <h2>Data Scientist Intern</h2>
-
-            <p class="company-name">Hercules Industries</p>
-
-            <p class="award-note">★ Best Internship Project Award</p>
-
-            <ul>
-                <li>
-                    Designed an AI-powered inventory intelligence
-                    framework integrating demand forecasting
-                    and inventory segmentation.
-                </li>
-
-                <li>
-                    Developed automated forecasting model
-                    evaluation and selection for different
-                    inventory demand patterns.
-                </li>
-
-                <li>
-                    Applied machine learning, feature engineering
-                    and cloud-based data processing to
-                    supply chain challenges.
-                </li>
-
-                <li>
-                    Presented the project to company leadership
-                    and departmental stakeholders.
-                </li>
-            </ul>
-
-            <a class="case-link" href="forecasting.html">
-                Explore case study →
-            </a>
-
-        </article>
-
-
-        <!-- University of Denver -->
-
-        <article class="experience-item">
-
-            <p class="experience-date">2026 – Present · Denver, Colorado</p>
-
-            <h2>Data Analyst Assistant</h2>
-
-            <p class="company-name">University of Denver</p>
-
-            <ul>
-                <li>
-                    Analyze student career outcomes, internship
-                    participation and career service engagement.
-                </li>
-
-                <li>
-                    Transform survey responses into actionable
-                    insights through statistical analysis,
-                    sentiment analysis and data visualization.
-                </li>
-
-                <li>
-                    Develop Tableau dashboards to communicate
-                    findings to university stakeholders.
-                </li>
-
-                <li>
-                    Conduct ongoing research on student engagement
-                    and post-graduation career outcomes.
-                </li>
-            </ul>
-
-            <a class="case-link" href="career-outcomes.html">
-                Explore case study →
-            </a>
-
-        </article>
-
-
-        <!-- du Telecommunications -->
-
-        <article class="experience-item">
-
-            <p class="experience-date">2012 – 2025 · Dubai, UAE</p>
-
-            <h2>Telecommunications & Technology Operations</h2>
-
-            <p class="company-name">
-                du · Emirates Integrated Telecommunications Company
-            </p>
-
-            <p>
-                Roles spanning systems administration,
-                value-added services engineering and
-                technology operations leadership.
-            </p>
-
-            <ul>
-                <li>
-                    Managed and supported enterprise-grade
-                    telecommunications systems and services.
-                </li>
-
-                <li>
-                    Analyzed operational KPIs, customer usage
-                    patterns and system performance data.
-                </li>
-
-                <li>
-                    Automated repetitive operational reporting
-                    and improved workflow efficiency.
-                </li>
-
-                <li>
-                    Coordinated technical teams and supported
-                    service reliability, incident management
-                    and business continuity.
-                </li>
-            </ul>
-
-        </article>
-
-
-        <!-- Earlier Engineering Experience -->
-
-        <article class="experience-item">
-
-            <p class="experience-date">Earlier Career</p>
-
-            <h2>Telecommunications & Network Engineering</h2>
-
-            <p class="company-name">
-                Huawei · Nokia Siemens Networks
-            </p>
-
-            <ul>
-                <li>
-                    Supported core network infrastructure
-                    and telecommunications services.
-                </li>
-
-                <li>
-                    Developed expertise in technical
-                    troubleshooting, systems integration
-                    and fault management.
-                </li>
-
-                <li>
-                    Established a strong engineering foundation
-                    in complex technology environments.
-                </li>
-            </ul>
-
-        </article>
-
-    </div>
-
-    <a class="case-link" href="index.html">
-        ← Back to portfolio
-    </a>
-
+<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a href="lab.html">Lab</a><a class="active" href="experience.html" aria-current="page">Experience</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
+<main>
+<p class="breadcrumb"><a href="home-v3.html">Portfolio</a><span>/</span>Professional experience</p>
+<header class="hero"><div><h1>From engineering to <span>applied AI.</span></h1><p>More than a decade in technology and telecommunications, now building on that experience through applied data science, machine learning and graduate research.</p></div><aside class="hero-note"><strong>Currently</strong><p>Data Analyst Assistant at the University of Denver, alongside an MS in Applied Data Science &amp; AI.</p></aside></header>
+<div class="evidence"><div><strong>10+ years</strong><span>Technology and engineering experience</span></div><div><strong>4.0 GPA</strong><span>Graduate studies in Applied Data Science &amp; AI</span></div><div><strong>Best Project Award</strong><span>Data science internship, Summer 2026</span></div></div>
+<div class="section-heading"><h2>Professional journey</h2><p>Most recent roles first</p></div>
+<ol class="timeline" aria-label="Professional experience in reverse chronological order">
+<!-- CURRENT ROLE: update this card when the position changes. -->
+<li class="job" style="--node:#2452d8"><article class="job-panel"><div class="job-meta"><time class="date" datetime="2026-03">Mar 2026 – Present</time><span class="place">Denver, Colorado</span><span class="status">Current role · Part-time</span></div><div class="job-copy"><h3>Data Analyst Assistant</h3><p class="organization">University of Denver · Career &amp; Professional Development</p><p class="summary">Supporting institutional decision-making through student career outcomes research, survey analysis and interactive dashboards.</p><ul><li>Analyze graduate career outcomes by degree level, internship participation and career services engagement.</li><li>Clean and validate historical records and survey responses to support reproducible statistical analysis.</li><li>Develop Tableau dashboards and analyze qualitative feedback through text mining and sentiment analysis.</li><li>Communicate findings through accessible visualizations for university stakeholders.</li></ul><div class="tags"><span>Python</span><span>Statistics</span><span>Tableau</span><span>Qualtrics</span><span>Text Analytics</span></div><div class="links"><a class="primary" href="career-outcomes.html">Student outcomes research →</a><a href="career-services.html">Career services analytics →</a></div></div></article></li>
+<!-- HERCULES INTERNSHIP -->
+<li class="job" style="--node:#4975e3"><article class="job-panel"><div class="job-meta"><span class="date">Jun – Aug 2026</span><span class="place">Denver, Colorado</span></div><div class="job-copy"><h3>Data Scientist Intern</h3><p class="organization">Hercules Industries</p><p class="summary">Designed a demand-aware inventory intelligence framework integrating automated forecasting and machine learning-based inventory segmentation.</p><ul><li>Developed weekly demand forecasting across warehouse-item combinations using Snowflake, Snowpark and Python.</li><li>Evaluated fourteen initial forecasting approaches; refined the framework to seven regular-demand models and a two-stage XGBoost strategy for intermittent demand.</li><li>Implemented rolling RMSE/WAPE ranking, chronological validation, independent backtesting and 65-week demand forecasts.</li><li>Combined machine learning-based behavioral clusters with existing ABC classifications to support differentiated inventory planning.</li></ul><div class="award">Best Internship Project Award<span>Presented the project's methodology and business value to board members, department heads and HR representatives.</span></div><div class="tags"><span>Python</span><span>Snowflake</span><span>Snowpark</span><span>XGBoost</span><span>ARIMA / SARIMA</span><span>Time Series</span><span>Clustering</span></div><div class="links"><a class="primary" href="forecasting.html">Explore case study →</a><a href="forecast-demo-v3.html">Demand Intelligence Studio ↗</a></div></div></article></li>
+<!-- DU TELECOMMUNICATIONS -->
+<li class="job previous" style="--node:#8aa3de"><article class="job-panel"><div class="job-meta"><span class="date">Dec 2012 – Aug 2025</span><span class="place">Dubai, United Arab Emirates</span></div><div class="job-copy"><h3>Telecommunications &amp; Technology Operations</h3><p class="organization">du · Emirates Integrated Telecommunications Company</p><p class="summary">Roles spanning value-added services engineering, systems administration and technology operations leadership.</p><div class="roles"><div class="role"><strong>VAS Engineer</strong><span>Dec 2015 – Aug 2025</span></div><div class="role"><strong>Cognitive Operation Team Lead</strong><span>Dec 2012 – Dec 2015</span></div></div><ul><li>Managed and supported enterprise telecommunications systems and services.</li><li>Analyzed operational KPIs, customer usage patterns and system performance data to identify recurring issues.</li><li>Automated repetitive reporting and operational workflows.</li><li>Coordinated technical teams, incident response and service reliability across complex technology environments.</li></ul><div class="tags"><span>Enterprise Systems</span><span>Operational Analytics</span><span>Automation</span><span>Incident Management</span><span>Team Leadership</span></div></div></article></li>
+<!-- EARLIER CAREER -->
+<li class="job previous" style="--node:#bdcce5"><article class="job-panel"><div class="job-meta"><span class="date">Earlier career</span></div><div class="job-copy"><h3>Telecommunications &amp; Network Engineering</h3><p class="organization">Huawei · Nokia Siemens Networks</p><p class="summary">Built my engineering foundation through telecommunications infrastructure, technical problem solving and network operations.</p><ul><li>Supported core network infrastructure and telecommunications services.</li><li>Developed experience with systems integration, troubleshooting and fault management.</li><li>Worked in complex technical environments where operational reliability was essential.</li></ul></div></article></li>
+</ol>
+<section class="education-section" aria-labelledby="education-title"><div class="section-heading"><h2 id="education-title">Education</h2></div><article class="education-card"><div><span class="date">Expected Jun 2027</span><span class="place">Denver, Colorado</span></div><div><h3>MS in Applied Data Science &amp; AI</h3><p class="school">University of Denver</p><p>GPA: 4.0 · Graduate coursework and applied projects in machine learning, deep learning, statistics, programming and data analytics.</p><div class="links"><a href="projects-v3.html">Explore academic and applied projects →</a></div></div></article></section>
 </main>
-
+<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="home-v3.html">Back to portfolio</a><a href="https://www.linkedin.com/in/debasis-pani-63663097/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="contact.html">Contact →</a></footer>
 </body>
-
 </html>
