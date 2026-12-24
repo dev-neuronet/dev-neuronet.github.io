@@ -514,7 +514,7 @@
                 </div>
 
                 <a class="studio-project-link"
-                   href="projects.html">
+                   href="projects-v3.html">
 
                     All projects →
 
@@ -534,7 +534,7 @@
 
                 <p>
 
-                    <a href="projects.html">
+                    <a href="projects-v3.html">
                         View all project case studies.
                     </a>
 
@@ -545,108 +545,33 @@
         </section>
 
 
-        <!-- Engineering Lab -->
+        <!-- Dynamic Engineering Lab -->
 
-        <section class="studio-section studio-container">
+        <section class="studio-section studio-container" id="engineering-lab">
 
             <div class="section-heading">
 
                 <div>
-
                     <h2>Engineering Lab</h2>
-
                     <p>
-                        A space to experiment, evaluate ideas
-                        and explore how machine learning systems
-                        behave.
+                        Explore fitted model outputs, evaluation results
+                        and interactive analytics through public demonstrations.
                     </p>
-
                 </div>
 
-                <a class="studio-project-link"
-                   href="lab.html">
-
+                <a class="studio-project-link" href="lab.html">
                     Enter the Lab →
-
                 </a>
 
             </div>
 
-
-            <div class="studio-project-grid">
-
-                <article class="studio-project">
-
-                    <div class="studio-project-media">
-
-                        <img src="assets/forecasting-preview.png"
-                             alt="Synthetic demand forecasting visualization"
-                             loading="lazy">
-
-                    </div>
-
-                    <div class="studio-project-content">
-
-                        <div class="studio-category">
-                            Interactive experiment
-                        </div>
-
-                        <h3>Demand Forecasting</h3>
-
-                        <p>
-                            Explore different forecasting approaches
-                            and demand patterns through an interactive
-                            demonstration using synthetic data.
-                        </p>
-
-                        <a class="studio-project-link"
-                           href="forecast-demo.html">
-
-                            Run demonstration →
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="studio-project">
-
-                    <div class="studio-project-media">
-
-                        <img src="assets/analytics-preview.png"
-                             alt="Dashboard demonstration using synthetic survey data"
-                             loading="lazy">
-
-                    </div>
-
-                    <div class="studio-project-content">
-
-                        <div class="studio-category">
-                            Interactive experiment
-                        </div>
-
-                        <h3>Analytics Explorer</h3>
-
-                        <p>
-                            Explore survey metrics and service
-                            engagement through an interactive
-                            dashboard using synthetic data.
-                        </p>
-
-                        <a class="studio-project-link"
-                           href="analytics-demo.html">
-
-                            Run demonstration →
-
-                        </a>
-
-                    </div>
-
-                </article>
-
+            <div class="studio-project-grid" id="homepage-lab-projects">
+                <p>Loading interactive experiments...</p>
             </div>
+
+            <noscript>
+                <p><a href="lab.html">View all interactive experiments →</a></p>
+            </noscript>
 
         </section>
 
@@ -724,10 +649,9 @@
             </div>
 
             <p>
-                Developed an inventory intelligence framework
-                combining demand forecasting, automated model
-                selection and machine learning-based
-                inventory segmentation.
+                Developed a demand-aware forecasting engine with
+                rolling model validation and 65-week forecasts,
+                alongside machine learning-based inventory segmentation.
             </p>
 
             <strong class="milestone-award">
@@ -849,7 +773,7 @@
 
    <!-- Load centralized project data -->
 
-<script src="portfolio-data.js?v=1"></script>
+<script src="portfolio-data.js?v=2"></script>
 
 
 <!-- Load reusable project component -->
@@ -900,7 +824,7 @@
 
         const fallback = document.createElement("a");
 
-        fallback.href = "projects.html";
+        fallback.href = "projects-v3.html";
 
         fallback.className = "studio-project-link";
 
@@ -912,6 +836,106 @@
 
 </script>
 
+
+
+
+<!-- Display featured interactive experiments from the same project data -->
+
+<script>
+
+    (function () {
+
+        const container = document.getElementById("homepage-lab-projects");
+
+        const existingLabs = {
+            "inventory-intelligence": {
+                title: "Demand Intelligence Studio",
+                description: "Compare fitted forecasting models across four synthetic demand patterns, inspect rolling RMSE/WAPE rankings and explore 65-week forecasts.",
+                action: "Launch forecasting studio →"
+            },
+            "career-services": {
+                title: "Career Services Analytics Explorer",
+                description: "Explore synthetic survey metrics, response patterns and service engagement through an interactive dashboard.",
+                action: "Launch analytics explorer →"
+            }
+        };
+
+        function element(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function showFallback() {
+            const link = element(
+                "a", "studio-project-link", "Explore the Engineering Lab →"
+            );
+            link.href = "lab.html";
+            container.replaceChildren(link);
+        }
+
+        if (typeof portfolioProjects === "undefined" ||
+            !Array.isArray(portfolioProjects)) {
+            showFallback();
+            return;
+        }
+
+        const featuredDemos = portfolioProjects.filter(function (project) {
+            return project.featured === true && project.demo;
+        });
+
+        if (!featuredDemos.length) {
+            showFallback();
+            return;
+        }
+
+        container.replaceChildren();
+
+        featuredDemos.forEach(function (project) {
+
+            const lab = {
+                ...(existingLabs[project.id] || {}),
+                ...(project.lab || {})
+            };
+
+            const article = element("article", "studio-project");
+
+            if (project.image) {
+                const media = element("div", "studio-project-media");
+                const image = element("img");
+                image.src = project.image;
+                image.alt = project.imageAlt || project.title;
+                image.loading = "lazy";
+                image.addEventListener("error", function () {
+                    media.remove();
+                }, { once: true });
+                media.appendChild(image);
+                article.appendChild(media);
+            }
+
+            const content = element("div", "studio-project-content");
+            const category = element(
+                "div", "studio-category", "Interactive experiment"
+            );
+            const title = element("h3", "", lab.title || project.title);
+            const description = element(
+                "p", "", lab.description || project.description
+            );
+            const link = element(
+                "a", "studio-project-link", lab.action || "Launch demo →"
+            );
+            link.href = project.demo;
+
+            content.append(category, title, description, link);
+            article.appendChild(content);
+            container.appendChild(article);
+
+        });
+
+    })();
+
+</script>
 
 </body>
 
