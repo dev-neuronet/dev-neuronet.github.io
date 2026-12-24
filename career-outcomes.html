@@ -1,309 +1,2165 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Debasis Pani's ongoing University of Denver career outcomes research:
+        data integration, outcome classification, missing-data analysis and statistics."
+    >
 
     <title>Student Career Outcomes Intelligence | Debasis Pani</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
+    <style>
+
+        :root {
+            --background: #f5f7fa;
+            --paper: #ffffff;
+            --ink: #101828;
+            --muted: #526178;
+            --border: #dbe2eb;
+            --blue: #2452d8;
+            --blue-soft: #edf2ff;
+            --green: #08785a;
+            --green-soft: #eaf8f3;
+            --navy: #0d1728;
+            --navy-card: #142338;
+            --dark-border: #32445e;
+            --dark-muted: #b6c5d9;
+            --mint: #68e1b4;
+            --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #90b4ff;
+            outline-offset: 4px;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* =========================================
+           SHARED PORTFOLIO NAVIGATION
+        ========================================= */
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(245, 247, 250, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1370px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 780;
+            letter-spacing: -1.2px;
+            color: var(--ink);
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+
+        /* =========================================
+           PROJECT INTRODUCTION
+        ========================================= */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 44px 30px 80px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 26px;
+        }
+
+        .breadcrumb span {
+            padding: 0 9px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+            gap: 45px;
+            align-items: end;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            font: 600 12px/1.5 var(--mono);
+            color: var(--blue);
+            letter-spacing: 0.04em;
+            margin: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6.3vw, 79px);
+            line-height: 1.04;
+            letter-spacing: -0.065em;
+            margin: 14px 0 21px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: clamp(17px, 1.8vw, 20px);
+            line-height: 1.65;
+            max-width: 800px;
+            margin: 0 0 24px;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 11px 17px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .primary-button:hover {
+            background: #1d43b9;
+            text-decoration: none;
+        }
+
+        .project-aside {
+            border-left: 2px solid var(--blue);
+            padding: 4px 0 4px 20px;
+        }
+
+        .project-aside dl {
+            margin: 0;
+        }
+
+        .project-aside dl div {
+            margin-bottom: 14px;
+        }
+
+        .project-aside dl div:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-aside dt {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .project-aside dd {
+            font-size: 15px;
+            line-height: 1.5;
+            font-weight: 650;
+            margin: 2px 0;
+        }
+
+        .status {
+            color: var(--green);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 6px;
+        }
+
+        .summary-strip {
+            padding: 22px 0;
+            margin-bottom: 44px;
+            border-block: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .summary-strip div {
+            padding: 0 20px;
+            border-left: 1px solid var(--border);
+        }
+
+        .summary-strip div:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .summary-strip strong {
+            display: block;
+            font-size: 19px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-strip span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           CASE STUDY LAYOUT
+        ========================================= */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 195px minmax(0, 1fr);
+            gap: 38px;
+            align-items: start;
+        }
+
+        .toc {
+            position: sticky;
+            top: 105px;
+        }
+
+        .toc strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .toc a {
+            display: block;
+            border-left: 2px solid var(--border);
+            padding: 7px 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .toc a:hover {
+            color: var(--blue);
+            border-color: var(--blue);
+            text-decoration: none;
+        }
+
+        .content {
+            min-width: 0;
+        }
+
+        .content section {
+            margin-bottom: 45px;
+        }
+
+        .content section h2 {
+            font-size: clamp(28px, 3.5vw, 38px);
+            line-height: 1.17;
+            letter-spacing: -1.15px;
+            margin: 0 0 14px;
+        }
+
+        .content section > p {
+            color: var(--muted);
+            max-width: 900px;
+            margin: 0 0 18px;
+        }
+
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            letter-spacing: -0.3px;
+            line-height: 1.35;
+            margin: 0 0 8px;
+        }
+
+        .panel p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .callout {
+            border-left: 3px solid var(--blue);
+            background: var(--blue-soft);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #35465e;
+            margin: 15px 0 0;
+        }
+
+        .callout strong {
+            color: var(--ink);
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+
+        /* =========================================
+           DATA INTEGRATION ARCHITECTURE
+        ========================================= */
+
+        .architecture {
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--dark-border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(13, 23, 40, 0.08);
+        }
+
+        .architecture h3 {
+            font-size: 19px;
+            line-height: 1.3;
+            margin: 0 0 19px;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .node {
+            border: 1px solid #40536d;
+            padding: 15px 12px;
+            background: var(--navy-card);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .node strong {
+            color: #e6eefb;
+            display: block;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 7px;
+        }
+
+        .node p {
+            color: var(--dark-muted);
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .flow-arrow {
+            color: #8da9cf;
+            text-align: center;
+            font-size: 23px;
+            line-height: 1.5;
+            margin: 7px 0;
+        }
+
+        .central-node {
+            max-width: 610px;
+            margin: auto;
+            border-color: #5d86c8;
+        }
+
+        .final-node {
+            max-width: 610px;
+            margin: auto;
+            border-color: #4eaf91;
+            background: #15352f;
+        }
+
+        .final-node strong {
+            color: var(--mint);
+        }
+
+        .architecture-caption {
+            margin: 19px 0 0;
+            padding-top: 13px;
+            border-top: 1px solid var(--dark-border);
+            color: var(--dark-muted);
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           OUTCOME CLASSIFICATION
+        ========================================= */
+
+        .outcome-card {
+            padding: 21px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .outcome-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 17px;
+            letter-spacing: -0.35px;
+            margin: 0 0 7px;
+        }
+
+        .outcome-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .swatch {
+            display: inline-block;
+            flex: 0 0 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        .positive {
+            background: #43c798;
+        }
+
+        .seeking {
+            background: #8ebaff;
+        }
+
+        .not-seeking {
+            background: #e6ac5b;
+        }
+
+        .unknown {
+            background: #7286a3;
+        }
+
+
+        /* =========================================
+           INTERACTIVE METHODOLOGY LAB
+        ========================================= */
+
+        .explorer {
+            background: var(--navy);
+            border: 1px solid var(--dark-border);
+            color: white;
+            border-radius: 15px;
+            padding: 24px 25px;
+            box-shadow: 0 10px 30px rgba(13, 23, 40, 0.10);
+        }
+
+        .explorer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--dark-border);
+            margin-bottom: 17px;
+        }
+
+        .explorer-head h3 {
+            font-size: 21px;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+            margin: 0 0 5px;
+        }
+
+        .explorer-head p {
+            color: var(--dark-muted);
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .data-label {
+            flex: 0 0 auto;
+            color: #f5cf96;
+            font: 600 11px/1.5 var(--mono);
+            padding: 6px 9px;
+            border: 1px solid #765c3c;
+            border-radius: 5px;
+            background: #30271f;
+        }
+
+        .scenario-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 20px;
+        }
+
+        .scenario-buttons button {
+            padding: 9px 12px;
+            color: #dbe7f8;
+            font-size: 12px;
+            font-weight: 650;
+            border-radius: 7px;
+            background: #203148;
+            border: 1px solid #40536e;
+        }
+
+        .scenario-buttons button[aria-pressed="true"] {
+            background: #dce9ff;
+            color: var(--navy);
+            border-color: #dce9ff;
+        }
+
+        .scenario-buttons button:hover:not([aria-pressed="true"]) {
+            background: #344a65;
+        }
+
+        .cohort-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .cohort-card {
+            min-width: 0;
+            background: #142338;
+            border: 1px solid #324964;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .cohort-card h4 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .cohort-total {
+            font: 12px/1.5 var(--mono);
+            color: var(--dark-muted);
+            margin: 3px 0 14px;
+        }
+
+        .outcome-bar {
+            display: flex;
+            height: 19px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #26384e;
+            margin-bottom: 11px;
+        }
+
+        .outcome-bar span {
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .count-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px 7px;
+            margin: 0 0 18px;
+        }
+
+        .count-list div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--dark-muted);
+            line-height: 1.3;
+        }
+
+        .count-list strong {
+            color: #eef4ff;
+            font: 650 11px/1.4 var(--mono);
+            margin-left: auto;
+        }
+
+        .count-list .swatch {
+            flex-basis: 7px;
+            width: 7px;
+            height: 7px;
+        }
+
+        .rate-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            border-top: 1px solid var(--dark-border);
+            padding-top: 14px;
+        }
+
+        .rate-name {
+            font-size: 12px;
+            color: var(--dark-muted);
+            line-height: 1.45;
+        }
+
+        .rate-value {
+            display: block;
+            color: #f0f5fd;
+            font-size: clamp(27px, 4vw, 37px);
+            font-weight: 750;
+            line-height: 1.3;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+            margin-top: 4px;
+        }
+
+        .positive-rate {
+            color: var(--mint);
+        }
+
+        .denominator {
+            font: 11px/1.5 var(--mono);
+            color: var(--dark-muted);
+            margin-top: 3px;
+        }
+
+        .all-rate {
+            border-top: 1px solid var(--dark-border);
+            margin: 15px 0 0;
+            padding-top: 11px;
+            font-size: 12px;
+            color: var(--dark-muted);
+        }
+
+        .all-rate strong {
+            color: #f5f7fb;
+        }
+
+        .insight {
+            background: #1b2b40;
+            border: 1px solid #38506d;
+            border-radius: 8px;
+            padding: 13px 15px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #d6e2f2;
+        }
+
+        .insight strong {
+            color: var(--mint);
+        }
+
+        .explorer-note {
+            margin: 16px 0 0;
+            color: var(--dark-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin-top: 14px;
+        }
+
+        .formula {
+            background: var(--blue-soft);
+            color: #2d4b84;
+            font: 600 12px/1.6 var(--mono);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-top: 12px;
+        }
+
+
+        /* =========================================
+           RESEARCH AND DEVELOPMENT
+        ========================================= */
+
+        .research-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .research-list li {
+            display: grid;
+            grid-template-columns: minmax(155px, 0.65fr) minmax(0, 1.35fr);
+            gap: 16px;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .research-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .research-list strong {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .research-list span {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 16px 0 0;
+        }
+
+        .tech span {
+            font: 500 12px/1.5 var(--mono);
+            background: var(--blue-soft);
+            color: #304a85;
+            border-radius: 5px;
+            padding: 6px 9px;
+        }
+
+        .progress-card {
+            padding: 23px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            border-top: 3px solid var(--blue);
+        }
+
+        .progress-card.planned {
+            border-top-color: #91a3bd;
+        }
+
+        .progress-card h3 {
+            font-size: 19px;
+            letter-spacing: -0.4px;
+            margin: 0 0 8px;
+        }
+
+        .progress-card ul {
+            margin: 0;
+            padding-left: 19px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .progress-card li {
+            margin: 8px 0;
+        }
+
+        .privacy-note {
+            font-size: 13px;
+            color: var(--muted);
+            padding: 17px 20px;
+            background: var(--green-soft);
+            border: 1px solid #c5e9dc;
+            border-radius: 9px;
+            margin-top: 15px;
+        }
+
+        .privacy-note strong {
+            color: #12634f;
+        }
+
+
+        /* =========================================
+           FOOTER AND RESPONSIVE DESIGN
+        ========================================= */
+
+        .footer {
+            max-width: 1370px;
+            margin: auto;
+            padding: 25px 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 950px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .toc {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 15px;
+            }
+
+            .toc strong {
+                width: 100%;
+                margin: 0 0 5px;
+            }
+
+            .toc a {
+                border: 1px solid var(--border);
+                border-radius: 5px;
+                padding: 6px 10px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            main {
+                padding: 28px 16px 58px;
+            }
+
+            .nav-inner {
+                padding: 12px 16px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .summary-strip {
+                grid-template-columns: 1fr;
+                gap: 13px;
+                margin-bottom: 25px;
+                padding: 17px 0;
+            }
+
+            .summary-strip div,
+            .summary-strip div:first-child {
+                padding: 0 0 0 12px;
+                border-left: 2px solid var(--border);
+            }
+
+            .grid-two,
+            .grid-three,
+            .cohort-grid,
+            .definition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .source-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .architecture,
+            .explorer {
+                padding: 18px 15px;
+            }
+
+            .explorer-head {
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .research-list li {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding: 15px 16px;
+            }
+
+            .content section {
+                margin-bottom: 34px;
+            }
+
+            .footer {
+                padding: 20px 16px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .outcome-bar span {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <nav class="navbar">
+    <!-- Shared portfolio navigation -->
 
-        <a class="logo" href="index.html">DP.</a>
+    <nav class="nav" aria-label="Portfolio navigation">
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#about">About</a>
-            <a href="https://github.com/dev-neuronet">GitHub</a>
+        <div class="nav-inner">
+
+            <a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a>
+
+            <div class="nav-links">
+
+                <a class="active" href="projects-v3.html">Work</a>
+                <a href="lab.html">Lab</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html">Skills</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
         </div>
 
     </nav>
 
 
-    <main class="case-study">
+    <main>
 
-        <!-- Project introduction -->
-        <section class="case-intro">
+        <!-- Project overview -->
 
-            <a href="index.html#projects">← All projects</a>
+        <p class="breadcrumb">
+            <a href="projects-v3.html">Selected work</a>
+            <span>/</span>
+            Institutional research
+        </p>
 
-            <p class="eyebrow">
-                DATA ANALYTICS · STATISTICS · BUSINESS INTELLIGENCE
-            </p>
+        <header class="hero">
 
-            <h1>Student Career Outcomes Intelligence</h1>
+            <div>
 
-            <p>
-                Developing a multi-cohort analytics framework
-                to understand graduate career outcomes,
-                internship participation and career service engagement.
-            </p>
+                <p class="eyebrow">
+                    STATISTICAL ANALYTICS · INSTITUTIONAL RESEARCH
+                </p>
 
-            <p>
-                University of Denver | Data Analyst Assistant
-            </p>
+                <h1>
+                    Student career<br>
+                    <span>outcomes intelligence.</span>
+                </h1>
 
-            <p>
-                <strong>Project status: In progress</strong>
-            </p>
+                <p class="lead">
+                    Developing a multi-cohort analytical framework to understand
+                    graduate career outcomes, internship participation and career
+                    service engagement, while accounting for gaps in outcome data.
+                </p>
 
-        </section>
-
-
-        <!-- Business objective -->
-        <section>
-
-            <h2>Project Objective</h2>
-
-            <p>
-                Universities need reliable information about
-                graduate career outcomes to evaluate student
-                support services and inform institutional decisions.
-            </p>
-
-            <p>
-                This project examines relationships between
-                academic characteristics, internship participation,
-                career service engagement and post-graduation outcomes.
-            </p>
-
-        </section>
-
-
-        <!-- Project context -->
-        <section>
-
-            <h2>Research Context</h2>
-
-            <p>
-                The project builds upon previous research
-                conducted at the University of Denver.
-            </p>
-
-            <p>
-                My work focuses on extending the earlier
-                analysis using newer data, multiple academic
-                cohorts and a broader institutional perspective.
-            </p>
-
-        </section>
-
-
-        <!-- Data integration -->
-        <section>
-
-            <h2>Data Integration and Preparation</h2>
-
-            <div class="project-grid">
-
-                <article class="project-card">
-
-                    <h3>Academic Data</h3>
-
-                    <p>
-                        Degree levels, academic programs,
-                        colleges and graduation cohorts.
-                    </p>
-
-                </article>
-
-                <article class="project-card">
-
-                    <h3>Career Outcomes</h3>
-
-                    <p>
-                        Employment, further education,
-                        seeking status and outcome availability.
-                    </p>
-
-                </article>
-
-                <article class="project-card">
-
-                    <h3>Career Engagement</h3>
-
-                    <p>
-                        Internship participation, career service
-                        engagement and event attendance.
-                    </p>
-
-                </article>
+                <a class="primary-button" href="#methods-explorer">
+                    Explore the methodology ↓
+                </a>
 
             </div>
 
-            <p>
-                The data preparation process includes cleaning,
-                standardization, missing-value analysis,
-                duplicate handling and dataset integration.
-            </p>
+            <aside class="project-aside">
 
-        </section>
+                <dl>
+
+                    <div>
+                        <dt>Institution</dt>
+                        <dd>University of Denver</dd>
+                    </div>
+
+                    <div>
+                        <dt>Role</dt>
+                        <dd>Data Analyst Assistant</dd>
+                    </div>
+
+                    <div>
+                        <dt>Project status</dt>
+                        <dd class="status">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            In progress
+                        </dd>
+                    </div>
+
+                </dl>
+
+            </aside>
+
+        </header>
 
 
-        <!-- Outcome classification -->
-        <section>
+        <div class="summary-strip">
 
-            <h2>Outcome Classification Framework</h2>
-
-            <p>
-                Career outcomes are standardized into four
-                primary categories to support consistent analysis.
-            </p>
-
-            <div class="diagram-grid">
-
-                <div class="diagram-node">
-                    <h3>Positive Outcome</h3>
-                    <p>
-                        Confirmed positive post-graduation outcomes.
-                    </p>
-                </div>
-
-                <div class="diagram-node">
-                    <h3>Seeking</h3>
-                    <p>
-                        Graduates actively pursuing an opportunity.
-                    </p>
-                </div>
-
-                <div class="diagram-node">
-                    <h3>Not Seeking</h3>
-                    <p>
-                        Graduates not currently pursuing an opportunity.
-                    </p>
-                </div>
-
-                <div class="diagram-node">
-                    <h3>No Information</h3>
-                    <p>
-                        Graduates whose outcome is unknown.
-                    </p>
-                </div>
-
+            <div>
+                <strong>Multi-cohort analysis</strong>
+                <span>Academic and graduation characteristics</span>
             </div>
 
-        </section>
+            <div>
+                <strong>Outcome knowledge</strong>
+                <span>Separate reporting coverage from known outcomes</span>
+            </div>
+
+            <div>
+                <strong>Engagement analysis</strong>
+                <span>Internships and career development services</span>
+            </div>
+
+        </div>
 
 
-        <!-- Analytical framework -->
-        <section>
+        <div class="layout">
 
-            <h2>Analytical Framework</h2>
+            <nav class="toc" aria-label="Case study sections">
 
-            <ul>
-                <li>Overall career outcome distributions</li>
-                <li>Knowledge rates and missing-data patterns</li>
-                <li>Comparisons across degree levels and colleges</li>
-                <li>Internship participation and career outcomes</li>
-                <li>Career service engagement and outcomes</li>
-                <li>Differences across academic cohorts</li>
-                <li>Statistical hypothesis testing and effect sizes</li>
-            </ul>
+                <strong>In this case study</strong>
 
-        </section>
+                <a href="#objective">Research objective</a>
+                <a href="#integration">Data integration</a>
+                <a href="#classification">Outcome classification</a>
+                <a href="#methods-explorer">Interactive methodology</a>
+                <a href="#analysis">Research methodology</a>
+                <a href="#progress">My contribution</a>
+                <a href="#value">Institutional value</a>
 
-
-        <!-- Research methodology -->
-        <section>
-
-            <h2>Statistical Considerations</h2>
-
-            <p>
-                A major consideration is that differences
-                in observed career outcomes may also be
-                influenced by differences in data availability.
-            </p>
-
-            <p>
-                The analysis distinguishes outcome knowledge
-                rates from positive outcome rates and considers
-                potential selection bias, missing information
-                and confounding factors.
-            </p>
-
-            <p>
-                Observed associations are not automatically
-                interpreted as evidence of causation.
-            </p>
-
-        </section>
+            </nav>
 
 
-        <!-- Current development -->
-        <section>
+            <article class="content">
 
-            <h2>Current Development</h2>
+                <!-- Research objective -->
 
-            <p>
-                Initial work includes dataset preparation,
-                outcome classification, descriptive analysis
-                and comparisons across academic and career
-                engagement characteristics.
-            </p>
+                <section id="objective">
 
-            <p>
-                Further development will include deeper
-                event-level analysis, statistical testing
-                and longitudinal career outcome comparisons
-                as additional data becomes available.
-            </p>
+                    <h2>Understanding what happens after graduation</h2>
 
-        </section>
+                    <p>
+                        Reliable career outcome information helps universities evaluate
+                        their student support services, identify gaps in reporting and
+                        make better-informed institutional decisions.
+                    </p>
+
+                    <p>
+                        This project builds on earlier University of Denver research.
+                        My current work extends that analysis using newer data,
+                        additional academic cohorts and a broader institutional
+                        perspective.
+                    </p>
+
+                    <div class="grid-three">
+
+                        <article class="panel">
+
+                            <h3>Academic context</h3>
+
+                            <p>
+                                How do outcomes differ across degree levels,
+                                colleges and graduation cohorts?
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Career preparation</h3>
+
+                            <p>
+                                How is internship participation associated with
+                                observed post-graduation outcomes?
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Service engagement</h3>
+
+                            <p>
+                                Which patterns appear when career service
+                                participation and outcome knowledge are compared?
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="callout">
+
+                        <strong>Research principle:</strong>
+
+                        A poorly documented outcome is not necessarily an unsuccessful
+                        outcome. Missing information must be analyzed separately.
+
+                    </div>
+
+                </section>
 
 
-        <!-- Business value -->
-        <section>
+                <!-- Data integration -->
 
-            <h2>Institutional Value</h2>
+                <section id="integration">
 
-            <ul>
-                <li>Improve understanding of student career outcomes.</li>
-                <li>Identify differences across student groups and cohorts.</li>
-                <li>Support evaluation of career development services.</li>
-                <li>Identify areas requiring improved data collection.</li>
-                <li>Support evidence-based institutional decisions.</li>
-            </ul>
+                    <h2>Building an analytical dataset</h2>
 
-        </section>
+                    <p>
+                        Integrate academic, career outcome and engagement records
+                        using consistent identifiers, cohort definitions and
+                        validated business rules.
+                    </p>
+
+                    <div class="architecture">
+
+                        <h3>Data integration workflow</h3>
+
+                        <div class="source-grid">
+
+                            <div class="node">
+
+                                <strong>Academic records</strong>
+
+                                <p>
+                                    Degree levels, programs, colleges
+                                    and graduation cohorts
+                                </p>
+
+                            </div>
+
+                            <div class="node">
+
+                                <strong>Career outcomes</strong>
+
+                                <p>
+                                    Employment, continuing education
+                                    and outcome availability
+                                </p>
+
+                            </div>
+
+                            <div class="node">
+
+                                <strong>Engagement records</strong>
+
+                                <p>
+                                    Internships, services and events
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flow-arrow" aria-hidden="true">↓</div>
+
+                        <div class="node central-node">
+
+                            <strong>Data preparation and integration</strong>
+
+                            <p>
+                                Standardization · Missing values · Duplicate handling
+                                · Join validation
+                            </p>
+
+                        </div>
+
+                        <div class="flow-arrow" aria-hidden="true">↓</div>
+
+                        <div class="node central-node">
+
+                            <strong>Consistent analysis definitions</strong>
+
+                            <p>
+                                Cohort assignment · Outcome classification
+                                · Engagement groups
+                            </p>
+
+                        </div>
+
+                        <div class="flow-arrow" aria-hidden="true">↓</div>
+
+                        <div class="node final-node">
+
+                            <strong>Cohort-level research and reporting</strong>
+
+                            <p>
+                                Knowledge rates · Outcome distributions
+                                · Group comparisons
+                            </p>
+
+                        </div>
+
+                        <p class="architecture-caption">
+                            Conceptual workflow. No institutional records,
+                            identifiers or actual results are displayed.
+                        </p>
+
+                    </div>
+
+                    <div class="callout">
+
+                        <strong>Data quality:</strong>
+
+                        Students may have multiple academic or engagement records.
+                        Check record uniqueness and join cardinality before
+                        calculating graduate-level metrics.
+
+                    </div>
+
+                </section>
 
 
-        <!-- Technologies -->
-        <section>
+                <!-- Classification framework -->
 
-            <h2>Technologies and Expertise</h2>
+                <section id="classification">
 
-            <p>
-                Python · Pandas · NumPy · Statistical Analysis ·
-                Data Cleaning · Exploratory Data Analysis ·
-                Data Visualization · Tableau
-            </p>
+                    <h2>Standardizing career outcomes</h2>
 
-            <p>
-                This public case study does not disclose student
-                records, personally identifiable information
-                or confidential institutional findings.
-            </p>
+                    <p>
+                        Four outcome categories support consistent comparisons.
+                        Unknown outcomes remain visible rather than being treated
+                        as negative outcomes or silently removed.
+                    </p>
 
-        </section>
+                    <div class="grid-two">
+
+                        <article class="outcome-card">
+
+                            <h3>
+                                <span class="swatch positive" aria-hidden="true"></span>
+                                Positive outcome
+                            </h3>
+
+                            <p>
+                                Confirmed positive post-graduation outcomes,
+                                such as employment or further education.
+                            </p>
+
+                        </article>
+
+                        <article class="outcome-card">
+
+                            <h3>
+                                <span class="swatch seeking" aria-hidden="true"></span>
+                                Seeking
+                            </h3>
+
+                            <p>
+                                Graduates actively pursuing a post-graduation
+                                opportunity.
+                            </p>
+
+                        </article>
+
+                        <article class="outcome-card">
+
+                            <h3>
+                                <span class="swatch not-seeking" aria-hidden="true"></span>
+                                Not seeking
+                            </h3>
+
+                            <p>
+                                Graduates not currently pursuing an opportunity.
+                            </p>
+
+                        </article>
+
+                        <article class="outcome-card">
+
+                            <h3>
+                                <span class="swatch unknown" aria-hidden="true"></span>
+                                No information
+                            </h3>
+
+                            <p>
+                                Graduates for whom a post-graduation outcome
+                                is not known.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Interactive methodology demonstration -->
+
+                <section id="methods-explorer">
+
+                    <h2>Why the denominator matters</h2>
+
+                    <p>
+                        A cohort may appear to have stronger career outcomes simply
+                        because more of its graduates have a recorded outcome.
+                        Compare knowledge rates and positive outcomes separately.
+                    </p>
+
+                    <div class="explorer">
+
+                        <div class="explorer-head">
+
+                            <div>
+
+                                <h3>Outcome coverage explorer</h3>
+
+                                <p>
+                                    Compare two fictional graduation cohorts
+                                    under different reporting conditions.
+                                </p>
+
+                            </div>
+
+                            <div class="data-label">Fictional data</div>
+
+                        </div>
+
+                        <div class="scenario-buttons"
+                             aria-label="Select hypothetical scenario" hidden>
+
+                            <button type="button"
+                                    data-scenario="0"
+                                    aria-pressed="true">
+                                Different coverage
+                            </button>
+
+                            <button type="button"
+                                    data-scenario="1"
+                                    aria-pressed="false">
+                                Different outcomes
+                            </button>
+
+                            <button type="button"
+                                    data-scenario="2"
+                                    aria-pressed="false">
+                                Unknown outcomes
+                            </button>
+
+                        </div>
+
+
+                        <!-- Static values are available before JavaScript loads. -->
+
+                        <div class="cohort-grid">
+
+                            <article class="cohort-card" id="cohort-a">
+
+                                <h4>Cohort A</h4>
+
+                                <p class="cohort-total">
+                                    <span data-field="total">100</span> fictional graduates
+                                </p>
+
+                                <div class="outcome-bar" aria-hidden="true">
+
+                                    <span class="positive"
+                                          data-bar="positive"
+                                          style="width: 72%"></span>
+
+                                    <span class="seeking"
+                                          data-bar="seeking"
+                                          style="width: 6%"></span>
+
+                                    <span class="not-seeking"
+                                          data-bar="notSeeking"
+                                          style="width: 2%"></span>
+
+                                    <span class="unknown"
+                                          data-bar="unknown"
+                                          style="width: 20%"></span>
+
+                                </div>
+
+                                <div class="count-list">
+
+                                    <div>
+                                        <span class="swatch positive"></span>
+                                        Positive
+                                        <strong data-field="positive">72</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch seeking"></span>
+                                        Seeking
+                                        <strong data-field="seeking">6</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch not-seeking"></span>
+                                        Not seeking
+                                        <strong data-field="notSeeking">2</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch unknown"></span>
+                                        No information
+                                        <strong data-field="unknown">20</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="rate-row">
+
+                                    <div>
+
+                                        <div class="rate-name">Knowledge rate</div>
+
+                                        <strong class="rate-value"
+                                                data-field="knowledgeRate">
+                                            80%
+                                        </strong>
+
+                                        <div class="denominator"
+                                             data-field="knowledgeFraction">
+                                            80 / 100
+                                        </div>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="rate-name">Positive among known</div>
+
+                                        <strong class="rate-value positive-rate"
+                                                data-field="positiveRate">
+                                            90%
+                                        </strong>
+
+                                        <div class="denominator"
+                                             data-field="positiveFraction">
+                                            72 / 80
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="all-rate">
+
+                                    Recorded positives among all graduates:
+
+                                    <strong data-field="allRate">72%</strong>
+
+                                </p>
+
+                            </article>
+
+
+                            <article class="cohort-card" id="cohort-b">
+
+                                <h4>Cohort B</h4>
+
+                                <p class="cohort-total">
+                                    <span data-field="total">100</span> fictional graduates
+                                </p>
+
+                                <div class="outcome-bar" aria-hidden="true">
+
+                                    <span class="positive"
+                                          data-bar="positive"
+                                          style="width: 54%"></span>
+
+                                    <span class="seeking"
+                                          data-bar="seeking"
+                                          style="width: 4%"></span>
+
+                                    <span class="not-seeking"
+                                          data-bar="notSeeking"
+                                          style="width: 2%"></span>
+
+                                    <span class="unknown"
+                                          data-bar="unknown"
+                                          style="width: 40%"></span>
+
+                                </div>
+
+                                <div class="count-list">
+
+                                    <div>
+                                        <span class="swatch positive"></span>
+                                        Positive
+                                        <strong data-field="positive">54</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch seeking"></span>
+                                        Seeking
+                                        <strong data-field="seeking">4</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch not-seeking"></span>
+                                        Not seeking
+                                        <strong data-field="notSeeking">2</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="swatch unknown"></span>
+                                        No information
+                                        <strong data-field="unknown">40</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="rate-row">
+
+                                    <div>
+
+                                        <div class="rate-name">Knowledge rate</div>
+
+                                        <strong class="rate-value"
+                                                data-field="knowledgeRate">
+                                            60%
+                                        </strong>
+
+                                        <div class="denominator"
+                                             data-field="knowledgeFraction">
+                                            60 / 100
+                                        </div>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="rate-name">Positive among known</div>
+
+                                        <strong class="rate-value positive-rate"
+                                                data-field="positiveRate">
+                                            90%
+                                        </strong>
+
+                                        <div class="denominator"
+                                             data-field="positiveFraction">
+                                            54 / 60
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="all-rate">
+
+                                    Recorded positives among all graduates:
+
+                                    <strong data-field="allRate">54%</strong>
+
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                        <div class="insight" aria-live="polite">
+
+                            <strong id="insight-heading">
+                                Same positive rate; different reporting coverage.
+                            </strong>
+
+                            <span id="insight-text">
+                                Both cohorts have 90% positive outcomes among
+                                graduates with known outcomes, despite different
+                                knowledge rates. Unknown outcomes cannot be assumed
+                                to be unsuccessful.
+                            </span>
+
+                        </div>
+
+                        <p class="explorer-note">
+                            Illustrative counts only, created to demonstrate analytical
+                            methodology. These are not University of Denver data or
+                            research findings.
+                        </p>
+
+                    </div>
+
+
+                    <div class="definition-grid">
+
+                        <article class="panel">
+
+                            <h3>Knowledge rate</h3>
+
+                            <p>
+                                Measures how many graduates have an outcome recorded,
+                                including those seeking or not seeking.
+                            </p>
+
+                            <div class="formula">
+                                Known outcomes / Total graduates × 100
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Positive outcome rate among known</h3>
+
+                            <p>
+                                Measures the positive share of graduates whose
+                                outcomes are known, using this project's definition.
+                            </p>
+
+                            <div class="formula">
+                                Positive outcomes / Known outcomes × 100
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Research methodology -->
+
+                <section id="analysis">
+
+                    <h2>Research methodology</h2>
+
+                    <p>
+                        The analytical framework connects group-level comparisons
+                        to data quality, uncertainty and interpretation.
+                    </p>
+
+                    <ul class="research-list">
+
+                        <li>
+
+                            <strong>Descriptive analysis</strong>
+
+                            <span>
+                                Outcome distributions, knowledge rates and
+                                missing-data patterns across graduate groups.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Academic segmentation</strong>
+
+                            <span>
+                                Comparisons by degree level, college and
+                                graduation cohort using consistent denominators.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Career engagement</strong>
+
+                            <span>
+                                Compare internship participation and service
+                                engagement with both outcome knowledge and
+                                recorded positive outcomes.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Statistical inference</strong>
+
+                            <span>
+                                Planned hypothesis tests and effect-size estimates,
+                                subject to sample size and appropriate assumptions.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Longitudinal analysis</strong>
+
+                            <span>
+                                Planned comparisons across multiple years as
+                                additional compatible records become available.
+                            </span>
+
+                        </li>
+
+                    </ul>
+
+                    <div class="callout">
+
+                        <strong>Interpretation:</strong>
+
+                        Differences in observed outcomes may reflect reporting
+                        coverage, selection effects and confounding variables.
+                        An association between engagement and outcomes is not
+                        evidence of causation on its own.
+
+                    </div>
+
+                </section>
+
+
+                <!-- Contribution and current status -->
+
+                <section id="progress">
+
+                    <h2>My contribution and current progress</h2>
+
+                    <p>
+                        The project extends previous institutional research.
+                        My contribution focuses on preparing newer data,
+                        implementing consistent definitions and developing
+                        analytical comparisons across academic and engagement groups.
+                    </p>
+
+                    <div class="grid-two">
+
+                        <article class="progress-card">
+
+                            <h3>Initial work</h3>
+
+                            <ul>
+
+                                <li>
+                                    Data preparation, standardization and
+                                    integration.
+                                </li>
+
+                                <li>
+                                    Outcome classification and missing-data
+                                    analysis.
+                                </li>
+
+                                <li>
+                                    Descriptive comparisons across academic
+                                    and career engagement characteristics.
+                                </li>
+
+                            </ul>
+
+                        </article>
+
+                        <article class="progress-card planned">
+
+                            <h3>Next phase</h3>
+
+                            <ul>
+
+                                <li>
+                                    Deeper event-level engagement analysis.
+                                </li>
+
+                                <li>
+                                    Statistical testing and effect-size
+                                    interpretation.
+                                </li>
+
+                                <li>
+                                    Multi-year comparisons as additional
+                                    data becomes available.
+                                </li>
+
+                            </ul>
+
+                        </article>
+
+                    </div>
+
+                    <div class="tech" aria-label="Tools and techniques">
+
+                        <span>Python</span>
+                        <span>Pandas</span>
+                        <span>NumPy</span>
+                        <span>Data Integration</span>
+                        <span>Statistical Analysis</span>
+                        <span>Exploratory Data Analysis</span>
+                        <span>Data Visualization</span>
+                        <span>Tableau</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Institutional value -->
+
+                <section id="value">
+
+                    <h2>Supporting institutional decisions</h2>
+
+                    <p>
+                        The intended value is to strengthen understanding of
+                        career outcomes and help stakeholders decide where
+                        further research or improved data collection is needed.
+                    </p>
+
+                    <div class="grid-three">
+
+                        <article class="panel">
+
+                            <h3>Better visibility</h3>
+
+                            <p>
+                                Identify where outcome information is available
+                                and where reporting gaps remain.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Program evaluation</h3>
+
+                            <p>
+                                Support evidence-informed evaluation of career
+                                development services and student engagement.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Research continuity</h3>
+
+                            <p>
+                                Establish consistent definitions and methods
+                                for subsequent cohort comparisons.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="privacy-note">
+
+                        <strong>Public portfolio scope:</strong>
+
+                        This ongoing research case study describes methodology
+                        and intended institutional value, not confidential findings.
+                        No student-level records or personally identifiable
+                        information are disclosed.
+
+                    </div>
+
+                </section>
+
+
+                <a class="primary-button" href="projects-v3.html">
+                    Explore other projects →
+                </a>
+
+            </article>
+
+        </div>
 
     </main>
 
 
-    <footer>
+    <footer class="footer">
 
-        <p>Debasis Pani | Denver, Colorado</p>
+        <span>Debasis Pani · Data Science &amp; Applied AI</span>
 
-        <a href="https://github.com/dev-neuronet">GitHub</a>
+        <a href="home-v3.html">Back to portfolio</a>
+
+        <a href="lab.html">Engineering Lab</a>
+
+        <a href="contact.html">Contact →</a>
 
     </footer>
+
+
+    <script>
+
+        // Explicitly fictional scenarios, not institutional research data.
+        // All displayed rates are calculated from the four outcome counts.
+
+        const scenarios = [
+
+            {
+                a: {
+                    positive: 72,
+                    seeking: 6,
+                    notSeeking: 2,
+                    unknown: 20
+                },
+
+                b: {
+                    positive: 54,
+                    seeking: 4,
+                    notSeeking: 2,
+                    unknown: 40
+                },
+
+                heading: "Same positive rate; different reporting coverage.",
+
+                explanation:
+                    " Both cohorts have 90% positive outcomes among graduates " +
+                    "with known outcomes, despite different knowledge rates. " +
+                    "Unknown outcomes cannot be assumed to be unsuccessful."
+            },
+
+            {
+                a: {
+                    positive: 72,
+                    seeking: 6,
+                    notSeeking: 2,
+                    unknown: 20
+                },
+
+                b: {
+                    positive: 56,
+                    seeking: 18,
+                    notSeeking: 6,
+                    unknown: 20
+                },
+
+                heading: "Same knowledge rate; different known outcomes.",
+
+                explanation:
+                    " Both cohorts have 80% knowledge rates. Cohort A has a " +
+                    "higher positive share among known outcomes: 90% versus 70%. " +
+                    "Further analysis is needed to assess why."
+            },
+
+            {
+                a: {
+                    positive: 72,
+                    seeking: 6,
+                    notSeeking: 2,
+                    unknown: 20
+                },
+
+                b: {
+                    positive: 0,
+                    seeking: 0,
+                    notSeeking: 0,
+                    unknown: 100
+                },
+
+                heading: "No recorded outcomes means no known-outcome rate.",
+
+                explanation:
+                    " Cohort B has no known outcomes, so its positive rate among " +
+                    "known graduates is undefined, not 0%. The observed zero " +
+                    "positive outcomes cannot establish its true outcome rate."
+            }
+
+        ];
+
+
+        function percentage(numerator, denominator) {
+
+            if (denominator === 0) {
+                return "N/A";
+            }
+
+            return (
+                (numerator / denominator * 100)
+                    .toFixed(1)
+                    .replace(/\.0$/, "") + "%"
+            );
+
+        }
+
+
+        function summarize(data) {
+
+            const known =
+                data.positive +
+                data.seeking +
+                data.notSeeking;
+
+            const total = known + data.unknown;
+
+            return {
+
+                ...data,
+
+                known: known,
+
+                total: total,
+
+                knowledgeRate: percentage(known, total),
+
+                positiveRate: percentage(data.positive, known),
+
+                allRate: percentage(data.positive, total),
+
+                knowledgeFraction: known + " / " + total,
+
+                positiveFraction: known > 0
+                    ? data.positive + " / " + known
+                    : "No known outcomes"
+
+            };
+
+        }
+
+
+        function renderCohort(element, data) {
+
+            const result = summarize(data);
+
+            element.querySelectorAll("[data-field]").forEach(field => {
+
+                const name = field.dataset.field;
+
+                field.textContent = result[name];
+
+            });
+
+            element.querySelectorAll("[data-bar]").forEach(segment => {
+
+                const name = segment.dataset.bar;
+
+                segment.style.width = result.total > 0
+                    ? (result[name] / result.total * 100) + "%"
+                    : "0%";
+
+            });
+
+        }
+
+
+        const controls = document.querySelector(".scenario-buttons");
+
+        const buttons = Array.from(
+            controls.querySelectorAll("button")
+        );
+
+
+        function selectScenario(index) {
+
+            const scenario = scenarios[index];
+
+            renderCohort(
+                document.getElementById("cohort-a"),
+                scenario.a
+            );
+
+            renderCohort(
+                document.getElementById("cohort-b"),
+                scenario.b
+            );
+
+            document.getElementById("insight-heading").textContent =
+                scenario.heading;
+
+            document.getElementById("insight-text").textContent =
+                scenario.explanation;
+
+            buttons.forEach((button, i) => {
+
+                button.setAttribute(
+                    "aria-pressed",
+                    i === index ? "true" : "false"
+                );
+
+            });
+
+        }
+
+
+        buttons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectScenario(
+                    Number(button.dataset.scenario)
+                );
+
+            });
+
+        });
+
+
+        controls.hidden = false;
+
+        selectScenario(0);
+
+    </script>
 
 </body>
 
