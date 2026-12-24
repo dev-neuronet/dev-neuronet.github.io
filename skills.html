@@ -1,224 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Technical Expertise | Debasis Pani</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Debasis Pani's applied data science, machine learning, deep learning and engineering capabilities, with evidence from projects and professional experience.">
+<title>Technical Skills | Debasis Pani</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#101828;--muted:#526178;--border:#dbe2eb;--blue:#2452d8;--soft:#edf2ff;--green:#08785a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #7899fa;outline-offset:4px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1370px;margin:auto;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:22px;font-weight:780;letter-spacing:-1.2px;color:var(--ink)}.brand span{color:var(--blue)}.nav-links{display:flex;flex-wrap:wrap;gap:25px}.nav-links a{font-size:14px;color:var(--ink)}.nav-links a.active{color:var(--blue)}main{max-width:1370px;margin:auto;padding:45px 30px 80px}.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 27px}.breadcrumb span{padding:0 9px}.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.6fr);align-items:end;gap:48px;margin-bottom:39px}.hero h1{font-size:clamp(45px,6.5vw,82px);letter-spacing:-.065em;line-height:1.03;margin:0 0 21px}.hero h1 span{color:var(--blue)}.hero p{font-size:19px;color:var(--muted);max-width:780px;margin:0}.hero-aside{border-left:2px solid var(--blue);padding:2px 0 2px 21px}.hero-aside strong{display:block;font-size:15px}.hero-aside p{font-size:14px;margin:7px 0 0}.jump{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;margin-bottom:43px;border-block:1px solid var(--border)}.jump a{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;font-size:13px;border:1px solid transparent;border-radius:6px;color:#35465e}.jump a:first-child{background:var(--soft);color:var(--blue);border-color:#cbd8fa}.jump a:hover{border-color:#cbd8fa;text-decoration:none;background:#fff}.section-head{margin:0 0 18px;display:flex;align-items:end;justify-content:space-between;gap:18px}.section-head h2{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px;line-height:1.2;margin:0}.section-head p{font-size:14px;color:var(--muted);margin:0}.matrix{border:1px solid var(--border);border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:0 5px 22px rgba(16,24,40,.035)}.matrix-labels,.skill-row{display:grid;grid-template-columns:minmax(180px,.82fr) minmax(240px,1.25fr) minmax(195px,1fr);gap:26px}.matrix-labels{padding:14px 25px;background:#edf1f7;color:#4c5d75;font:650 12px/1.5 var(--mono);letter-spacing:.03em}.skill-row{padding:24px 25px;border-top:1px solid var(--border);align-items:start}.skill-row h3{font-size:21px;letter-spacing:-.55px;line-height:1.28;margin:0 0 7px}.skill-row p{margin:0;font-size:14px;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}.tags span{font:500 12px/1.4 var(--mono);padding:5px 8px;color:#2e4c8a;background:var(--soft);border-radius:5px}.proof{padding-left:20px;border-left:2px solid #cad8fb}.proof p{font-size:14px;margin:0 0 8px}.proof a{font-size:13px;display:block;margin:5px 0;line-height:1.5}.proof strong{display:block;font-size:15px;line-height:1.35;margin-bottom:6px;color:var(--ink)}.proof .metric{color:var(--green);font-size:21px;letter-spacing:-.6px}.section{margin-top:52px}.foundation{display:grid;grid-template-columns:minmax(235px,.8fr) minmax(0,1.35fr);gap:34px;background:#0d1728;color:#f8fafc;border-radius:14px;padding:32px}.foundation h3{font-size:30px;letter-spacing:-1px;line-height:1.25;margin:0 0 12px}.foundation p{font-size:15px;margin:0;color:#b6c5d9}.foundation a{display:inline-block;color:#a1c5ff;margin-top:17px;font-size:14px}.foundation-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 24px}.foundation-grid article{border-top:1px solid #35445a;padding-top:13px}.foundation-grid h4{font-size:15px;color:#f8fafc;margin:0 0 5px}.foundation-grid p{font-size:13px}.roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}.roadmap article{padding:22px 24px;border-right:1px solid var(--border)}.roadmap article:last-child{border-right:0}.roadmap h3{font-size:19px;letter-spacing:-.4px;line-height:1.35;margin:0 0 9px}.roadmap p{font-size:14px;color:var(--muted);margin:0}.roadmap-note{font-size:13px;color:var(--muted);margin:12px 0 0}.footer{max-width:1370px;padding:24px 30px;margin:auto;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}.hero-aside{max-width:650px}.matrix-labels,.skill-row{grid-template-columns:minmax(140px,.8fr) minmax(200px,1.2fr) minmax(170px,1fr);gap:14px}.skill-row,.matrix-labels{padding-inline:18px}.foundation{grid-template-columns:1fr;gap:24px}.roadmap article{padding:18px}}
+@media(max-width:700px){main{padding:30px 16px 58px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:45px}.hero p{font-size:16px}.hero-aside p{font-size:13px}.jump{margin-bottom:30px}.jump a{padding:7px 10px;font-size:12px}.section-head{flex-direction:column;align-items:start;gap:6px}.matrix-labels{display:none}.skill-row{grid-template-columns:1fr;gap:15px;padding:22px 18px}.skill-row:first-of-type{border-top:0}.proof{padding-left:13px}.section{margin-top:38px}.foundation{padding:23px 18px}.foundation-grid{grid-template-columns:1fr;gap:14px}.roadmap{grid-template-columns:1fr}.roadmap article{border-right:0;border-bottom:1px solid var(--border)}.roadmap article:last-child{border-bottom:0}.footer{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
+<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a href="lab.html">Lab</a><a href="experience.html">Experience</a><a class="active" href="skills.html" aria-current="page">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
+<main>
+<p class="breadcrumb"><a href="home-v3.html">Portfolio</a><span>/</span>Technical skills</p>
+<header class="hero"><div><h1>What I can <span>build.</span></h1><p>I combine applied machine learning and analytical methods with an engineering background in complex technology systems.</p></div><aside class="hero-aside"><strong>Evidence over self-ratings.</strong><p>Each capability is connected to a project, coursework or professional experience. My AI engineering skills continue to evolve through hands-on work.</p></aside></header>
+<nav class="jump" aria-label="Skills sections"><a href="#applied">Applied skills ↓</a><a href="#engineering">Engineering background ↓</a><a href="#learning">Next areas of focus ↓</a></nav>
 
-<main class="case-study">
+<section id="applied" aria-labelledby="applied-title">
+<div class="section-head"><h2 id="applied-title">Applied technical skills</h2><p>Methods, tools and supporting work</p></div>
+<div class="matrix">
+<div class="matrix-labels" aria-hidden="true"><span>CAPABILITY</span><span>METHODS &amp; TOOLS</span><span>PROJECT EVIDENCE</span></div>
+<!-- Add another skill-row when a completed project demonstrates a new capability. -->
+<article class="skill-row">
+<div><h3>Machine learning &amp; forecasting</h3><p>Predictive modeling for operational decisions.</p></div>
+<div><div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>ARIMA / SARIMA</span></div><p>Regression, classification, clustering, lag and seasonality features, rolling validation, model selection, RMSE and WAPE.</p></div>
+<div class="proof"><strong>Inventory intelligence</strong><p>Seven regular-demand models, intermittent-demand routing and 65-week forecasting.</p><a href="forecasting.html">Read case study →</a><a href="forecast-demo-v3.html">Try the synthetic-data benchmark →</a></div>
+</article>
+<article class="skill-row">
+<div><h3>Deep learning &amp; computer vision</h3><p>Experiment design and image-based prediction.</p></div>
+<div><div class="tags"><span>TensorFlow</span><span>Keras</span><span>CNNs</span><span>EfficientNetB0</span></div><p>Image preprocessing, custom CNNs, transfer learning, fine-tuning and evaluation against a baseline.</p></div>
+<div class="proof"><strong class="metric">58.4% lower MAE</strong><p>Calorie prediction error on the held-out test set versus the mean baseline.</p><a href="nutrition.html">Explore nutrition experiment →</a></div>
+</article>
+<article class="skill-row">
+<div><h3>Data processing &amp; databases</h3><p>Preparing reliable data for analysis and modeling.</p></div>
+<div><div class="tags"><span>Snowflake</span><span>Snowpark</span><span>Pandas</span><span>SQL (foundational)</span></div><p>Cleaning, validation, transformations, feature engineering, relational database design and cloud-based processing workflows.</p></div>
+<div class="proof"><strong>Forecasting data pipeline</strong><p>Weekly demand histories and feature generation within a cloud data environment.</p><a href="forecasting.html">View implementation →</a></div>
+</article>
+<article class="skill-row">
+<div><h3>Statistics &amp; research analytics</h3><p>Understanding patterns, data quality and uncertainty.</p></div>
+<div><div class="tags"><span>Python</span><span>NumPy</span><span>Pandas</span><span>R (coursework)</span></div><p>Exploratory analysis, descriptive statistics, cohort comparisons, missing-data analysis and statistical inference coursework.</p></div>
+<div class="proof"><strong>University career outcomes</strong><p>Ongoing research on graduate outcomes, internship participation and career service engagement.</p><a href="career-outcomes.html">View research in progress →</a></div>
+</article>
+<article class="skill-row">
+<div><h3>Business intelligence &amp; text analytics</h3><p>Turning data into usable reports and dashboards.</p></div>
+<div><div class="tags"><span>Tableau</span><span>Power BI</span><span>Power Query</span><span>Qualtrics</span><span>TextBlob</span></div><p>Interactive dashboards, KPI reporting, survey analysis, sentiment analysis and visual communication.</p></div>
+<div class="proof"><strong>Career services analytics</strong><p>Survey feedback and advising performance analysis.</p><a href="career-services.html">View analytics case study →</a><a href="https://github.com/dev-neuronet/Power-BI-project--Taxi-Bookings" target="_blank" rel="noopener noreferrer">Power BI booking analysis ↗</a></div>
+</article>
+<article class="skill-row">
+<div><h3>Software development</h3><p>Building functional tools and reproducible workflows.</p></div>
+<div><div class="tags"><span>Python OOP</span><span>JSON</span><span>HTML / CSS</span><span>JavaScript</span><span>GitHub</span></div><p>Object-oriented design, data modeling, interactive browser-based experiments and AI-assisted web development.</p></div>
+<div class="proof"><strong>From code to interface</strong><p>Ride-hailing system simulation and this portfolio's interactive lab.</p><a href="https://github.com/dev-neuronet/Ride-hailing-system" target="_blank" rel="noopener noreferrer">Python simulation source ↗</a><a href="https://github.com/dev-neuronet/dev-neuronet.github.io" target="_blank" rel="noopener noreferrer">Portfolio source ↗</a></div>
+</article>
+</div>
+</section>
 
-    <a class="case-link" href="index.html">
-        ← Back to portfolio
-    </a>
+<section class="section" id="engineering" aria-labelledby="engineering-title">
+<div class="section-head"><h2 id="engineering-title">Engineering background</h2></div>
+<div class="foundation">
+<div><h3>10+ years in technology operations</h3><p>Experience supporting real systems, diagnosing failures and working with technical teams informs how I approach data and AI projects today.</p><a href="experience.html">Explore professional experience →</a></div>
+<div class="foundation-grid">
+<article><h4>Enterprise systems</h4><p>Telecommunications, systems administration, service monitoring and infrastructure support.</p></article>
+<article><h4>Reliability &amp; troubleshooting</h4><p>Incident response, root-cause analysis, fault management and recovery planning.</p></article>
+<article><h4>Operational automation</h4><p>Excel macros, repetitive workflow automation and service performance reporting.</p></article>
+<article><h4>Technical leadership</h4><p>Team coordination, technical training and communication with operational stakeholders.</p></article>
+</div>
+</div>
+</section>
 
-    <header class="case-intro">
-
-        <h1>Technical Expertise</h1>
-
-        <p>
-            My technical experience combines data science,
-            artificial intelligence, statistical analysis,
-            data engineering and enterprise technology operations.
-        </p>
-
-    </header>
-
-    <div class="project-grid">
-
-        <!-- Machine Learning -->
-
-        <article class="project-card">
-
-            <h3>Machine Learning & Predictive Analytics</h3>
-
-            <p class="tech-stack">
-                Python · Scikit-learn · XGBoost
-            </p>
-
-            <ul>
-                <li>Regression and classification</li>
-                <li>Time-series forecasting</li>
-                <li>Clustering and segmentation</li>
-                <li>Feature engineering</li>
-                <li>Cross-validation and model selection</li>
-                <li>Hyperparameter tuning</li>
-            </ul>
-
-            <p>
-                Applied machine learning to demand forecasting
-                and intelligent inventory segmentation.
-            </p>
-
-            <a class="case-link" href="forecasting.html">
-                View applied project →
-            </a>
-
-        </article>
-
-
-        <!-- Deep Learning -->
-
-        <article class="project-card">
-
-            <h3>Deep Learning & Computer Vision</h3>
-
-            <p class="tech-stack">
-                TensorFlow · Keras · CNNs
-            </p>
-
-            <ul>
-                <li>Neural network architectures</li>
-                <li>Convolutional neural networks</li>
-                <li>Image preprocessing</li>
-                <li>Transfer learning</li>
-                <li>Model fine-tuning</li>
-                <li>Regularization and evaluation</li>
-            </ul>
-
-            <p>
-                Developed an image-based nutrition estimation
-                system, achieving a 58.4% reduction in calorie
-                prediction error against the mean baseline.
-            </p>
-
-            <a class="case-link" href="nutrition.html">
-                View applied project →
-            </a>
-
-        </article>
-
-
-        <!-- Data Engineering -->
-
-        <article class="project-card">
-
-            <h3>Data Engineering & Databases</h3>
-
-            <p class="tech-stack">
-                Snowflake · Snowpark · SQL · Python
-            </p>
-
-            <ul>
-                <li>Data preprocessing and validation</li>
-                <li>Feature engineering pipelines</li>
-                <li>Cloud-based data processing</li>
-                <li>Relational database design</li>
-                <li>SQL queries and data transformation</li>
-                <li>Scalable analytical workflows</li>
-            </ul>
-
-            <p>
-                Built data processing workflows supporting
-                machine learning and inventory intelligence.
-            </p>
-
-            <a class="case-link" href="forecasting.html">
-                View applied project →
-            </a>
-
-        </article>
-
-
-        <!-- Statistics -->
-
-        <article class="project-card">
-
-            <h3>Statistics & Research Analytics</h3>
-
-            <p class="tech-stack">
-                Python · R · Statistical Modeling
-            </p>
-
-            <ul>
-                <li>Exploratory data analysis</li>
-                <li>Hypothesis testing</li>
-                <li>Correlation and regression analysis</li>
-                <li>Probability and statistical inference</li>
-                <li>Missing data analysis</li>
-                <li>Research methodology</li>
-            </ul>
-
-            <p>
-                Applying analytical methods to student career
-                outcomes and engagement research at the
-                University of Denver.
-            </p>
-
-            <a class="case-link" href="career-outcomes.html">
-                View ongoing research →
-            </a>
-
-        </article>
-
-
-        <!-- Business Intelligence -->
-
-        <article class="project-card">
-
-            <h3>Business Intelligence & Visualization</h3>
-
-            <p class="tech-stack">
-                Tableau · Excel · Matplotlib · Seaborn
-            </p>
-
-            <ul>
-                <li>Interactive dashboard development</li>
-                <li>KPI analysis</li>
-                <li>Survey and sentiment analysis</li>
-                <li>Business performance reporting</li>
-                <li>Data storytelling</li>
-                <li>Stakeholder communication</li>
-            </ul>
-
-            <p>
-                Translate complex datasets into visual insights
-                that support operational and strategic decisions.
-            </p>
-
-        </article>
-
-
-        <!-- Technology Operations -->
-
-        <article class="project-card">
-
-            <h3>Technology & Systems Engineering</h3>
-
-            <p class="tech-stack">
-                Telecommunications · Automation · Infrastructure
-            </p>
-
-            <ul>
-                <li>Enterprise systems administration</li>
-                <li>Network and service operations</li>
-                <li>Incident and fault management</li>
-                <li>Operational process automation</li>
-                <li>Service performance monitoring</li>
-                <li>Technical team leadership</li>
-            </ul>
-
-            <p>
-                Over a decade of professional experience
-                supporting complex telecommunications and
-                technology environments.
-            </p>
-
-            <a class="case-link" href="experience.html">
-                View professional experience →
-            </a>
-
-        </article>
-
-    </div>
-
+<section class="section" id="learning" aria-labelledby="learning-title">
+<div class="section-head"><h2 id="learning-title">Next areas of focus</h2><p>Planned learning and future project directions</p></div>
+<div class="roadmap">
+<!-- Move topics into Applied technical skills once a project provides evidence. -->
+<article><h3>LLM applications &amp; RAG</h3><p>Document retrieval, grounding, retrieval-augmented generation and evaluation of answer quality.</p></article>
+<article><h3>Cloud &amp; AI deployment</h3><p>Build on foundational AWS knowledge with APIs, model serving, deployment workflows and monitoring.</p></article>
+<article><h3>Applied AI delivery</h3><p>Translate business problems into usable AI prototypes, evaluate results and iterate with users toward forward-deployed engineering work.</p></article>
+</div>
+<p class="roadmap-note">These are development goals, not claims of production-level expertise. New project evidence will be added here as the work progresses.</p>
+</section>
 </main>
-
+<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="home-v3.html">Back to portfolio</a><a href="https://www.linkedin.com/in/debasis-pani-63663097/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="contact.html">Contact →</a></footer>
 </body>
-
 </html>
