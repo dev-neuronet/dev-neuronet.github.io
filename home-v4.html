@@ -73,375 +73,143 @@
 
         <section class="studio-hero studio-container">
 
-            <div class="hero-layout">
+           <div class="hero-layout" style="align-items: center;">
 
-                <div>
+    <!-- Professional introduction -->
 
-                    <div class="hero-identity">
+    <div>
 
-                        <img src="assets/profile.jpg"
-                             alt="Debasis Pani"
-                             class="identity-photo">
+        <h1 style="
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            line-height: 1.1;
+            margin-bottom: 12px;
+        ">
+            Debasis Pani<span>.</span>
+        </h1>
 
-                        <div>
+        <p style="
+            font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+            font-weight: 650;
+            color: #2855dd;
+            line-height: 1.25;
+            margin-top: 0;
+            margin-bottom: 24px;
+        ">
+            Applied Data Science &amp; AI
+        </p>
 
-                            <div class="identity-name">
-                                Debasis Pani
-                            </div>
+        <p>
 
-                            <div class="identity-role">
-                                University of Denver · Colorado
-                            </div>
+            <strong>
+                Turning complex data into intelligent
+                decisions for the future.
+            </strong>
 
-                        </div>
+        </p>
 
-                    </div>
+        <p class="hero-description">
 
+            I'm a Data Analyst at the University of Denver,
+            currently pursuing an MS in Applied Data Science
+            &amp; AI.
 
-                    <h1>
-                        Data Science
-                        &amp; <span>Applied AI.</span>
-                    </h1>
+            I bring over a decade of technology and
+            engineering experience to practical problems in
+            machine learning, deep learning and predictive
+            analytics.
 
-                    <p>
-                        <strong>
-                            Turning complex data into intelligent
-                            decisions for the future.
-                        </strong>
-                    </p>
-
-                    <p class="hero-description">
-
-                        I bring over a decade of experience in
-                        technology and telecommunications to
-                        practical problems in machine learning,
-                        deep learning and predictive analytics.
-
-                        Currently pursuing an MS in Applied Data
-                        Science &amp; AI at the University of Denver.
-
-                    </p>
+        </p>
 
 
-                    <div class="hero-actions">
+        <!-- Technical capabilities -->
 
-                        <a class="studio-button primary"
-                           href="#work">
+        <p class="identity-role" style="
+            line-height: 1.8;
+            margin-bottom: 24px;
+        ">
 
-                            Explore my work ↗
+            Python · SQL · Machine Learning · Deep Learning
+            · Forecasting · Snowflake
 
-                        </a>
-
-                        <a class="studio-button secondary"
-                           href="lab.html">
-
-                            Explore the Lab →
-
-                        </a>
-
-                    </div>
+        </p>
 
 
-                    <p class="identity-role">
+        <!-- Primary actions -->
 
-                        Built with HTML, CSS, JavaScript
-                        and AI-assisted development.
+        <div class="hero-actions">
 
-                        <a class="studio-project-link"
-                           href="https://github.com/dev-neuronet/dev-neuronet.github.io"
-                           target="_blank"
-                           rel="noopener noreferrer">
+            <a class="studio-button primary" href="#work">
 
-                            View source ↗
+                Explore my work ↗
 
-                        </a>
+            </a>
 
-                    </p>
+            <a class="studio-button secondary"
+               href="experience.html">
 
-                </div>
+                View experience →
 
-
-               
-<!-- Interactive model evaluation -->
-
-<aside class="engineering-panel"
-       aria-label="Interactive deep learning model evaluation">
-
-    <div class="panel-heading">
-
-        <div>
-
-            <div class="panel-label">
-                Deep learning · Held-out test results
-            </div>
-
-            <h3>
-                Model Performance Explorer
-            </h3>
+            </a>
 
         </div>
+
+
+        <!-- Website development -->
+
+        <p class="identity-role">
+
+            Built with HTML, CSS, JavaScript
+            and AI-assisted development.
+
+            <a class="studio-project-link"
+               href="https://github.com/dev-neuronet/dev-neuronet.github.io"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View source ↗
+
+            </a>
+
+        </p>
 
     </div>
 
 
-    <!-- Model selector -->
-
-    <div style="margin-top: 24px;">
-
-        <label class="panel-label"
-               for="model-select">
-
-            Select a trained model
-
-        </label>
-
-        <select id="model-select"
-                style="
-                    width: 100%;
-                    padding: 12px;
-                    margin-top: 9px;
-                    background: #111f33;
-                    color: #ffffff;
-                    border: 1px solid #40536d;
-                    border-radius: 6px;
-                    font: inherit;
-                    font-size: 14px;
-                ">
-
-            <option value="79.83">
-                Custom CNN 1
-            </option>
-
-            <option value="79.19">
-                Custom CNN 2
-            </option>
-
-            <option value="90.24">
-                MobileNetV2 frozen
-            </option>
-
-            <option value="90.23">
-                MobileNetV2 fine-tuned
-            </option>
-
-            <option value="78.03">
-                EfficientNetB0 frozen
-            </option>
-
-            <option value="70.06" selected>
-                EfficientNetB0 fine-tuned
-            </option>
-
-        </select>
-
-    </div>
-
-
-    <!-- Evaluation chart -->
-
-    <div class="model-chart">
-
-        <div>
-
-            <div class="model-label">
-
-                <span>Mean baseline</span>
-
-                <span class="model-value">
-                    168.41 kcal
-                </span>
-
-            </div>
-
-            <div class="model-track">
-
-                <div class="model-fill"
-                     style="width: 93.56%">
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div>
-
-            <div class="model-label">
-
-                <span id="selected-model-name">
-                    EfficientNetB0 fine-tuned
-                </span>
-
-                <span class="model-value"
-                      id="selected-model-value">
-
-                    70.06 kcal
-
-                </span>
-
-            </div>
-
-            <div class="model-track">
-
-                <div class="model-fill best"
-                     id="selected-model-bar"
-                     style="
-                        width: 38.92%;
-                        transition: width 300ms ease;
-                     ">
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="panel-label">
-
-        Test MAE · Scale: 0–180 kcal
-        · Lower is better
-
-    </div>
-
-
-    <!-- Dynamic evaluation results -->
-
-    <div class="panel-result"
-         style="margin-top: 24px;"
-         aria-live="polite">
-
-        <div class="panel-result-number"
-             id="model-improvement">
-
-            58.4%
-
-        </div>
-
-        <div class="panel-result-description">
-
-            Reduction in test calorie prediction MAE
-            compared with the mean baseline.
-
-        </div>
-
-        <div style="margin-top: 18px;">
-
-            <span id="absolute-improvement"
-                  style="
-                    color: #ffffff;
-                    font-family: monospace;
-                    font-size: 22px;
-                    font-weight: 600;
-                  ">
-
-                98.35 kcal
-
-            </span>
-
-            <div class="panel-result-description">
-
-                Absolute reduction in test MAE
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <p>
-
-        <a href="nutrition.html"
-           style="color: #89b4f5; font-size: 13px;">
-
-            View methodology and full results →
-
-        </a>
-
-    </p>
-
-</aside>
-
-
-<!-- Model evaluation logic -->
-
-<script>
-
-    const modelSelect = document.getElementById(
-        "model-select"
-    );
-
-    const baselineMAE = 168.41;
-
-    const chartMaximum = 180;
-
-
-    function updateModelEvaluation() {
-
-        const selectedMAE = Number(modelSelect.value);
-
-        const selectedName =
-            modelSelect.options[
-                modelSelect.selectedIndex
-            ].text;
-
-
-        const absoluteReduction =
-            baselineMAE - selectedMAE;
-
-
-        const percentageReduction =
-            (absoluteReduction / baselineMAE) * 100;
-
-
-        document.getElementById(
-            "selected-model-name"
-        ).textContent = selectedName;
-
-
-        document.getElementById(
-            "selected-model-value"
-        ).textContent =
-            selectedMAE.toFixed(2) + " kcal";
-
-
-        document.getElementById(
-            "selected-model-bar"
-        ).style.width =
-            (selectedMAE / chartMaximum * 100) + "%";
-
-
-        document.getElementById(
-            "model-improvement"
-        ).textContent =
-            percentageReduction.toFixed(1) + "%";
-
-
-        document.getElementById(
-            "absolute-improvement"
-        ).textContent =
-            absoluteReduction.toFixed(2) + " kcal";
-
-    }
-
-
-    modelSelect.addEventListener(
-        "change",
-        updateModelEvaluation
-    );
-
-
-    updateModelEvaluation();
-
-</script>
-
-
-            </div>
-
+    <!-- Professional portrait -->
+
+    <figure style="
+        width: min(100%, 340px);
+        margin: 0 auto;
+    ">
+
+        <img src="assets/profile.jpg"
+             alt="Professional portrait of Debasis Pani"
+             style="
+                 display: block;
+                 width: 100%;
+                 aspect-ratio: 4 / 5;
+                 object-fit: cover;
+                 object-position: center 35%;
+                 border-radius: 12px;
+             ">
+
+        <figcaption class="identity-role" style="
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        ">
+
+            <span>Denver, Colorado</span>
+
+            <span>University of Denver</span>
+
+        </figcaption>
+
+    </figure>
+
+</div>
 
             <!-- Professional evidence -->
 
