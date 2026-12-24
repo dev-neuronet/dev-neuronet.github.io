@@ -1336,10 +1336,12 @@ body.studio-page {
 
 
                 const demo = element(
-                    "a",
-                    "studio-button homepage-demo-link",
-                    "Try live demo ↗"
-                );
+    "a",
+    "studio-button homepage-demo-link",
+    project.id === "nutrition-intelligence"
+        ? "Live macro estimation from a photo →"
+        : "Try live demo ↗"
+);
 
                 demo.href = project.demo;
 
