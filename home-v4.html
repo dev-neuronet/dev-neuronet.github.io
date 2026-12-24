@@ -277,7 +277,50 @@ body.studio-page {
     }
 
 }
+/* Project card interactions */
 
+#featured-projects .studio-project {
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    #featured-projects .studio-project:hover {
+
+        transform: translateY(-3px);
+        border-color: #a4b9e8;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+    }
+
+}
+
+
+#featured-projects .studio-project:focus-within {
+
+    outline: 2px solid #2855dd;
+    outline-offset: 3px;
+
+}
+
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #featured-projects .studio-project {
+
+        transition: none;
+        transform: none;
+
+    }
+
+}
     /* Editorial project showcase */
 
 @media (min-width: 901px) {
