@@ -1,0 +1,135 @@
+{
+  "model": "nutrition_model.onnx",
+  "architecture": "EfficientNetB0 fine-tuned",
+  "runtime": "ONNX Runtime",
+  "opset": 17,
+  "input_name": "meal_rgb",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "input_color": "RGB",
+  "input_range": [
+    0,
+    255
+  ],
+  "resize": "TensorFlow bilinear, half-pixel centers, no antialias",
+  "output_name": "Identity:0",
+  "targets": [
+    "calories_kcal",
+    "protein_g",
+    "carbs_g",
+    "fat_g"
+  ],
+  "output_units": [
+    "kcal",
+    "g",
+    "g",
+    "g"
+  ],
+  "output_already_inverse_scaled": true,
+  "training_mean": [
+    254.001953125,
+    17.894153594970703,
+    19.371248245239258,
+    12.627361297607422
+  ],
+  "training_std": [
+    227.06411743164062,
+    20.651439666748047,
+    23.49048614501953,
+    13.603614807128906
+  ],
+  "display_policy": "Clamp negative raw estimates to zero for display, flag when this occurs.",
+  "parity_test": {
+    "rtol": 0.001,
+    "atol": 0.03,
+    "results": {
+      "deterministic_rgb_pattern": {
+        "keras_raw": [
+          392.516845703125,
+          31.170333862304688,
+          2.2743282318115234,
+          21.93878936767578
+        ],
+        "onnx_raw": [
+          392.5168762207031,
+          31.170337677001953,
+          2.274322509765625,
+          21.93877410888672
+        ],
+        "max_absolute_difference": 3.0517578125e-05
+      },
+      "random_rgb": {
+        "keras_raw": [
+          80.80455017089844,
+          -0.5595130920410156,
+          13.321003913879395,
+          24.370441436767578
+        ],
+        "onnx_raw": [
+          80.804443359375,
+          -0.5595054626464844,
+          13.320985794067383,
+          24.370410919189453
+        ],
+        "max_absolute_difference": 0.0001068115234375
+      },
+      "dark_rgb": {
+        "keras_raw": [
+          238.1151123046875,
+          8.329058647155762,
+          -3.958688735961914,
+          25.460857391357422
+        ],
+        "onnx_raw": [
+          238.1155242919922,
+          8.329072952270508,
+          -3.958789825439453,
+          25.460674285888672
+        ],
+        "max_absolute_difference": 0.0004119873046875
+      },
+      "bright_rgb": {
+        "keras_raw": [
+          238.7042999267578,
+          12.782917022705078,
+          8.690702438354492,
+          18.785682678222656
+        ],
+        "onnx_raw": [
+          238.7064208984375,
+          12.782617568969727,
+          8.68838119506836,
+          18.78716278076172
+        ],
+        "max_absolute_difference": 0.0023212432861328125
+      },
+      "portfolio_meal": {
+        "keras_raw": [
+          701.205810546875,
+          65.59392547607422,
+          32.693878173828125,
+          31.007041931152344
+        ],
+        "onnx_raw": [
+          701.2066650390625,
+          65.59413146972656,
+          32.6938591003418,
+          31.00696563720703
+        ],
+        "max_absolute_difference": 0.0008544921875
+      }
+    }
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "tf2onnx": "1.17.0",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  }
+}
