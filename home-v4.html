@@ -103,6 +103,62 @@
         outline-offset: 4px;
 
     }
+
+    /* Navigation styling */
+
+.studio-nav-links a {
+
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 18px;
+    background-color: #e8edf5;
+    color: #142033;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+
+}
+
+
+.studio-nav-links a:hover {
+
+    background-color: #dce5f5;
+    color: #2855dd;
+
+}
+
+
+/* Highlighted contact button */
+
+.studio-nav-links a[href*="contact"],
+.studio-nav-links > a:last-child {
+
+    background-color: #2855dd;
+    color: #ffffff;
+    border-color: #2855dd;
+
+}
+
+
+.studio-nav-links a[href*="contact"]:hover,
+.studio-nav-links > a:last-child:hover {
+
+    background-color: #1d43bc;
+    color: #ffffff;
+
+}
+
+
+/* Navigation spacing on desktop */
+
+@media (min-width: 901px) {
+
+    .studio-nav-links {
+        gap: 10px;
+    }
+
+}
 /* Homepage typography */
 
 .studio-hero .hero-description {
