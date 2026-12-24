@@ -35,8 +35,54 @@
         display: none;
     }
 
+    #homepage-lab-projects .studio-project {
+
+        position: relative;
+        cursor: pointer;
+        transition: border-color 0.2s ease,
+                    box-shadow 0.2s ease;
+
+    }
+
     #homepage-lab-projects .studio-project-content {
         padding: 24px;
+        position: static;
+    }
+
+    #homepage-lab-projects .studio-project-link {
+
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        opacity: 0;
+        cursor: pointer;
+
+    }
+
+    #homepage-lab-projects .studio-project::after {
+
+        content: "→";
+        position: absolute;
+        top: 22px;
+        right: 24px;
+        font-size: 24px;
+        color: #2855dd;
+        pointer-events: none;
+
+    }
+
+    #homepage-lab-projects .studio-project:hover {
+
+        border-color: #2855dd;
+        box-shadow: 0 8px 24px rgba(40, 85, 221, 0.08);
+
+    }
+
+    #homepage-lab-projects .studio-project:focus-within {
+
+        outline: 2px solid #2855dd;
+        outline-offset: 4px;
+
     }
 
 </style>
