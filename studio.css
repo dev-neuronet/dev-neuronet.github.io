@@ -1275,3 +1275,219 @@ figcaption {
     }
 
 }
+/* =========================================
+   REVERSE CHRONOLOGICAL CAREER TIMELINE
+   ========================================= */
+
+#career-journey {
+    scroll-margin-top: 100px;
+}
+
+
+/* Timeline layout */
+
+.career-timeline {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 42px 0 0;
+
+}
+
+
+/* Timeline color progression */
+
+.career-milestone:nth-child(1) {
+
+    --timeline-tone: #101828;
+
+}
+
+.career-milestone:nth-child(2) {
+
+    --timeline-tone: #2855d9;
+
+}
+
+.career-milestone:nth-child(3) {
+
+    --timeline-tone: #8397b8;
+
+}
+
+.career-milestone:nth-child(4) {
+
+    --timeline-tone: #c3cedd;
+
+}
+
+
+/* Timeline connecting lines */
+
+.career-milestone {
+
+    position: relative;
+
+    border-top: 3px solid var(--timeline-tone);
+
+    padding: 28px 26px 10px 0;
+
+}
+
+
+/* Timeline markers */
+
+.career-milestone::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -7px;
+
+    left: 0;
+
+    width: 12px;
+
+    height: 12px;
+
+    background: var(--timeline-tone);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 5px var(--background);
+
+}
+
+
+/* Dates */
+
+.milestone-date {
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+    margin-bottom: 16px;
+
+}
+
+
+/* Professional roles */
+
+.career-milestone h3 {
+
+    font-size: 20px;
+
+    line-height: 1.3;
+
+    min-height: 52px;
+
+    margin: 0 0 10px;
+
+}
+
+.milestone-company {
+
+    color: var(--ink);
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+}
+
+.career-milestone p {
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+    line-height: 1.75;
+
+}
+
+
+/* Internship award */
+
+.milestone-award {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-top: 16px;
+
+}
+
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
+
+    .career-timeline {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        row-gap: 32px;
+
+    }
+
+}
+
+
+/* Mobile vertical timeline */
+
+@media (max-width: 650px) {
+
+    .career-timeline {
+
+        grid-template-columns: 1fr;
+
+        row-gap: 0;
+
+        padding-left: 8px;
+
+    }
+
+    .career-milestone {
+
+        border-top: 0;
+
+        border-left: 3px solid var(--timeline-tone);
+
+        padding: 0 0 32px 25px;
+
+    }
+
+    .career-milestone::before {
+
+        top: 5px;
+
+        left: -8px;
+
+    }
+
+    .career-milestone h3 {
+
+        min-height: 0;
+
+    }
+
+}
