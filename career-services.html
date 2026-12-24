@@ -1,398 +1,1340 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Career Services Analytics | Debasis Pani</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
+
+    <style>
+
+        :root {
+            --bg: #f5f7fa;
+            --paper: #ffffff;
+            --ink: #101828;
+            --muted: #526178;
+            --border: #dbe2eb;
+            --blue: #2452d8;
+            --soft: #edf2ff;
+            --green: #08785a;
+            --navy: #0d1728;
+            --dark-card: #142338;
+            --dark-border: #32445e;
+            --mono: ui-monospace, SFMono-Regular, monospace;
+        }
+
+
+        /* Global styles */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #90b4ff;
+            outline-offset: 4px;
+        }
+
+
+        /* Navigation */
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(245, 247, 250, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1370px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 780;
+            letter-spacing: -1.2px;
+            color: var(--ink);
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+
+        /* Main layout */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 44px 30px 80px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 26px;
+        }
+
+        .breadcrumb span {
+            padding: 0 9px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 45px;
+            align-items: end;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font: 600 12px/1.5 var(--mono);
+            letter-spacing: 0.04em;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6.3vw, 79px);
+            line-height: 1.04;
+            letter-spacing: -0.065em;
+            margin: 14px 0 21px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: clamp(17px, 1.8vw, 20px);
+            max-width: 800px;
+            margin-bottom: 24px;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 17px;
+            background: var(--blue);
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .primary-button:hover {
+            background: #1d43b9;
+            text-decoration: none;
+        }
+
+        .project-aside {
+            border-left: 2px solid var(--blue);
+            padding-left: 20px;
+        }
+
+        .project-aside dl {
+            margin: 0;
+        }
+
+        .project-aside dl div {
+            margin-bottom: 14px;
+        }
+
+        .project-aside dt {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .project-aside dd {
+            margin: 3px 0;
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-block: 1px solid var(--border);
+            padding: 22px 0;
+            margin-bottom: 44px;
+        }
+
+        .summary-strip div {
+            padding: 0 20px;
+            border-left: 1px solid var(--border);
+        }
+
+        .summary-strip div:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .summary-strip strong {
+            display: block;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .summary-strip span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* Case study layout */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 195px minmax(0, 1fr);
+            gap: 38px;
+            align-items: start;
+        }
+
+        .toc {
+            position: sticky;
+            top: 105px;
+        }
+
+        .toc strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .toc a {
+            display: block;
+            border-left: 2px solid var(--border);
+            padding: 7px 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .toc a:hover {
+            color: var(--blue);
+            border-color: var(--blue);
+            text-decoration: none;
+        }
+
+        .content {
+            min-width: 0;
+        }
+
+        .content section {
+            margin-bottom: 45px;
+        }
+
+        .content h2 {
+            font-size: clamp(28px, 3.5vw, 38px);
+            line-height: 1.17;
+            letter-spacing: -1.15px;
+            margin: 0 0 14px;
+        }
+
+        .content section > p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+
+        /* Cards and analytical framework */
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .panel h3 {
+            font-size: 18px;
+            letter-spacing: -0.4px;
+            line-height: 1.35;
+            margin: 0 0 9px;
+        }
+
+        .panel p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .callout {
+            background: var(--soft);
+            border-left: 3px solid var(--blue);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #35465e;
+        }
+
+        .callout strong {
+            color: var(--ink);
+        }
+
+
+        /* Data architecture */
+
+        .architecture {
+            background: var(--navy);
+            border: 1px solid var(--dark-border);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(13, 23, 40, 0.08);
+        }
+
+        .architecture h3 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .node {
+            background: var(--dark-card);
+            border: 1px solid #40536d;
+            border-radius: 9px;
+            padding: 18px 14px;
+            text-align: center;
+        }
+
+        .node strong {
+            display: block;
+            font-size: 15px;
+            color: #e6eefb;
+            margin-bottom: 5px;
+        }
+
+        .node p {
+            color: #b6c5d9;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .center-node {
+            max-width: 570px;
+            margin: auto;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #9abefa;
+            font-size: 24px;
+            margin: 8px 0;
+        }
+
+        .final-node {
+            background: #15352f;
+            border-color: #4eaf91;
+        }
+
+        .final-node strong {
+            color: #68e1b4;
+        }
+
+
+        /* Dashboard preview */
+
+        .dashboard {
+            margin: 0;
+            background: var(--navy);
+            border: 1px solid var(--dark-border);
+            padding: 16px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .dashboard img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .dashboard figcaption {
+            font-size: 12px;
+            color: #b6c5d9;
+            margin: 12px 0 0;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+
+        /* KPI definitions */
+
+        .metric-label {
+            color: var(--blue);
+            font: 600 12px/1.5 var(--mono);
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background: var(--soft);
+            color: #304a85;
+            padding: 11px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font: 500 12px/1.5 var(--mono);
+        }
+
+
+        /* Technology tags */
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 16px 0;
+        }
+
+        .tech span {
+            font: 500 12px/1.5 var(--mono);
+            background: var(--soft);
+            color: #304a85;
+            padding: 6px 9px;
+            border-radius: 5px;
+        }
+
+        .privacy-note {
+            background: #eaf8f3;
+            border: 1px solid #c5e9dc;
+            padding: 17px 20px;
+            border-radius: 9px;
+            margin-top: 18px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .privacy-note strong {
+            color: var(--green);
+        }
+
+
+        /* Footer */
+
+        footer {
+            max-width: 1370px;
+            margin: auto;
+            padding: 25px 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+
+        /* Responsive layout */
+
+        @media (max-width: 950px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .toc {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .toc strong {
+                width: 100%;
+            }
+
+            .toc a {
+                border: 1px solid var(--border);
+                border-radius: 5px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            main {
+                padding: 28px 16px 55px;
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 16px;
+                gap: 7px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .summary-strip,
+            .grid-two,
+            .grid-three {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .summary-strip div,
+            .summary-strip div:first-child {
+                border-left: 2px solid var(--border);
+                padding-left: 12px;
+            }
+
+            .architecture {
+                padding: 18px 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<main class="case-study">
+    <!-- Navigation -->
 
-    <a class="case-link" href="index.html">
-        ← Back to portfolio
-    </a>
+    <nav class="nav">
 
-    <header class="case-intro">
+        <div class="nav-inner">
 
-        <p class="category">
-            BUSINESS INTELLIGENCE & TEXT ANALYTICS
-        </p>
+            <a class="brand" href="home-v3.html">
+                Debasis Pani<span>.</span>
+            </a>
 
-        <h1>Career Services Analytics & Dashboarding</h1>
+            <div class="nav-links">
 
-        <p>
-            Transforming student feedback and career advising
-            data into actionable insights through interactive
-            dashboards, statistical analysis and natural
-            language processing.
-        </p>
+                <a class="active" href="projects-v3.html">Work</a>
 
-        <p class="tech-stack">
-            University of Denver · Data Analyst Assistant
-        </p>
+                <a href="lab.html">Lab</a>
 
-    </header>
+                <a href="experience.html">Experience</a>
 
-<!-- Interactive Analytics Demonstration -->
+                <a href="skills.html">Skills</a>
 
-<section>
+                <a href="about.html">About</a>
 
-    <article class="project-card">
-
-        <h2>Interactive Analytics Lab</h2>
-
-        <p>
-            Explore an interactive recreation of selected
-            career services analytics concepts. Filter survey
-            responses by academic year and appointment topic,
-            and examine satisfaction ratings and NPS metrics.
-        </p>
-
-        <p class="tech-stack">
-            Synthetic Data · Interactive Filters · KPI Analytics
-        </p>
-
-        <a class="case-link" href="analytics-demo.html">
-            Launch interactive dashboard →
-        </a>
-
-    </article>
-
-</section>
-    <!-- Project Overview -->
-
-    <section>
-
-        <h2>Project Overview</h2>
-
-        <p>
-            University career services teams collect valuable
-            information through advising appointments and
-            student satisfaction surveys.
-        </p>
-
-        <p>
-            This project focused on transforming those records
-            into meaningful insights that could help career
-            services professionals understand student engagement,
-            service performance and feedback patterns.
-        </p>
-
-    </section>
-
-
-    <!-- Business Questions -->
-
-    <section>
-
-        <h2>Business Questions</h2>
-
-        <div class="project-grid">
-
-            <article class="project-card">
-
-                <h3>Student Engagement</h3>
-
-                <p>
-                    How do students engage with career advising
-                    services across different appointment topics
-                    and academic years?
-                </p>
-
-            </article>
-
-            <article class="project-card">
-
-                <h3>Service Satisfaction</h3>
-
-                <p>
-                    How do satisfaction ratings and Net Promoter
-                    Scores vary across different aspects of the
-                    advising experience?
-                </p>
-
-            </article>
-
-            <article class="project-card">
-
-                <h3>Student Feedback</h3>
-
-                <p>
-                    What recurring themes and sentiment patterns
-                    appear in students' written feedback?
-                </p>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- Analytics Workflow -->
-
-    <section>
-
-        <h2>Analytics Workflow</h2>
-
-        <div class="architecture">
-
-            <div class="diagram-node diagram-center">
-
-                <h3>Data Sources</h3>
-
-                <p>
-                    Qualtrics surveys · Advising appointment records
-                </p>
-
-            </div>
-
-            <div class="diagram-arrow">↓</div>
-
-            <div class="diagram-node diagram-center">
-
-                <h3>Data Preparation</h3>
-
-                <p>
-                    Python · Data cleaning · Validation
-                </p>
-
-                <p>
-                    Historical record integration
-                </p>
-
-            </div>
-
-            <div class="diagram-arrow">↓</div>
-
-            <div class="diagram-grid">
-
-                <div class="diagram-node diagram-forecasting">
-
-                    <h3>Quantitative Analytics</h3>
-
-                    <p>Satisfaction ratings</p>
-                    <p>Net Promoter Score</p>
-                    <p>Appointment trends</p>
-                    <p>Comparative analysis</p>
-
-                </div>
-
-                <div class="diagram-node diagram-segmentation">
-
-                    <h3>Text Analytics</h3>
-
-                    <p>Text preprocessing</p>
-                    <p>Sentiment classification</p>
-                    <p>Word frequency analysis</p>
-                    <p>Recurring feedback themes</p>
-
-                </div>
-
-            </div>
-
-            <div class="diagram-arrow">↓</div>
-
-            <div class="diagram-node diagram-center">
-
-                <h3>Interactive Tableau Dashboard</h3>
-
-                <p>
-                    KPI monitoring · Filters · Visual storytelling
-                </p>
+                <a href="contact.html">Contact</a>
 
             </div>
 
         </div>
 
-    </section>
+    </nav>
 
 
-    <!-- Dashboard Features -->
+    <main>
 
-    <section>
+        <!-- Project introduction -->
 
-        <h2>Dashboard Capabilities</h2>
+        <p class="breadcrumb">
 
-        <div class="project-grid">
+            <a href="projects-v3.html">Selected work</a>
 
-            <article class="project-card">
+            <span>/</span>
 
-                <h3>Appointment Analytics</h3>
+            Business Intelligence
 
-                <p>
-                    Visualized advising appointment activity,
-                    appointment topics and engagement patterns.
+        </p>
+
+
+        <header class="hero">
+
+            <div>
+
+                <p class="eyebrow">
+                    BUSINESS INTELLIGENCE · NLP · SURVEY ANALYTICS
                 </p>
 
-            </article>
+                <h1>
+                    Career services
+                    <span>analytics.</span>
+                </h1>
 
-            <article class="project-card">
+                <p class="lead">
 
-                <h3>Satisfaction Monitoring</h3>
+                    Turning structured survey responses and qualitative
+                    student feedback into meaningful insights for evaluating
+                    career development services and student experiences.
 
-                <p>
-                    Analyzed student satisfaction ratings and
-                    their distribution across service categories.
                 </p>
 
-            </article>
+                <a class="primary-button" href="analytics-demo.html">
 
-            <article class="project-card">
+                    Launch Analytics Explorer ↗
 
-                <h3>Net Promoter Score</h3>
+                </a>
 
-                <p>
-                    Classified survey respondents into promoters,
-                    passives and detractors to evaluate their
-                    willingness to recommend career services.
-                </p>
+            </div>
 
-            </article>
 
-            <article class="project-card">
+            <aside class="project-aside">
 
-                <h3>Sentiment Analysis</h3>
+                <dl>
 
-                <p>
-                    Used TextBlob to classify written survey
-                    responses into positive, neutral and
-                    negative sentiment categories.
-                </p>
+                    <div>
 
-            </article>
+                        <dt>Institution</dt>
 
-            <article class="project-card">
+                        <dd>University of Denver</dd>
 
-                <h3>Text Exploration</h3>
+                    </div>
 
-                <p>
-                    Used word frequency analysis and word
-                    clouds to explore recurring concepts
-                    in student feedback.
-                </p>
+                    <div>
 
-            </article>
+                        <dt>Role</dt>
 
-            <article class="project-card">
+                        <dd>Data Analyst Assistant</dd>
 
-                <h3>Interactive Filtering</h3>
+                    </div>
 
-                <p>
-                    Enabled exploration of results across
-                    academic years and relevant service
-                    categories.
-                </p>
+                    <div>
+
+                        <dt>Specialization</dt>
+
+                        <dd>Business Intelligence &amp; NLP</dd>
+
+                    </div>
+
+                </dl>
+
+            </aside>
+
+        </header>
+
+
+        <div class="summary-strip">
+
+            <div>
+
+                <strong>KPI Analytics</strong>
+
+                <span>Satisfaction and recommendation metrics</span>
+
+            </div>
+
+            <div>
+
+                <strong>Text Analytics</strong>
+
+                <span>Qualitative survey feedback</span>
+
+            </div>
+
+            <div>
+
+                <strong>Interactive BI</strong>
+
+                <span>Tableau dashboard development</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="layout">
+
+            <!-- Case study navigation -->
+
+            <nav class="toc">
+
+                <strong>In this case study</strong>
+
+                <a href="#objective">Business objective</a>
+
+                <a href="#architecture">Data architecture</a>
+
+                <a href="#dashboard">Analytics Explorer</a>
+
+                <a href="#kpis">Performance metrics</a>
+
+                <a href="#nlp">Natural language processing</a>
+
+                <a href="#contribution">My contribution</a>
+
+                <a href="#value">Institutional value</a>
+
+            </nav>
+
+
+            <article class="content">
+
+                <!-- Business objective -->
+
+                <section id="objective">
+
+                    <h2>Understanding the student experience</h2>
+
+                    <p>
+
+                        Career development teams collect feedback from
+                        students to understand the effectiveness of advising,
+                        identify opportunities for improvement and support
+                        better-informed service decisions.
+
+                    </p>
+
+                    <p>
+
+                        My work focuses on organizing survey data,
+                        defining analytical metrics and transforming
+                        student feedback into interactive visualizations
+                        that stakeholders can explore.
+
+                    </p>
+
+
+                    <div class="grid-three">
+
+                        <article class="panel">
+
+                            <h3>Student satisfaction</h3>
+
+                            <p>
+
+                                Analyze satisfaction ratings and
+                                differences across service topics.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Service performance</h3>
+
+                            <p>
+
+                                Understand response patterns and
+                                recommendation metrics.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Qualitative feedback</h3>
+
+                            <p>
+
+                                Explore recurring themes, sentiment
+                                and opportunities for improvement.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Data architecture -->
+
+                <section id="architecture">
+
+                    <h2>From survey responses to insights</h2>
+
+                    <p>
+
+                        The analytical workflow combines structured
+                        survey metrics with unstructured feedback.
+
+                    </p>
+
+
+                    <div class="architecture">
+
+                        <h3>Analytics workflow</h3>
+
+                        <div class="node center-node">
+
+                            <strong>Qualtrics survey data</strong>
+
+                            <p>
+
+                                Satisfaction ratings · Service topics
+                                · Recommendation scores · Written feedback
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="flow-arrow">↓</div>
+
+
+                        <div class="node center-node">
+
+                            <strong>Data preparation</strong>
+
+                            <p>
+
+                                Python · Pandas · Cleaning
+                                · Missing values · Standardization
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="flow-arrow">↓</div>
+
+
+                        <div class="grid-two">
+
+                            <div class="node">
+
+                                <strong>Quantitative analytics</strong>
+
+                                <p>
+
+                                    Satisfaction metrics · NPS
+                                    · Response distributions
+                                    · Academic-year comparisons
+
+                                </p>
+
+                            </div>
+
+
+                            <div class="node">
+
+                                <strong>Qualitative analytics</strong>
+
+                                <p>
+
+                                    Text preprocessing
+                                    · Sentiment analysis
+                                    · Recurring feedback themes
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flow-arrow">↓</div>
+
+
+                        <div class="node center-node final-node">
+
+                            <strong>Tableau reporting</strong>
+
+                            <p>
+
+                                Interactive dashboards
+                                · Stakeholder insights
+                                · Service evaluation
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Dashboard preview -->
+
+                <section id="dashboard">
+
+                    <h2>Interactive Analytics Explorer</h2>
+
+                    <p>
+
+                        This public demonstration recreates the analytical
+                        concepts behind the dashboard using fictional
+                        survey responses.
+
+                    </p>
+
+
+                    <figure class="dashboard">
+
+                        <img
+                            src="assets/analytics-preview.png"
+                            alt="Synthetic career services analytics dashboard"
+                            loading="lazy"
+                        >
+
+                        <figcaption>
+
+                            Synthetic dashboard demonstration.
+                            No confidential university data is presented.
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <div class="dashboard-actions">
+
+                        <a class="primary-button"
+                           href="analytics-demo.html">
+
+                            Launch interactive dashboard ↗
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Performance metrics -->
+
+                <section id="kpis">
+
+                    <h2>Performance measurement</h2>
+
+                    <p>
+
+                        Different metrics provide different perspectives
+                        on student experiences. They should be interpreted
+                        alongside response counts and missing information.
+
+                    </p>
+
+
+                    <div class="grid-two">
+
+                        <article class="panel">
+
+                            <div class="metric-label">
+
+                                SATISFACTION
+
+                            </div>
+
+                            <h3>Average satisfaction</h3>
+
+                            <p>
+
+                                Summarize valid satisfaction ratings
+                                across appointments and service topics.
+
+                            </p>
+
+                            <div class="formula">
+
+                                Sum of valid ratings / Valid responses
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <div class="metric-label">
+
+                                RECOMMENDATION
+
+                            </div>
+
+                            <h3>Net Promoter Score</h3>
+
+                            <p>
+
+                                Compare the percentages of promoters
+                                and detractors among valid
+                                recommendation responses.
+
+                            </p>
+
+                            <div class="formula">
+
+                                NPS = % Promoters − % Detractors
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <div class="metric-label">
+
+                                ENGAGEMENT
+
+                            </div>
+
+                            <h3>Response distributions</h3>
+
+                            <p>
+
+                                Explore feedback volume across
+                                service topics and reporting periods.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <div class="metric-label">
+
+                                TIME-BASED ANALYSIS
+
+                            </div>
+
+                            <h3>Academic-year comparisons</h3>
+
+                            <p>
+
+                                Organize reporting periods from
+                                July through June to support
+                                consistent academic-year analysis.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="callout">
+
+                        <strong>Analytical consideration:</strong>
+
+                        Survey responses may not represent every student
+                        who used career services. Differences in response
+                        volumes and respondent characteristics should
+                        be considered when interpreting comparisons.
+
+                    </div>
+
+                </section>
+
+
+                <!-- Natural language processing -->
+
+                <section id="nlp">
+
+                    <h2>Understanding qualitative feedback</h2>
+
+                    <p>
+
+                        Numerical scores provide a useful measure of
+                        satisfaction, but written feedback can help
+                        explain the experiences behind those scores.
+
+                    </p>
+
+
+                    <div class="grid-three">
+
+                        <article class="panel">
+
+                            <h3>Text preprocessing</h3>
+
+                            <p>
+
+                                Prepare open-ended responses for
+                                analysis and handle missing or
+                                unusable feedback.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Sentiment analysis</h3>
+
+                            <p>
+
+                                Use TextBlob to examine sentiment
+                                polarity and explore broad
+                                patterns in student comments.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Feedback exploration</h3>
+
+                            <p>
+
+                                Investigate recurring terms and
+                                themes through text visualization
+                                and descriptive analysis.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="callout">
+
+                        <strong>Model limitation:</strong>
+
+                        Automated sentiment scores may misinterpret
+                        sarcasm, context or mixed feedback. Human review
+                        remains important when interpreting results.
+
+                    </div>
+
+                </section>
+
+
+                <!-- My contribution -->
+
+                <section id="contribution">
+
+                    <h2>My contribution</h2>
+
+                    <p>
+
+                        I work with survey data from Qualtrics,
+                        prepare structured and unstructured responses,
+                        develop performance metrics and build Tableau
+                        dashboards to support career services reporting.
+
+                    </p>
+
+                    <p>
+
+                        My responsibilities also include exploring
+                        qualitative feedback through text analysis
+                        and organizing reporting around academic years
+                        and service categories.
+
+                    </p>
+
+
+                    <div class="tech">
+
+                        <span>Python</span>
+
+                        <span>Pandas</span>
+
+                        <span>Tableau</span>
+
+                        <span>Qualtrics</span>
+
+                        <span>TextBlob</span>
+
+                        <span>NLP</span>
+
+                        <span>KPI Development</span>
+
+                        <span>Data Visualization</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Institutional value -->
+
+                <section id="value">
+
+                    <h2>Supporting service improvements</h2>
+
+                    <div class="grid-three">
+
+                        <article class="panel">
+
+                            <h3>Performance visibility</h3>
+
+                            <p>
+
+                                Make survey metrics easier to
+                                interpret and compare.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Student feedback</h3>
+
+                            <p>
+
+                                Help identify recurring concerns
+                                and opportunities for improvement.
+
+                            </p>
+
+                        </article>
+
+
+                        <article class="panel">
+
+                            <h3>Decision support</h3>
+
+                            <p>
+
+                                Provide analytical context for
+                                evaluating career development services.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="privacy-note">
+
+                        <strong>Data privacy:</strong>
+
+                        This portfolio presents analytical methodology
+                        and a synthetic demonstration. No actual student
+                        responses, personally identifiable information
+                        or confidential institutional findings are
+                        published.
+
+                    </div>
+
+                </section>
+
+
+                <a class="primary-button" href="projects-v3.html">
+
+                    Explore other projects →
+
+                </a>
 
             </article>
 
         </div>
 
-    </section>
+    </main>
 
 
-    <!-- Methodology -->
+    <footer>
 
-    <section>
+        <span>
 
-        <h2>Analytical Considerations</h2>
+            Debasis Pani · Data Science &amp; Applied AI
 
-        <p>
-            Survey responses represent the experiences of
-            participating students and may not fully represent
-            the entire student population.
-        </p>
+        </span>
 
-        <p>
-            Automated sentiment classification provides a
-            useful starting point for exploring written
-            feedback, but it may misinterpret sarcasm,
-            context and nuanced responses.
-        </p>
+        <a href="home-v3.html">Back to portfolio</a>
 
-        <p>
-            Quantitative metrics and qualitative feedback
-            should therefore be interpreted together when
-            evaluating service performance.
-        </p>
+        <a href="lab.html">Engineering Lab</a>
 
-    </section>
+        <a href="contact.html">Contact →</a>
 
-
-    <!-- Business Value -->
-
-    <section>
-
-        <h2>Business Value</h2>
-
-        <ul>
-            <li>
-                Improved visibility into student engagement
-                and advising activity.
-            </li>
-
-            <li>
-                Centralized satisfaction metrics and
-                feedback analysis.
-            </li>
-
-            <li>
-                Supported identification of service
-                strengths and improvement opportunities.
-            </li>
-
-            <li>
-                Provided an interactive reporting tool
-                for career services stakeholders.
-            </li>
-        </ul>
-
-    </section>
-
-
-    <!-- Technical Stack -->
-
-    <section>
-
-        <h2>Technologies Used</h2>
-
-        <article class="project-card">
-
-            <p class="tech-stack">
-                Python · Pandas · NumPy · TextBlob · Tableau
-                · Matplotlib · Seaborn · Qualtrics
-            </p>
-
-        </article>
-
-    </section>
-
-
-    <!-- Data Privacy -->
-
-    <section>
-
-        <h2>Data Privacy</h2>
-
-        <p>
-            This project involved institutional data.
-            Individual student records, internal dashboards
-            and confidential institutional results are not
-            included in this public portfolio.
-        </p>
-
-    </section>
-
-    <a class="case-link" href="index.html">
-        ← Back to portfolio
-    </a>
-
-</main>
+    </footer>
 
 </body>
 
