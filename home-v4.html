@@ -420,7 +420,83 @@ body.studio-page {
 
 }
 
+/* Clickable project cards */
 
+#work #featured-projects .studio-project {
+
+    position: relative;
+    cursor: pointer;
+
+}
+
+
+#featured-projects .studio-project-content,
+#featured-projects h3 {
+
+    position: static;
+
+}
+
+
+#featured-projects .studio-category {
+
+    padding-right: 30px;
+
+}
+
+
+#featured-projects .homepage-project-link {
+
+    color: #142033;
+    text-decoration: none;
+    position: static;
+
+}
+
+
+#featured-projects .homepage-project-link::before {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+}
+
+
+#featured-projects .homepage-project-link::after {
+
+    content: "→";
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    color: #2855dd;
+    font-size: 24px;
+
+}
+
+
+/* Independent live demo buttons */
+
+#featured-projects .homepage-demo-link {
+
+    position: relative;
+    z-index: 2;
+    background-color: #2855dd;
+    border-color: #2855dd;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+
+}
+
+
+#featured-projects .homepage-demo-link:hover {
+
+    background-color: #1d43bc;
+    color: #ffffff;
+
+}
 /* Card interaction */
 
 #featured-projects .studio-project:hover {
