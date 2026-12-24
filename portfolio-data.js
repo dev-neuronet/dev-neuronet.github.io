@@ -1,30 +1,31 @@
 const portfolioProjects = [
 
-    {
-        id: "inventory-intelligence",
-        title: "AI-Powered Inventory Intelligence",
-        category: "Applied AI & Forecasting",
-        status: "Completed",
-        featured: true,
+{
+    id: "inventory-intelligence",
+    title: "AI-Powered Inventory Intelligence",
+    category: "Applied AI & Forecasting",
+    status: "Completed",
+    featured: true,
 
-        description: "An enterprise inventory intelligence framework combining automated demand forecasting, model selection and machine learning-based inventory segmentation.",
+    description: "A demand-aware forecasting framework using seven regular-demand models, two-stage XGBoost and rolling RMSE/WAPE model selection. Generates 65-week forecasts and combines demand intelligence with machine learning-based inventory segmentation.",
 
-        technologies: [
-            "Python",
-            "Snowflake",
-            "Snowpark",
-            "XGBoost",
-            "Time-Series Forecasting"
-        ],
+    technologies: [
+        "Python",
+        "Snowflake",
+        "Snowpark",
+        "XGBoost",
+        "ARIMA / SARIMA",
+        "Time-Series Forecasting"
+    ],
 
-        highlight: "Best Internship Project Award",
+    highlight: "Best Internship Project Award",
 
-        image: "assets/forecasting-preview.png",
-        imageAlt: "Forecasting demonstration using synthetic demand data",
+    image: "assets/forecasting-preview.png",
+    imageAlt: "Forecasting demonstration using synthetic demand data",
 
-        caseStudy: "forecasting.html",
-        demo: "forecast-demo.html"
-    },
+    caseStudy: "forecasting.html",
+    demo: "forecast-demo-v3.html"
+},
 
     {
         id: "nutrition-intelligence",
