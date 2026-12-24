@@ -1,158 +1,1745 @@
 <!DOCTYPE html>
+
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Deep learning experiment by Debasis Pani comparing custom CNNs and transfer learning for image-based nutritional estimation on Nutrition5k.">
-<title>Meal Nutrition Estimation | Debasis Pani</title>
-<style>
-:root{--bg:#f5f7fa;--paper:#fff;--ink:#101828;--muted:#526178;--border:#dbe2eb;--blue:#2452d8;--soft:#edf2ff;--green:#08785a;--navy:#0d1728;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #90b4ff;outline-offset:4px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1370px;margin:auto;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:22px;font-weight:780;letter-spacing:-1.2px;color:var(--ink)}.brand span{color:var(--blue)}.nav-links{display:flex;flex-wrap:wrap;gap:25px}.nav-links a{font-size:14px;color:var(--ink)}.nav-links a.active{color:var(--blue)}main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 24px}.breadcrumb span{padding:0 8px}.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(245px,.6fr);gap:48px;align-items:end;margin-bottom:34px}.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--blue);margin:0}.hero h1{font-size:clamp(43px,6vw,80px);line-height:1.04;letter-spacing:-.065em;margin:15px 0 21px}.hero h1 span{color:var(--blue)}.lead{font-size:clamp(17px,1.8vw,21px);color:var(--muted);line-height:1.65;max-width:800px;margin:0 0 22px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:11px 17px;background:var(--blue);color:white;font-size:14px}.btn:hover{background:#2046bc;text-decoration:none}.project-aside{border-left:2px solid var(--blue);padding:6px 0 6px 20px}.project-aside dl{margin:0}.project-aside dl div{margin:0 0 13px}.project-aside dl div:last-child{margin:0}.project-aside dt{color:var(--muted);font-size:12px}.project-aside dd{margin:2px 0;font-size:15px;font-weight:650;line-height:1.4}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;margin-bottom:46px;border-block:1px solid var(--border)}.metric{padding:0 20px;border-left:1px solid var(--border)}.metric:first-child{padding-left:0;border-left:0}.metric strong{display:block;font-size:29px;letter-spacing:-.8px;line-height:1.3}.metric span{font-size:13px;color:var(--muted);display:block;margin-top:3px}.metric .green{color:var(--green)}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:38px;align-items:start}.toc{position:sticky;top:105px}.toc strong{display:block;font-size:13px;margin-bottom:10px}.toc a{display:block;border-left:2px solid var(--border);padding:7px 12px;color:var(--muted);font-size:13px;font-weight:600}.toc a:hover{color:var(--blue);border-color:var(--blue);text-decoration:none}.content{min-width:0}.content section{margin-bottom:44px}.content section h2{font-size:clamp(26px,3.3vw,38px);line-height:1.17;letter-spacing:-1.15px;margin:0 0 14px}.content section>p{font-size:16px;color:var(--muted);margin:0 0 18px;max-width:880px}.panel{border:1px solid var(--border);background:#fff;border-radius:14px;overflow:hidden}.tech{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.tech span{font:500 12px/1.5 var(--mono);background:var(--soft);color:#28488b;padding:5px 9px;border-radius:5px}
-.experiment{background:var(--navy);color:white;border:1px solid #2b405c;border-radius:15px;padding:25px 27px;box-shadow:0 10px 30px rgba(12,23,40,.1)}.experiment-head{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:17px}.experiment h3{font-size:22px;letter-spacing:-.5px;line-height:1.3;margin:0 0 5px}.experiment p{font-size:13px;color:#b6c5d9;margin:0;line-height:1.55}.targets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:23px}.targets button{font-family:inherit;font-size:13px;font-weight:650;background:#1c2a3e;border:1px solid #40536e;color:#d9e6f8;padding:9px 13px;border-radius:7px;cursor:pointer}.targets button[aria-pressed="true"]{background:#d9e8ff;color:#0d1728;border-color:#d9e8ff}.targets button:hover:not([aria-pressed="true"]){background:#31445f}.targets[hidden]{display:none}.chart-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(175px,.65fr);gap:22px;align-items:start}.bars{min-width:0}.bar-row{margin:0 0 13px}.bar-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;color:#d8e1ef;margin:0 0 5px}.bar-number{font:600 12px/1.5 var(--mono);white-space:nowrap}.bar-track{height:9px;background:#28384d;border-radius:4px;overflow:hidden}.bar-fill{height:100%;background:#92baff;border-radius:4px;width:var(--width);transition:width .3s ease}.bar-row.baseline .bar-fill{background:#8799b2}.bar-row.best .bar-fill{background:#59dfb2}.bar-row.best .bar-label{color:#70e8bf;font-weight:700}.axis{display:flex;justify-content:space-between;font:11px/1.5 var(--mono);color:#b1c2d9;margin:2px 0 0}.result-box{border-left:1px solid #33465e;padding:3px 0 0 19px}.result-box .metric-name{font:600 11px/1.5 var(--mono);color:#b6c5d9;text-transform:uppercase}.result-box .number{font-size:clamp(31px,4vw,48px);line-height:1.15;font-weight:750;color:#68e5b7;letter-spacing:-1.6px;margin:9px 0 4px}.result-box .delta{font-size:22px;font-weight:730;color:#fff;margin-top:17px;letter-spacing:-.5px}.result-box p{font-size:12px}.result-box .model{margin-top:15px;padding-top:13px;border-top:1px solid #33465e;font-size:13px;color:#dce9f9}.experiment-caption{border-top:1px solid #33465e;padding-top:14px;margin-top:20px!important}.table-details{border:1px solid var(--border);border-radius:11px;margin-top:12px;background:#fff}.table-details summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:650;padding:14px 18px}.table-scroll{overflow-x:auto}.data-table{border-collapse:collapse;width:100%;font-size:13px}.data-table th,.data-table td{padding:11px 13px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table thead{background:#edf1f7}.data-table tbody tr.selected{background:#eaf9f3;color:#086246;font-weight:650}.data-table caption{text-align:left;padding:0 15px 12px;color:var(--muted);font-size:12px}
-.split{padding:21px 23px}.split-bar{display:flex;min-height:18px;border-radius:5px;overflow:hidden;gap:2px}.split-bar>span:nth-child(1){background:#2452d8}.split-bar>span:nth-child(2){background:#8aa9ef}.split-bar>span:nth-child(3){background:#18a679}.split-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:14px}.split-legend strong{display:block;font-size:23px;letter-spacing:-.6px}.split-legend p{margin:1px 0;color:var(--muted);font-size:13px}.split-legend span{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}.subgrid article{background:#fff;border:1px solid var(--border);border-radius:10px;padding:17px}.subgrid h3{font-size:17px;line-height:1.3;letter-spacing:-.3px;margin:0 0 8px}.subgrid p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:17px;background:#fff;border:1px solid var(--border);border-radius:12px;margin:16px 0}.pipeline>div{background:#edf2ff;border-radius:7px;padding:14px 10px;text-align:center;position:relative;color:#28488b;font-size:12px;line-height:1.5}.pipeline>div strong{display:block;color:#101828;font-size:14px;margin-bottom:5px}.pipeline>div:last-child{background:#e7f8f1;color:#12634f}.validation-table{margin-top:14px}.validation-table .data-table caption{padding-top:14px}.callout{border-left:3px solid var(--blue);background:var(--soft);border-radius:7px;padding:17px 20px;color:#35465e;font-size:14px;margin-top:15px}.callout strong{color:var(--ink)}.error-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.error-grid article{padding:22px;background:#fff;border:1px solid var(--border);border-radius:11px}.error-grid h3{font-size:16px;margin:0 0 6px}.error-grid strong{font-size:32px;letter-spacing:-.7px;line-height:1.2}.error-grid p{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0 0}.bullets{color:var(--muted);padding-left:20px;font-size:15px;margin:15px 0}.bullets li{margin-bottom:9px}.credit{font-size:13px!important;line-height:1.6}.footer{max-width:1370px;padding:24px 30px;margin:auto;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-@media(max-width:950px){.hero{grid-template-columns:1fr;gap:25px}.layout{grid-template-columns:1fr;gap:20px}.toc{position:static;display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--border);padding-bottom:14px}.toc strong{width:100%;margin:0 0 4px}.toc a{border-left:0;border:1px solid var(--border);border-radius:5px;padding:6px 10px}.hero h1{font-size:60px}}
-@media(max-width:650px){main{padding:28px 16px 58px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:43px}.hero p{font-size:16px}.eyebrow{font-size:12px!important}.metrics{grid-template-columns:repeat(2,1fr);gap:15px;padding:16px 0;margin-bottom:24px}.metric:nth-child(3){border-left:0;padding-left:0}.metric strong{font-size:25px}.metric span{font-size:12px}.metric{padding:0 10px}.experiment{padding:18px 15px}.experiment-head{flex-direction:column;gap:4px}.chart-grid{grid-template-columns:1fr;gap:14px}.result-box{border-left:0;border-top:1px solid #33465e;padding:14px 0 0}.result-box .number{font-size:40px}.targets button{font-size:12px;padding:8px 10px}.split{padding:17px 14px}.split-legend{gap:8px}.split-legend strong{font-size:20px}.split-legend p{font-size:11px}.subgrid,.error-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.content section{margin-bottom:32px}.footer{padding:20px 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta
+            name="description"
+            content="Deep learning experiment by Debasis Pani comparing custom CNNs and transfer
+            learning for image-based nutritional estimation on Nutrition5k."
+        >
+        <title>Meal Nutrition Estimation | Debasis Pani</title>
 
-/* Real-meal evidence panel: existing case study styles remain unchanged. */
-.content section.meal-example{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);gap:0;margin:22px 0 18px;background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;align-items:center}
-.meal-photo{margin:0;min-width:0;padding:18px;background:#edf1f7;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.meal-photo img{display:block;width:100%;height:auto;max-height:410px;object-fit:contain;border-radius:8px}
-.meal-photo figcaption{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px;text-align:center}
-.meal-comparison{padding:25px;min-width:0}
-.meal-comparison h3{font-size:24px;letter-spacing:-.6px;line-height:1.3;margin:0 0 8px}
-.meal-comparison p{font-size:14px;color:var(--muted);margin:0 0 15px}
-.meal-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:15px}
-.meal-table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
-.meal-table caption{padding:9px 10px;text-align:left;font-weight:600;color:var(--muted);background:#f5f7fa;font-size:12px}
-.meal-table th,.meal-table td{padding:10px;border-top:1px solid var(--border);text-align:right;white-space:nowrap}
-.meal-table th:first-child{text-align:left}.meal-table td:last-child{font-weight:650;color:var(--blue)}
-.meal-table thead{color:var(--muted);background:#f5f7fa}
-.meal-comparison p.meal-note{font-size:12px;margin:0;line-height:1.65}
-.meal-note strong{color:var(--ink)}
-@media(max-width:700px){.content section.meal-example{grid-template-columns:1fr}.meal-photo img{max-height:320px}.meal-comparison{padding:19px}.meal-table th,.meal-table td{padding:9px 7px;font-size:12px}}
+        <style>
 
-</style>
-</head>
-<body>
-<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a class="active" href="projects-v3.html">Work</a><a href="lab.html">Lab</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
-<main>
-<p class="breadcrumb"><a href="projects-v3.html">Selected work</a><span>/</span>Deep learning</p>
-<header class="hero"><div><p class="eyebrow">COMPUTER VISION · MULTI-OUTPUT REGRESSION</p><h1>Estimating meal nutrition <span>from images.</span></h1><p class="lead">An experiment comparing custom convolutional neural networks and pretrained image models for estimating calories, protein, carbohydrates and fat from a single overhead food photograph.</p><a class="btn" href="#results">Explore model results ↓</a></div><aside class="project-aside"><dl><div><dt>Project</dt><dd>Deep Learning Final Project · 2026</dd></div><div><dt>University</dt><dd>University of Denver</dd></div><div><dt>Selected model</dt><dd>Fine-tuned EfficientNetB0</dd></div></dl></aside></header>
-<div class="metrics"><div class="metric"><strong>3,262</strong><span>RGB images in selected dataset</span></div><div class="metric"><strong>7</strong><span>Model variants including baseline</span></div><div class="metric"><strong>70.06 kcal</strong><span>Held-out calorie MAE</span></div><div class="metric"><strong class="green">58.4%</strong><span>Lower calorie MAE vs. mean baseline</span></div></div>
-<div class="layout"><nav class="toc" aria-label="Case study sections"><strong>In this case study</strong><a href="#results">Results explorer</a><a href="#dataset">Dataset &amp; split</a><a href="#modeling">Model design</a><a href="#validation">Training &amp; validation</a><a href="#limitations">Error analysis</a><a href="#contribution">My contribution</a></nav><article class="content">
-<section id="results"><h2>Model performance explorer</h2><p>Compare all seven evaluated approaches on the same 507 held-out test images. Mean absolute error (MAE) is reported in the original units; smaller values indicate lower average prediction error.</p>
-<div class="experiment">
-<div class="experiment-head"><div><h3 id="chart-title">Calorie prediction error</h3><p id="chart-subtitle">Test MAE · kcal · Lower is better</p></div><p>Held-out test set · 507 images</p></div>
-<div class="targets" id="target-controls" role="group" aria-label="Select prediction target" hidden><button type="button" data-target="0" aria-pressed="true">Calories</button><button type="button" data-target="1" aria-pressed="false">Protein</button><button type="button" data-target="2" aria-pressed="false">Carbohydrates</button><button type="button" data-target="3" aria-pressed="false">Fat</button></div>
-<div class="chart-grid">
-<div><div class="bars" id="bars">
-<!-- INITIAL CHART: available even when JavaScript is disabled. -->
-<div class="bar-row baseline"><div class="bar-label"><span>Mean baseline</span><span class="bar-number">168.41</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:93.56%"></div></div></div>
-<div class="bar-row"><div class="bar-label"><span>CNN 1</span><span class="bar-number">79.83</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:44.35%"></div></div></div>
-<div class="bar-row"><div class="bar-label"><span>CNN 2</span><span class="bar-number">79.19</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:43.99%"></div></div></div>
-<div class="bar-row"><div class="bar-label"><span>MobileNetV2 frozen</span><span class="bar-number">90.24</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:50.13%"></div></div></div>
-<div class="bar-row"><div class="bar-label"><span>MobileNetV2 fine-tuned</span><span class="bar-number">90.23</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:50.13%"></div></div></div>
-<div class="bar-row"><div class="bar-label"><span>EfficientNetB0 frozen</span><span class="bar-number">78.03</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:43.35%"></div></div></div>
-<div class="bar-row best"><div class="bar-label"><span>EfficientNetB0 fine-tuned</span><span class="bar-number">70.06</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--width:38.92%"></div></div></div>
-</div><div class="axis" aria-hidden="true"><span>0</span><span id="axis-mid">90</span><span id="axis-max">180 kcal</span></div></div>
-<div class="result-box" aria-live="polite"><span class="metric-name">Selected model test MAE</span><div class="number" id="result-number">70.06 kcal</div><p id="result-baseline">Mean baseline: 168.41 kcal</p><div class="delta" id="result-delta">58.4% lower</div><p>Compared with the mean baseline for the selected target.</p><div class="model">EfficientNetB0 fine-tuned<br><p>Selected by validation standardized MSE before test evaluation.</p></div></div>
-</div><p class="experiment-caption">Measured experiment results from the final project report. Target-specific scales adjust when you switch targets; this is a result explorer, not live image inference.</p>
-</div>
-<details class="table-details"><summary>View the complete test results table</summary><div class="table-scroll"><table class="data-table" id="test-table"><caption>Test MAE in kcal or grams · 507 test images · lower is better</caption><thead><tr><th scope="col">Model</th><th scope="col">Calories (kcal)</th><th scope="col">Protein (g)</th><th scope="col">Carbs (g)</th><th scope="col">Fat (g)</th></tr></thead><tbody>
-<tr><th scope="row">Mean baseline</th><td>168.41</td><td>15.09</td><td>13.73</td><td>10.65</td></tr>
-<tr><th scope="row">CNN 1</th><td>79.83</td><td>8.84</td><td>9.58</td><td>6.42</td></tr>
-<tr><th scope="row">CNN 2</th><td>79.19</td><td>9.18</td><td>9.93</td><td>6.48</td></tr>
-<tr><th scope="row">MobileNetV2 frozen</th><td>90.24</td><td>8.99</td><td>9.35</td><td>6.86</td></tr>
-<tr><th scope="row">MobileNetV2 fine-tuned</th><td>90.23</td><td>8.97</td><td>9.65</td><td>6.70</td></tr>
-<tr><th scope="row">EfficientNetB0 frozen</th><td>78.03</td><td>7.71</td><td>8.54</td><td>5.63</td></tr>
-<tr class="selected"><th scope="row">EfficientNetB0 fine-tuned</th><td>70.06</td><td>7.09</td><td>8.07</td><td>5.27</td></tr>
-</tbody></table></div></details>
-</section>
+            :root {
+                --bg: #f5f7fa;
+                --paper: #fff;
+                --ink: #101828;
+                --muted: #526178;
+                --border: #dbe2eb;
+                --blue: #2452d8;
+                --soft: #edf2ff;
+                --green: #08785a;
+                --navy: #0d1728;
+                --mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+            }
 
-<section id="dataset"><h2>Dataset &amp; split design</h2><p>From <a href="https://github.com/google-research-datasets/Nutrition5k" target="_blank" rel="noopener noreferrer">Nutrition5k</a> (5,006 cafeteria plates), I retained 3,262 overhead RGB images matched to labels by dish ID. Three missing training photos were excluded; two verified empty-plate examples were retained. Videos, depth images and meal mass were not model inputs.</p>
-<div class="panel split"><div class="split-bar" aria-label="2,279 training, 476 validation, 507 test images"><span style="flex:2279"></span><span style="flex:476"></span><span style="flex:507"></span></div><div class="split-legend"><div><strong>2,279</strong><p><span style="background:#2452d8"></span>Training · 69.9%</p></div><div><strong>476</strong><p><span style="background:#8aa9ef"></span>Validation · 14.6%</p></div><div><strong>507</strong><p><span style="background:#18a679"></span>Test · 15.5%</p></div></div></div>
-<div class="subgrid"><article><h3>Image preparation</h3><p>Resize to 224 × 224 × 3. Scratch CNNs use pixels scaled to 0–1; EfficientNet includes preprocessing; MobileNetV2 uses −1 to 1.</p></article><article><h3>Leakage prevention</h3><p>Keep the official test subset unchanged. Group train/validation images by collection day to reduce leakage risk; this is not a verified physical-plate identifier.</p></article><article><h3>Target scaling</h3><p>Check for missing, negative or nonfinite labels. Standardize each target using training-only means and standard deviations; reverse scaling for MAE.</p></article></div>
-</section>
-<section id="modeling"><h2>Model design</h2><p>Inspired by my interest in food and nutrition, I wanted to test whether image features such as shape, texture and arrangement could beat a mean baseline. This is multi-output regression: four continuous quantities, not food categories.</p>
-<div class="tech"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>NumPy</span><span>Pandas</span><span>Google Colab GPU</span></div>
-<div class="pipeline" aria-label="Model prediction pipeline"><div><strong>RGB image</strong>224 × 224 pixels</div><div><strong>Feature extractor</strong>Custom CNN or pretrained backbone</div><div><strong>Regression head</strong>Four linear outputs</div><div><strong>Inverse scaling</strong>Calories and three macronutrients</div></div>
-<div class="subgrid"><article><h3>Mean baseline</h3><p>Predict the four training-set averages, ignoring visual input. Baseline validation calorie MAE: 154.94 kcal.</p></article><article><h3>Two custom CNNs</h3><p>CNN 1: 16→32→64 filters, Dense 32, 25,796 parameters. CNN 2: 32→64→128→128 filters, Dense 64, 30% dropout, 249,348 parameters. Both use global average pooling and four linear outputs.</p></article><article><h3>Transfer learning</h3><p>Reuse ImageNet features in MobileNetV2 and EfficientNetB0 with a shared head: global average pooling, Dense 64, 30% dropout and four outputs. Fine-tune upper layers with batch normalization frozen.</p></article></div>
-</section>
-<section id="validation"><h2>Training &amp; model selection</h2><p>All neural networks used MSE on four standardized targets to balance their different units and give larger errors more weight. Checkpoints and model selection used validation MSE; final MAE was reported in kcal and grams on the held-out test set.</p>
-<div class="subgrid"><article><h3>Optimization</h3><p>Adam, batch size 16. Learning rate 0.001 for scratch and frozen models; 0.00001 for fine-tuning.</p></article><article><h3>Regularization</h3><p>Early stopping with patience 8 and best-validation checkpoint saving. No augmentation was used in the reported run.</p></article><article><h3>Fine-tuning</h3><p>Up to 40 initial epochs and 30 fine-tuning epochs, with selected upper backbone layers trainable.</p></article></div>
-<div class="panel validation-table table-scroll"><table class="data-table"><caption>Validation standardized MSE (lower is better)</caption><thead><tr><th scope="col">Backbone</th><th scope="col">Frozen</th><th scope="col">Fine-tuned</th></tr></thead><tbody><tr><th scope="row">MobileNetV2</th><td>0.302041</td><td>0.304660</td></tr><tr class="selected"><th scope="row">EfficientNetB0</th><td>0.254938</td><td>0.245531</td></tr></tbody></table></div>
-<div class="callout"><strong>Finding:</strong> Increasing CNN capacity improved validation calorie MAE from 82.75 to 80.74 kcal and protein error, but worsened carbohydrate and fat errors slightly. Fine-tuning helped EfficientNetB0, not MobileNetV2, in this run. Several design choices changed together, so no single change can be credited with the improvement.</div>
-</section>
-<section id="limitations"><h2>What the average error hides</h2><p>Performance was not uniform across meals. The model tended to overestimate lower-calorie meals and underestimate higher-calorie meals. In one held-out example, a meal labeled 1,013 kcal was predicted at 638 kcal, an underestimate of about 375 kcal.</p>
-<div class="error-grid"><article><h3>All held-out test images</h3><strong>70.06 kcal</strong><p>Calorie MAE across 507 test images.</p></article><article><h3>Higher-calorie subset</h3><strong>216.77 kcal</strong><p>Calorie MAE for the 38 test meals above 600 kcal.</p></article></div>
-<ul class="bullets"><li>Overhead photographs cannot reliably reveal exact portions, oils or hidden ingredients.</li><li>The data came from a consistent camera setup at one cafeteria; generalization to other cuisines, angles and lighting remains unverified.</li><li>The model used linear outputs; it did not impose non-negativity or provide calibrated uncertainty intervals.</li></ul>
+            * {
+                box-sizing: border-box;
+            }
 
-<section class="meal-example" aria-labelledby="meal-example-title">
-<figure class="meal-photo">
-<img src="assets/meal-example.png?v=1" alt="Original meal photograph with rice and a creamy sauce, used as an input for the image inference demonstration" width="1170" height="1332" loading="lazy" decoding="async">
-<figcaption>Original photograph from the final project presentation.</figcaption>
-</figure>
-<div class="meal-comparison">
-<h3 id="meal-example-title">Testing on a real meal</h3>
-<p>I loaded the saved fine-tuned model in Colab and generated predictions from this new photograph without retraining.</p>
-<div class="meal-table-wrap"><table class="meal-table">
-<caption>Illustrative prediction comparison</caption>
-<thead><tr><th scope="col">Target</th><th scope="col">Reference</th><th scope="col">Prediction</th></tr></thead>
-<tbody>
-<tr><th scope="row">Calories</th><td>700 kcal</td><td>586 kcal</td></tr>
-<tr><th scope="row">Protein</th><td>45 g</td><td>52.2 g</td></tr>
-<tr><th scope="row">Carbohydrates</th><td>65 g</td><td>34.5 g</td></tr>
-<tr><th scope="row">Fat</th><td>28 g</td><td>28.2 g</td></tr>
-</tbody></table></div>
-<p class="meal-note"><strong>Interpretation:</strong> The calorie estimate was 114 kcal below the reported reference. A photograph alone cannot reveal exact portion weights or hidden ingredients. This comparison uses the reference values reported in the presentation; it is not an independently measured accuracy test.</p>
-</div>
-</section>
-<div class="callout"><strong>Next experiment:</strong> Evaluate against independently weighed meals with recorded ingredients, investigate portion information and calibrate uncertainty. This research prototype is not a validated nutrition tracking tool.</div>
-</section>
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 95px;
+            }
 
-<section id="contribution"><h2>My contribution</h2><p>I prepared the dataset, developed the baseline and CNNs, adapted pretrained backbones, trained and validated the models, compared test errors and built a Colab photo-inference demonstration using the selected checkpoint.</p>
-<p>The browser explorer displays recorded experimental results, not live model inference. These test-set MAEs are averages, not guaranteed error bounds for individual meals.</p>
-<p class="credit">Dataset credit: Thames et al. (2021), <a href="https://github.com/google-research-datasets/Nutrition5k" target="_blank" rel="noopener noreferrer">Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food</a>. Model references: <a href="https://keras.io/api/applications/efficientnet/" target="_blank" rel="noopener noreferrer">Keras EfficientNet</a>, <a href="https://keras.io/api/applications/mobilenet/" target="_blank" rel="noopener noreferrer">Keras MobileNet</a>, and <a href="https://keras.io/guides/transfer_learning/" target="_blank" rel="noopener noreferrer">transfer learning guide</a>. ChatGPT and Claude were used for code suggestions, debugging and writing support.</p>
-<a class="btn" href="projects-v3.html">Explore other projects →</a>
-</section>
-</article></div>
-</main>
-<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="home-v3.html">Back to portfolio</a><a href="lab.html">Engineering Lab</a><a href="contact.html">Contact →</a></footer>
-<script>
-// The table is the single source of truth for the interactive results.
-const rows = Array.from(document.querySelectorAll("#test-table tbody tr")).map(row => ({
-    name: row.querySelector("th").textContent.trim(),
-    values: Array.from(row.querySelectorAll("td")).map(cell => Number(cell.textContent)),
-    selected: row.classList.contains("selected")
-}));
-const targets = [
-    { title:"Calorie", unit:"kcal", max:180 },
-    { title:"Protein", unit:"g", max:16 },
-    { title:"Carbohydrate", unit:"g", max:15 },
-    { title:"Fat", unit:"g", max:12 }
-];
-const controls = document.getElementById("target-controls");
-const buttons = Array.from(controls.querySelectorAll("button"));
-function renderTarget(index) {
-    const t = targets[index], baseline = rows[0].values[index], selected = rows.find(row => row.selected).values[index];
-    document.getElementById("chart-title").textContent = t.title + " prediction error";
-    document.getElementById("chart-subtitle").textContent = "Test MAE · " + t.unit + " · Lower is better";
-    document.getElementById("result-number").textContent = selected.toFixed(2) + " " + t.unit;
-    document.getElementById("result-baseline").textContent = "Mean baseline: " + baseline.toFixed(2) + " " + t.unit;
-    document.getElementById("result-delta").textContent = ((baseline - selected) / baseline * 100).toFixed(1) + "% lower";
-    document.getElementById("axis-mid").textContent = t.max / 2;
-    document.getElementById("axis-max").textContent = t.max + " " + t.unit;
-    buttons.forEach((button,i) => button.setAttribute("aria-pressed", i === index ? "true" : "false"));
-    const barRows = document.querySelectorAll("#bars .bar-row");
-    rows.forEach((row,i) => {
-        barRows[i].querySelector(".bar-number").textContent = row.values[index].toFixed(2);
-        barRows[i].querySelector(".bar-fill").style.setProperty("--width", (row.values[index]/t.max*100) + "%");
-    });
-}
-buttons.forEach((button,index) => button.addEventListener("click", () => renderTarget(index)));
-controls.hidden = false;
-renderTarget(0);
-</script>
-</body>
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+            }
+
+            a {
+                color: var(--blue);
+                text-decoration: none;
+                font-weight: 650;
+            }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+            a:focus-visible,button:focus-visible,summary:focus-visible {
+                outline: 3px solid #90b4ff;
+                outline-offset: 4px;
+            }
+
+            .nav {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                background: rgba(245,247,250,.94);
+                backdrop-filter: blur(15px);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-inner {
+                max-width: 1370px;
+                margin: auto;
+                padding: 17px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .brand {
+                font-size: 22px;
+                font-weight: 780;
+                letter-spacing: -1.2px;
+                color: var(--ink);
+            }
+
+            .brand span {
+                color: var(--blue);
+            }
+
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+                color: var(--ink);
+            }
+
+            .nav-links a.active {
+                color: var(--blue);
+            }
+
+            main {
+                max-width: 1370px;
+                margin: auto;
+                padding: 44px 30px 85px;
+            }
+
+            .breadcrumb {
+                font-size: 13px;
+                color: var(--muted);
+                margin: 0 0 24px;
+            }
+
+            .breadcrumb span {
+                padding: 0 8px;
+            }
+
+            .hero {
+                display: grid;
+                grid-template-columns: minmax(0,1.45fr) minmax(245px,.6fr);
+                gap: 48px;
+                align-items: end;
+                margin-bottom: 34px;
+            }
+
+            .eyebrow {
+                font: 600 12px/1.5 var(--mono);
+                letter-spacing: .04em;
+                color: var(--blue);
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(43px,6vw,80px);
+                line-height: 1.04;
+                letter-spacing: -.065em;
+                margin: 15px 0 21px;
+            }
+
+            .hero h1 span {
+                color: var(--blue);
+            }
+
+            .lead {
+                font-size: clamp(17px,1.8vw,21px);
+                color: var(--muted);
+                line-height: 1.65;
+                max-width: 800px;
+                margin: 0 0 22px;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                padding: 11px 17px;
+                background: var(--blue);
+                color: white;
+                font-size: 14px;
+            }
+
+            .btn:hover {
+                background: #2046bc;
+                text-decoration: none;
+            }
+
+            .project-aside {
+                border-left: 2px solid var(--blue);
+                padding: 6px 0 6px 20px;
+            }
+
+            .project-aside dl {
+                margin: 0;
+            }
+
+            .project-aside dl div {
+                margin: 0 0 13px;
+            }
+
+            .project-aside dl div:last-child {
+                margin: 0;
+            }
+
+            .project-aside dt {
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            .project-aside dd {
+                margin: 2px 0;
+                font-size: 15px;
+                font-weight: 650;
+                line-height: 1.4;
+            }
+
+            .metrics {
+                display: grid;
+                grid-template-columns: repeat(4,1fr);
+                padding: 23px 0;
+                margin-bottom: 46px;
+                border-block: 1px solid var(--border);
+            }
+
+            .metric {
+                padding: 0 20px;
+                border-left: 1px solid var(--border);
+            }
+
+            .metric:first-child {
+                padding-left: 0;
+                border-left: 0;
+            }
+
+            .metric strong {
+                display: block;
+                font-size: 29px;
+                letter-spacing: -.8px;
+                line-height: 1.3;
+            }
+
+            .metric span {
+                font-size: 13px;
+                color: var(--muted);
+                display: block;
+                margin-top: 3px;
+            }
+
+            .metric .green {
+                color: var(--green);
+            }
+
+            .layout {
+                display: grid;
+                grid-template-columns: 190px minmax(0,1fr);
+                gap: 38px;
+                align-items: start;
+            }
+
+            .toc {
+                position: sticky;
+                top: 105px;
+            }
+
+            .toc strong {
+                display: block;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .toc a {
+                display: block;
+                border-left: 2px solid var(--border);
+                padding: 7px 12px;
+                color: var(--muted);
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            .toc a:hover {
+                color: var(--blue);
+                border-color: var(--blue);
+                text-decoration: none;
+            }
+
+            .content {
+                min-width: 0;
+            }
+
+            .content section {
+                margin-bottom: 44px;
+            }
+
+            .content section h2 {
+                font-size: clamp(26px,3.3vw,38px);
+                line-height: 1.17;
+                letter-spacing: -1.15px;
+                margin: 0 0 14px;
+            }
+
+            .content section>p {
+                font-size: 16px;
+                color: var(--muted);
+                margin: 0 0 18px;
+                max-width: 880px;
+            }
+
+            .panel {
+                border: 1px solid var(--border);
+                background: #fff;
+                border-radius: 14px;
+                overflow: hidden;
+            }
+
+            .tech {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin: 0 0 16px;
+            }
+
+            .tech span {
+                font: 500 12px/1.5 var(--mono);
+                background: var(--soft);
+                color: #28488b;
+                padding: 5px 9px;
+                border-radius: 5px;
+            }
+
+            .experiment {
+                background: var(--navy);
+                color: white;
+                border: 1px solid #2b405c;
+                border-radius: 15px;
+                padding: 25px 27px;
+                box-shadow: 0 10px 30px rgba(12,23,40,.1);
+            }
+
+            .experiment-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                gap: 15px;
+                margin-bottom: 17px;
+            }
+
+            .experiment h3 {
+                font-size: 22px;
+                letter-spacing: -.5px;
+                line-height: 1.3;
+                margin: 0 0 5px;
+            }
+
+            .experiment p {
+                font-size: 13px;
+                color: #b6c5d9;
+                margin: 0;
+                line-height: 1.55;
+            }
+
+            .targets {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+                margin-bottom: 23px;
+            }
+
+            .targets button {
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 650;
+                background: #1c2a3e;
+                border: 1px solid #40536e;
+                color: #d9e6f8;
+                padding: 9px 13px;
+                border-radius: 7px;
+                cursor: pointer;
+            }
+
+            .targets button[aria-pressed="true"] {
+                background: #d9e8ff;
+                color: #0d1728;
+                border-color: #d9e8ff;
+            }
+
+            .targets button:hover:not([aria-pressed="true"]) {
+                background: #31445f;
+            }
+
+            .targets[hidden] {
+                display: none;
+            }
+
+            .chart-grid {
+                display: grid;
+                grid-template-columns: minmax(0,1.5fr) minmax(175px,.65fr);
+                gap: 22px;
+                align-items: start;
+            }
+
+            .bars {
+                min-width: 0;
+            }
+
+            .bar-row {
+                margin: 0 0 13px;
+            }
+
+            .bar-label {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                align-items: baseline;
+                font-size: 13px;
+                color: #d8e1ef;
+                margin: 0 0 5px;
+            }
+
+            .bar-number {
+                font: 600 12px/1.5 var(--mono);
+                white-space: nowrap;
+            }
+
+            .bar-track {
+                height: 9px;
+                background: #28384d;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+
+            .bar-fill {
+                height: 100%;
+                background: #92baff;
+                border-radius: 4px;
+                width: var(--width);
+                transition: width .3s ease;
+            }
+
+            .bar-row.baseline .bar-fill {
+                background: #8799b2;
+            }
+
+            .bar-row.best .bar-fill {
+                background: #59dfb2;
+            }
+
+            .bar-row.best .bar-label {
+                color: #70e8bf;
+                font-weight: 700;
+            }
+
+            .axis {
+                display: flex;
+                justify-content: space-between;
+                font: 11px/1.5 var(--mono);
+                color: #b1c2d9;
+                margin: 2px 0 0;
+            }
+
+            .result-box {
+                border-left: 1px solid #33465e;
+                padding: 3px 0 0 19px;
+            }
+
+            .result-box .metric-name {
+                font: 600 11px/1.5 var(--mono);
+                color: #b6c5d9;
+                text-transform: uppercase;
+            }
+
+            .result-box .number {
+                font-size: clamp(31px,4vw,48px);
+                line-height: 1.15;
+                font-weight: 750;
+                color: #68e5b7;
+                letter-spacing: -1.6px;
+                margin: 9px 0 4px;
+            }
+
+            .result-box .delta {
+                font-size: 22px;
+                font-weight: 730;
+                color: #fff;
+                margin-top: 17px;
+                letter-spacing: -.5px;
+            }
+
+            .result-box p {
+                font-size: 12px;
+            }
+
+            .result-box .model {
+                margin-top: 15px;
+                padding-top: 13px;
+                border-top: 1px solid #33465e;
+                font-size: 13px;
+                color: #dce9f9;
+            }
+
+            .experiment-caption {
+                border-top: 1px solid #33465e;
+                padding-top: 14px;
+                margin-top: 20px!important;
+            }
+
+            .table-details {
+                border: 1px solid var(--border);
+                border-radius: 11px;
+                margin-top: 12px;
+                background: #fff;
+            }
+
+            .table-details summary {
+                cursor: pointer;
+                color: var(--blue);
+                font-size: 14px;
+                font-weight: 650;
+                padding: 14px 18px;
+            }
+
+            .table-scroll {
+                overflow-x: auto;
+            }
+
+            .data-table {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 13px;
+            }
+
+            .data-table th,.data-table td {
+                padding: 11px 13px;
+                border-top: 1px solid var(--border);
+                text-align: right;
+                white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .data-table th:first-child,.data-table td:first-child {
+                text-align: left;
+            }
+
+            .data-table thead {
+                background: #edf1f7;
+            }
+
+            .data-table tbody tr.selected {
+                background: #eaf9f3;
+                color: #086246;
+                font-weight: 650;
+            }
+
+            .data-table caption {
+                text-align: left;
+                padding: 0 15px 12px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            .split {
+                padding: 21px 23px;
+            }
+
+            .split-bar {
+                display: flex;
+                min-height: 18px;
+                border-radius: 5px;
+                overflow: hidden;
+                gap: 2px;
+            }
+
+            .split-bar>span:nth-child(1) {
+                background: #2452d8;
+            }
+
+            .split-bar>span:nth-child(2) {
+                background: #8aa9ef;
+            }
+
+            .split-bar>span:nth-child(3) {
+                background: #18a679;
+            }
+
+            .split-legend {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 15px;
+                margin-top: 14px;
+            }
+
+            .split-legend strong {
+                display: block;
+                font-size: 23px;
+                letter-spacing: -.6px;
+            }
+
+            .split-legend p {
+                margin: 1px 0;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            .split-legend span {
+                display: inline-block;
+                width: 9px;
+                height: 9px;
+                border-radius: 2px;
+                margin-right: 5px;
+            }
+
+            .subgrid {
+                display: grid;
+                grid-template-columns: repeat(3,minmax(0,1fr));
+                gap: 12px;
+                margin-top: 13px;
+            }
+
+            .subgrid article {
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 17px;
+            }
+
+            .subgrid h3 {
+                font-size: 17px;
+                line-height: 1.3;
+                letter-spacing: -.3px;
+                margin: 0 0 8px;
+            }
+
+            .subgrid p {
+                font-size: 13px;
+                color: var(--muted);
+                margin: 0;
+                line-height: 1.6;
+            }
+
+            .pipeline {
+                display: grid;
+                grid-template-columns: repeat(4,minmax(0,1fr));
+                gap: 8px;
+                padding: 17px;
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                margin: 16px 0;
+            }
+
+            .pipeline>div {
+                background: #edf2ff;
+                border-radius: 7px;
+                padding: 14px 10px;
+                text-align: center;
+                position: relative;
+                color: #28488b;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .pipeline>div strong {
+                display: block;
+                color: #101828;
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+
+            .pipeline>div:last-child {
+                background: #e7f8f1;
+                color: #12634f;
+            }
+
+            .validation-table {
+                margin-top: 14px;
+            }
+
+            .validation-table .data-table caption {
+                padding-top: 14px;
+            }
+
+            .callout {
+                border-left: 3px solid var(--blue);
+                background: var(--soft);
+                border-radius: 7px;
+                padding: 17px 20px;
+                color: #35465e;
+                font-size: 14px;
+                margin-top: 15px;
+            }
+
+            .callout strong {
+                color: var(--ink);
+            }
+
+            .error-grid {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 12px;
+            }
+
+            .error-grid article {
+                padding: 22px;
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 11px;
+            }
+
+            .error-grid h3 {
+                font-size: 16px;
+                margin: 0 0 6px;
+            }
+
+            .error-grid strong {
+                font-size: 32px;
+                letter-spacing: -.7px;
+                line-height: 1.2;
+            }
+
+            .error-grid p {
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.6;
+                margin: 7px 0 0;
+            }
+
+            .bullets {
+                color: var(--muted);
+                padding-left: 20px;
+                font-size: 15px;
+                margin: 15px 0;
+            }
+
+            .bullets li {
+                margin-bottom: 9px;
+            }
+
+            .credit {
+                font-size: 13px!important;
+                line-height: 1.6;
+            }
+
+            .footer {
+                max-width: 1370px;
+                padding: 24px 30px;
+                margin: auto;
+                border-top: 1px solid var(--border);
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+            @media(max-width:950px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                    gap: 25px;
+                }
+
+                .layout {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .toc {
+                    position: static;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 5px;
+                    border-bottom: 1px solid var(--border);
+                    padding-bottom: 14px;
+                }
+
+                .toc strong {
+                    width: 100%;
+                    margin: 0 0 4px;
+                }
+
+                .toc a {
+                    border-left: 0;
+                    border: 1px solid var(--border);
+                    border-radius: 5px;
+                    padding: 6px 10px;
+                }
+
+                .hero h1 {
+                    font-size: 60px;
+                }
+
+            }
+
+            @media(max-width:650px) {
+                main {
+                    padding: 28px 16px 58px;
+                }
+
+                .nav-inner {
+                    padding: 12px 16px;
+                    flex-direction: column;
+                    align-items: start;
+                    gap: 7px;
+                }
+
+                .brand {
+                    font-size: 19px;
+                }
+
+                .nav-links {
+                    gap: 14px;
+                }
+
+                .nav-links a {
+                    font-size: 12px;
+                }
+
+                .hero h1 {
+                    font-size: 43px;
+                }
+
+                .hero p {
+                    font-size: 16px;
+                }
+
+                .eyebrow {
+                    font-size: 12px!important;
+                }
+
+                .metrics {
+                    grid-template-columns: repeat(2,1fr);
+                    gap: 15px;
+                    padding: 16px 0;
+                    margin-bottom: 24px;
+                }
+
+                .metric:nth-child(3) {
+                    border-left: 0;
+                    padding-left: 0;
+                }
+
+                .metric strong {
+                    font-size: 25px;
+                }
+
+                .metric span {
+                    font-size: 12px;
+                }
+
+                .metric {
+                    padding: 0 10px;
+                }
+
+                .experiment {
+                    padding: 18px 15px;
+                }
+
+                .experiment-head {
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .chart-grid {
+                    grid-template-columns: 1fr;
+                    gap: 14px;
+                }
+
+                .result-box {
+                    border-left: 0;
+                    border-top: 1px solid #33465e;
+                    padding: 14px 0 0;
+                }
+
+                .result-box .number {
+                    font-size: 40px;
+                }
+
+                .targets button {
+                    font-size: 12px;
+                    padding: 8px 10px;
+                }
+
+                .split {
+                    padding: 17px 14px;
+                }
+
+                .split-legend {
+                    gap: 8px;
+                }
+
+                .split-legend strong {
+                    font-size: 20px;
+                }
+
+                .split-legend p {
+                    font-size: 11px;
+                }
+
+                .subgrid,.error-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .pipeline {
+                    grid-template-columns: repeat(2,minmax(0,1fr));
+                }
+
+                .content section {
+                    margin-bottom: 32px;
+                }
+
+                .footer {
+                    padding: 20px 16px;
+                }
+
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                .bar-fill {
+                    transition: none;
+                }
+
+            }
+
+            /* Real-meal evidence panel: existing case study styles remain unchanged. */
+            .content section.meal-example {
+                display: grid;
+                grid-template-columns: minmax(0,.77fr) minmax(0,1.23fr);
+                gap: 0;
+                margin: 22px 0 18px;
+                background: var(--paper);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                overflow: hidden;
+                align-items: center;
+            }
+
+            .meal-photo {
+                margin: 0;
+                min-width: 0;
+                padding: 18px;
+                background: #edf1f7;
+                align-self: stretch;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .meal-photo img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: 410px;
+                object-fit: contain;
+                border-radius: 8px;
+            }
+
+            .meal-photo figcaption {
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.5;
+                margin-top: 10px;
+                text-align: center;
+            }
+
+            .meal-comparison {
+                padding: 25px;
+                min-width: 0;
+            }
+
+            .meal-comparison h3 {
+                font-size: 24px;
+                letter-spacing: -.6px;
+                line-height: 1.3;
+                margin: 0 0 8px;
+            }
+
+            .meal-comparison p {
+                font-size: 14px;
+                color: var(--muted);
+                margin: 0 0 15px;
+            }
+
+            .meal-table-wrap {
+                overflow-x: auto;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                margin-bottom: 15px;
+            }
+
+            .meal-table {
+                border-collapse: collapse;
+                font-size: 13px;
+                width: 100%;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .meal-table caption {
+                padding: 9px 10px;
+                text-align: left;
+                font-weight: 600;
+                color: var(--muted);
+                background: #f5f7fa;
+                font-size: 12px;
+            }
+
+            .meal-table th,.meal-table td {
+                padding: 10px;
+                border-top: 1px solid var(--border);
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .meal-table th:first-child {
+                text-align: left;
+            }
+
+            .meal-table td:last-child {
+                font-weight: 650;
+                color: var(--blue);
+            }
+
+            .meal-table thead {
+                color: var(--muted);
+                background: #f5f7fa;
+            }
+
+            .meal-comparison p.meal-note {
+                font-size: 12px;
+                margin: 0;
+                line-height: 1.65;
+            }
+
+            .meal-note strong {
+                color: var(--ink);
+            }
+
+            @media(max-width:700px) {
+                .content section.meal-example {
+                    grid-template-columns: 1fr;
+                }
+
+                .meal-photo img {
+                    max-height: 320px;
+                }
+
+                .meal-comparison {
+                    padding: 19px;
+                }
+
+                .meal-table th,.meal-table td {
+                    padding: 9px 7px;
+                    font-size: 12px;
+                }
+
+            }
+
+        </style>
+    </head>
+    <body>
+        <nav class="nav" aria-label="Portfolio navigation">
+            <div class="nav-inner">
+                <a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a>
+                <div class="nav-links">
+                    <a class="active" href="projects-v3.html">Work</a>
+                    <a href="lab.html">Lab</a>
+                    <a href="experience.html">Experience</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <p class="breadcrumb">
+                <a href="projects-v3.html">Selected work</a><span>/</span>Deep learning
+            </p>
+
+            <header class="hero">
+                <div>
+                    <p class="eyebrow">COMPUTER VISION · MULTI-OUTPUT REGRESSION</p>
+                    <h1>Estimating meal nutrition <span>from images.</span></h1>
+                    <p class="lead">
+                        An experiment comparing custom convolutional neural networks and pretrained
+                        image models for estimating calories, protein, carbohydrates and fat from a
+                        single overhead food photograph.
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center;">
+                        <a class="btn" href="nutrition-demo.html">Launch live AI model ↗</a>
+                        <a href="#results">Explore model evaluation ↓</a>
+                    </div>
+                </div>
+                <aside class="project-aside">
+                    <dl>
+                        <div>
+                            <dt>Project</dt>
+                            <dd>Deep Learning Final Project · 2026</dd>
+                        </div>
+                        <div>
+                            <dt>University</dt>
+                            <dd>University of Denver</dd>
+                        </div>
+                        <div>
+                            <dt>Selected model</dt>
+                            <dd>Fine-tuned EfficientNetB0</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </header>
+            <div class="metrics">
+                <div class="metric">
+                    <strong>3,262</strong>
+                    <span>RGB images in selected dataset</span>
+                </div>
+                <div class="metric">
+                    <strong>7</strong>
+                    <span>Model variants including baseline</span>
+                </div>
+                <div class="metric">
+                    <strong>70.06 kcal</strong>
+                    <span>Held-out calorie MAE</span>
+                </div>
+                <div class="metric">
+                    <strong class="green">58.4%</strong>
+                    <span>Lower calorie MAE vs. mean baseline</span>
+                </div>
+            </div>
+            <div class="layout">
+                <nav class="toc" aria-label="Case study sections">
+                    <strong>In this case study</strong>
+                    <a href="#results">Results explorer</a>
+                    <a href="#dataset">Dataset &amp; split</a>
+                    <a href="#modeling">Model design</a>
+                    <a href="#validation">Training &amp; validation</a>
+                    <a href="#limitations">Error analysis</a>
+                    <a href="#contribution">My contribution</a>
+                </nav>
+
+                <article class="content">
+                    <section id="results">
+                        <h2>Model performance explorer</h2>
+                        <p>
+                            Compare all seven evaluated approaches on the same 507 held-out test
+                            images. Mean absolute error (MAE) is reported in the original units;
+                            smaller values indicate lower average prediction error.
+                        </p>
+                        <div class="experiment">
+                            <div class="experiment-head">
+                                <div>
+                                    <h3 id="chart-title">Calorie prediction error</h3>
+                                    <p id="chart-subtitle">Test MAE · kcal · Lower is better</p>
+                                </div>
+                                <p>Held-out test set · 507 images</p>
+                            </div>
+                            <div
+                                class="targets"
+                                id="target-controls"
+                                role="group"
+                                aria-label="Select prediction target"
+                                hidden
+                            >
+                                <button type="button" data-target="0" aria-pressed="true">
+                                    Calories
+                                </button>
+                                <button type="button" data-target="1" aria-pressed="false">
+                                    Protein
+                                </button>
+                                <button type="button" data-target="2" aria-pressed="false">
+                                    Carbohydrates
+                                </button>
+                                <button type="button" data-target="3" aria-pressed="false">
+                                    Fat
+                                </button>
+                            </div>
+                            <div class="chart-grid">
+                                <div>
+                                    <div class="bars" id="bars">
+                                        <!-- INITIAL CHART: available even when JavaScript is disabled. -->
+                                        <div class="bar-row baseline">
+                                            <div class="bar-label">
+                                                <span>Mean baseline</span>
+                                                <span class="bar-number">168.41</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:93.56%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row">
+                                            <div class="bar-label">
+                                                <span>CNN 1</span>
+                                                <span class="bar-number">79.83</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:44.35%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row">
+                                            <div class="bar-label">
+                                                <span>CNN 2</span>
+                                                <span class="bar-number">79.19</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:43.99%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row">
+                                            <div class="bar-label">
+                                                <span>MobileNetV2 frozen</span>
+                                                <span class="bar-number">90.24</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:50.13%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row">
+                                            <div class="bar-label">
+                                                <span>MobileNetV2 fine-tuned</span>
+                                                <span class="bar-number">90.23</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:50.13%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row">
+                                            <div class="bar-label">
+                                                <span>EfficientNetB0 frozen</span>
+                                                <span class="bar-number">78.03</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:43.35%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bar-row best">
+                                            <div class="bar-label">
+                                                <span>EfficientNetB0 fine-tuned</span>
+                                                <span class="bar-number">70.06</span>
+                                            </div>
+                                            <div class="bar-track" aria-hidden="true">
+                                                <div class="bar-fill" style="--width:38.92%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="axis" aria-hidden="true">
+                                        <span>0</span>
+                                        <span id="axis-mid">90</span>
+                                        <span id="axis-max">180 kcal</span>
+                                    </div>
+                                </div>
+                                <div class="result-box" aria-live="polite">
+                                    <span class="metric-name">Selected model test MAE</span>
+                                    <div class="number" id="result-number">70.06 kcal</div>
+                                    <p id="result-baseline">Mean baseline: 168.41 kcal</p>
+                                    <div class="delta" id="result-delta">58.4% lower</div>
+                                    <p>Compared with the mean baseline for the selected target.</p>
+                                    <div class="model">
+                                        EfficientNetB0 fine-tuned<br><p>Selected by validation
+                                        standardized MSE before test evaluation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="experiment-caption">
+                                Measured experiment results from the final project report.
+                                Target-specific scales adjust when you switch targets; this is a
+                                result explorer, not live image inference.
+                            </p>
+                        </div>
+                        <details class="table-details">
+                            <summary>View the complete test results table</summary>
+                            <div class="table-scroll">
+                                <table class="data-table" id="test-table">
+                                    <caption>
+                                        Test MAE in kcal or grams · 507 test images · lower is
+                                        better
+                                    </caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Model</th>
+                                            <th scope="col">Calories (kcal)</th>
+                                            <th scope="col">Protein (g)</th>
+                                            <th scope="col">Carbs (g)</th>
+                                            <th scope="col">Fat (g)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Mean baseline</th>
+                                            <td>168.41</td>
+                                            <td>15.09</td>
+                                            <td>13.73</td>
+                                            <td>10.65</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">CNN 1</th>
+                                            <td>79.83</td>
+                                            <td>8.84</td>
+                                            <td>9.58</td>
+                                            <td>6.42</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">CNN 2</th>
+                                            <td>79.19</td>
+                                            <td>9.18</td>
+                                            <td>9.93</td>
+                                            <td>6.48</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">MobileNetV2 frozen</th>
+                                            <td>90.24</td>
+                                            <td>8.99</td>
+                                            <td>9.35</td>
+                                            <td>6.86</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">MobileNetV2 fine-tuned</th>
+                                            <td>90.23</td>
+                                            <td>8.97</td>
+                                            <td>9.65</td>
+                                            <td>6.70</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">EfficientNetB0 frozen</th>
+                                            <td>78.03</td>
+                                            <td>7.71</td>
+                                            <td>8.54</td>
+                                            <td>5.63</td>
+                                        </tr>
+                                        <tr class="selected">
+                                            <th scope="row">EfficientNetB0 fine-tuned</th>
+                                            <td>70.06</td>
+                                            <td>7.09</td>
+                                            <td>8.07</td>
+                                            <td>5.27</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </section>
+
+                    <section id="dataset">
+                        <h2>Dataset &amp; split design</h2>
+                        <p>
+                            From <a href="https://github.com/google-research-datasets/Nutrition5k"
+                            target="_blank" rel="noopener noreferrer">Nutrition5k</a> (5,006
+                            cafeteria plates), I retained 3,262 overhead RGB images matched to
+                            labels by dish ID. Three missing training photos were excluded; two
+                            verified empty-plate examples were retained. Videos, depth images and
+                            meal mass were not model inputs.
+                        </p>
+                        <div class="panel split">
+                            <div
+                                class="split-bar"
+                                aria-label="2,279 training, 476 validation, 507 test images"
+                            >
+                                <span style="flex:2279"></span>
+                                <span style="flex:476"></span>
+                                <span style="flex:507"></span>
+                            </div>
+                            <div class="split-legend">
+                                <div>
+                                    <strong>2,279</strong>
+                                    <p><span style="background:#2452d8"></span>Training · 69.9%</p>
+                                </div>
+                                <div>
+                                    <strong>476</strong>
+                                    <p>
+                                        <span style="background:#8aa9ef"></span>Validation · 14.6%
+                                    </p>
+                                </div>
+                                <div>
+                                    <strong>507</strong>
+                                    <p><span style="background:#18a679"></span>Test · 15.5%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="subgrid">
+                            <article>
+                                <h3>Image preparation</h3>
+                                <p>
+                                    Resize to 224 × 224 × 3. Scratch CNNs use pixels scaled to 0–1;
+                                    EfficientNet includes preprocessing; MobileNetV2 uses −1 to 1.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Leakage prevention</h3>
+                                <p>
+                                    Keep the official test subset unchanged. Group train/validation
+                                    images by collection day to reduce leakage risk; this is not a
+                                    verified physical-plate identifier.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Target scaling</h3>
+                                <p>
+                                    Check for missing, negative or nonfinite labels. Standardize
+                                    each target using training-only means and standard deviations;
+                                    reverse scaling for MAE.
+                                </p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section id="modeling">
+                        <h2>Model design</h2>
+                        <p>
+                            Inspired by my interest in food and nutrition, I wanted to test whether
+                            image features such as shape, texture and arrangement could beat a mean
+                            baseline. This is multi-output regression: four continuous quantities,
+                            not food categories.
+                        </p>
+                        <div class="tech">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>Keras</span>
+                            <span>NumPy</span>
+                            <span>Pandas</span>
+                            <span>Google Colab GPU</span>
+                        </div>
+                        <div class="pipeline" aria-label="Model prediction pipeline">
+                            <div><strong>RGB image</strong>224 × 224 pixels</div>
+                            <div>
+                                <strong>Feature extractor</strong>Custom CNN or pretrained backbone
+                            </div>
+                            <div><strong>Regression head</strong>Four linear outputs</div>
+                            <div>
+                                <strong>Inverse scaling</strong>Calories and three macronutrients
+                            </div>
+                        </div>
+                        <div class="subgrid">
+                            <article>
+                                <h3>Mean baseline</h3>
+                                <p>
+                                    Predict the four training-set averages, ignoring visual input.
+                                    Baseline validation calorie MAE: 154.94 kcal.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Two custom CNNs</h3>
+                                <p>
+                                    CNN 1: 16→32→64 filters, Dense 32, 25,796 parameters. CNN 2:
+                                    32→64→128→128 filters, Dense 64, 30% dropout, 249,348
+                                    parameters. Both use global average pooling and four linear
+                                    outputs.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Transfer learning</h3>
+                                <p>
+                                    Reuse ImageNet features in MobileNetV2 and EfficientNetB0 with a
+                                    shared head: global average pooling, Dense 64, 30% dropout and
+                                    four outputs. Fine-tune upper layers with batch normalization
+                                    frozen.
+                                </p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section id="validation">
+                        <h2>Training &amp; model selection</h2>
+                        <p>
+                            All neural networks used MSE on four standardized targets to balance
+                            their different units and give larger errors more weight. Checkpoints
+                            and model selection used validation MSE; final MAE was reported in kcal
+                            and grams on the held-out test set.
+                        </p>
+                        <div class="subgrid">
+                            <article>
+                                <h3>Optimization</h3>
+                                <p>
+                                    Adam, batch size 16. Learning rate 0.001 for scratch and frozen
+                                    models; 0.00001 for fine-tuning.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Regularization</h3>
+                                <p>
+                                    Early stopping with patience 8 and best-validation checkpoint
+                                    saving. No augmentation was used in the reported run.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h3>Fine-tuning</h3>
+                                <p>
+                                    Up to 40 initial epochs and 30 fine-tuning epochs, with selected
+                                    upper backbone layers trainable.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="panel validation-table table-scroll">
+                            <table class="data-table">
+                                <caption>Validation standardized MSE (lower is better)</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Backbone</th>
+                                        <th scope="col">Frozen</th>
+                                        <th scope="col">Fine-tuned</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">MobileNetV2</th>
+                                        <td>0.302041</td>
+                                        <td>0.304660</td>
+                                    </tr>
+                                    <tr class="selected">
+                                        <th scope="row">EfficientNetB0</th>
+                                        <td>0.254938</td>
+                                        <td>0.245531</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="callout">
+                            <strong>Finding:</strong> Increasing CNN capacity improved validation
+                            calorie MAE from 82.75 to 80.74 kcal and protein error, but worsened
+                            carbohydrate and fat errors slightly. Fine-tuning helped EfficientNetB0,
+                            not MobileNetV2, in this run. Several design choices changed together,
+                            so no single change can be credited with the improvement.
+                        </div>
+                    </section>
+
+                    <section id="limitations">
+                        <h2>What the average error hides</h2>
+                        <p>
+                            Performance was not uniform across meals. The model tended to
+                            overestimate lower-calorie meals and underestimate higher-calorie meals.
+                            In one held-out example, a meal labeled 1,013 kcal was predicted at 638
+                            kcal, an underestimate of about 375 kcal.
+                        </p>
+                        <div class="error-grid">
+                            <article>
+                                <h3>All held-out test images</h3>
+                                <strong>70.06 kcal</strong>
+                                <p>Calorie MAE across 507 test images.</p>
+                            </article>
+
+                            <article>
+                                <h3>Higher-calorie subset</h3>
+                                <strong>216.77 kcal</strong>
+                                <p>Calorie MAE for the 38 test meals above 600 kcal.</p>
+                            </article>
+                        </div>
+                        <ul class="bullets">
+                            <li>
+                                Overhead photographs cannot reliably reveal exact portions, oils or
+                                hidden ingredients.
+                            </li>
+                            <li>
+                                The data came from a consistent camera setup at one cafeteria;
+                                generalization to other cuisines, angles and lighting remains
+                                unverified.
+                            </li>
+                            <li>
+                                The model used linear outputs; it did not impose non-negativity or
+                                provide calibrated uncertainty intervals.
+                            </li>
+                        </ul>
+
+                        <section class="meal-example" aria-labelledby="meal-example-title">
+                            <figure class="meal-photo">
+                                <img
+                                    src="assets/meal-example.png?v=1"
+                                    alt="Original meal photograph with rice and a creamy sauce, used
+                                    as an input for the image inference demonstration"
+                                    width="1170"
+                                    height="1332"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                                <figcaption>
+                                    Original photograph from the final project presentation.
+                                </figcaption>
+                            </figure>
+                            <div class="meal-comparison">
+                                <h3 id="meal-example-title">Testing on a real meal</h3>
+                                <p>
+                                    I loaded the saved fine-tuned model in Colab and generated
+                                    predictions from this new photograph without retraining.
+                                </p>
+                                <div class="meal-table-wrap">
+                                    <table class="meal-table">
+                                        <caption>Illustrative prediction comparison</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Target</th>
+                                                <th scope="col">Reference</th>
+                                                <th scope="col">Prediction</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Calories</th>
+                                                <td>700 kcal</td>
+                                                <td>586 kcal</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Protein</th>
+                                                <td>45 g</td>
+                                                <td>52.2 g</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Carbohydrates</th>
+                                                <td>65 g</td>
+                                                <td>34.5 g</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Fat</th>
+                                                <td>28 g</td>
+                                                <td>28.2 g</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="meal-note">
+                                    <strong>Interpretation:</strong> The calorie estimate was 114
+                                    kcal below the reported reference. A photograph alone cannot
+                                    reveal exact portion weights or hidden ingredients. This
+                                    comparison uses the reference values reported in the
+                                    presentation; it is not an independently measured accuracy test.
+                                    These are historical presentation estimates, not results from
+                                    the current live browser demo.
+                                </p>
+                            </div>
+                        </section>
+                        <div class="callout">
+                            <strong>Next experiment:</strong> Evaluate against independently weighed
+                            meals with recorded ingredients, investigate portion information and
+                            calibrate uncertainty. This research prototype is not a validated
+                            nutrition tracking tool.
+                        </div>
+                    </section>
+
+                    <section id="contribution">
+                        <h2>My contribution</h2>
+                        <p>
+                            I prepared the dataset, developed the baseline and CNNs, adapted
+                            pretrained backbones, trained and validated the models, compared test
+                            errors and built a Colab photo-inference demonstration using the
+                            selected checkpoint.
+                        </p>
+                        <p>
+                            The browser explorer displays recorded experimental results, not live
+                            model inference. These test-set MAEs are averages, not guaranteed error
+                            bounds for individual meals.
+                        </p>
+                        <p class="credit">
+                            Dataset credit: Thames et al. (2021), <a
+                            href="https://github.com/google-research-datasets/Nutrition5k"
+                            target="_blank" rel="noopener noreferrer">Nutrition5k: Towards Automatic
+                            Nutritional Understanding of Generic Food</a>. Model references: <a
+                            href="https://keras.io/api/applications/efficientnet/" target="_blank"
+                            rel="noopener noreferrer">Keras EfficientNet</a>, <a
+                            href="https://keras.io/api/applications/mobilenet/" target="_blank"
+                            rel="noopener noreferrer">Keras MobileNet</a>, and <a
+                            href="https://keras.io/guides/transfer_learning/" target="_blank"
+                            rel="noopener noreferrer">transfer learning guide</a>. ChatGPT and
+                            Claude were used for code suggestions, debugging and writing support.
+                        </p>
+                        <a class="btn" href="projects-v3.html">Explore other projects →</a>
+                    </section>
+                </article>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>Debasis Pani · Data Science &amp; Applied AI</span>
+            <a href="home-v3.html">Back to portfolio</a>
+            <a href="lab.html">Engineering Lab</a>
+            <a href="contact.html">Contact →</a>
+        </footer>
+
+        <script>
+
+            // The table is the single source of truth for the interactive results.
+
+            const rows = Array.from(
+                document.querySelectorAll("#test-table tbody tr")
+            ).map(row => ({
+                name: row.querySelector("th").textContent.trim(),
+                values: Array.from(row.querySelectorAll("td")).map(
+                    cell => Number(cell.textContent)
+                ),
+                selected: row.classList.contains("selected")
+            }));
+
+            const targets = [
+                { title: "Calorie", unit: "kcal", max: 180 },
+                { title: "Protein", unit: "g", max: 16 },
+                { title: "Carbohydrate", unit: "g", max: 15 },
+                { title: "Fat", unit: "g", max: 12 }
+            ];
+
+            const controls = document.getElementById("target-controls");
+            const buttons = Array.from(controls.querySelectorAll("button"));
+
+            function renderTarget(index) {
+
+                const t = targets[index];
+                const baseline = rows[0].values[index];
+                const selected = rows.find(row => row.selected).values[index];
+
+                document.getElementById("chart-title").textContent =
+                    t.title + " prediction error";
+
+                document.getElementById("chart-subtitle").textContent =
+                    "Test MAE · " + t.unit + " · Lower is better";
+
+                document.getElementById("result-number").textContent =
+                    selected.toFixed(2) + " " + t.unit;
+
+                document.getElementById("result-baseline").textContent =
+                    "Mean baseline: " + baseline.toFixed(2) + " " + t.unit;
+
+                document.getElementById("result-delta").textContent =
+                    ((baseline - selected) / baseline * 100).toFixed(1) + "% lower";
+
+                document.getElementById("axis-mid").textContent = t.max / 2;
+
+                document.getElementById("axis-max").textContent =
+                    t.max + " " + t.unit;
+
+                buttons.forEach((button, i) => {
+                    button.setAttribute(
+                        "aria-pressed",
+                        i === index ? "true" : "false"
+                    );
+                });
+
+                const barRows = document.querySelectorAll("#bars .bar-row");
+
+                rows.forEach((row, i) => {
+
+                    barRows[i].querySelector(".bar-number").textContent =
+                        row.values[index].toFixed(2);
+
+                    barRows[i].querySelector(".bar-fill").style.setProperty(
+                        "--width",
+                        (row.values[index] / t.max * 100) + "%"
+                    );
+
+                });
+            }
+
+            buttons.forEach((button, index) => {
+                button.addEventListener("click", () => renderTarget(index));
+            });
+
+            controls.hidden = false;
+            renderTarget(0);
+
+        </script>
+    </body>
 </html>
