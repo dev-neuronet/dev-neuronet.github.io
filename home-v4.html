@@ -107,7 +107,64 @@
         outline-offset: 4px;
 
     }
+/* Homepage typography */
 
+.studio-hero .hero-description {
+
+    max-width: none;
+    width: 100%;
+    font-size: clamp(18px, 1.35vw, 21px);
+    line-height: 1.7;
+
+}
+
+
+.studio-hero p strong {
+    font-size: 19px;
+}
+
+
+.studio-hero .identity-role {
+    font-size: 16px;
+}
+
+
+.studio-nav-links a {
+    font-size: 16px;
+}
+
+
+.section-heading p,
+.studio-project-content p,
+.career-timeline p {
+
+    font-size: 18px;
+    line-height: 1.7;
+
+}
+
+
+.evidence-label,
+.studio-tech span {
+    font-size: 15px;
+}
+
+
+/* Wider introduction column on desktop */
+
+@media (min-width: 901px) {
+
+    .studio-hero .hero-layout {
+
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(0, 1fr);
+
+        gap: clamp(32px, 4vw, 72px);
+
+    }
+
+}
 </style>
 </head>
 
