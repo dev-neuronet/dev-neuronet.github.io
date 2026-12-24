@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore Debasis Pani's projects in machine learning, deep learning, applied AI, analytics and software engineering.">
+
+    <title>Projects | Debasis Pani</title>
+
+    <link rel="stylesheet" href="studio.css?v=8">
+
+
+    <style>
+
+        .directory-intro {
+            padding-block: 64px 35px;
+        }
+
+        .directory-intro h1 {
+            font-size: clamp(44px, 5vw, 68px);
+            margin: 0 0 20px;
+        }
+
+        .directory-intro p {
+            color: var(--muted);
+            max-width: 700px;
+            font-size: 17px;
+        }
+
+        .directory-controls {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 2fr) 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        .directory-field {
+            min-width: 0;
+        }
+
+        .directory-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .directory-controls input,
+        .directory-controls select {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: var(--background);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .directory-count {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 22px 0;
+        }
+
+        #all-projects {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+        }
+
+        #all-projects .studio-project-media {
+            min-height: 260px;
+            aspect-ratio: 16 / 10;
+        }
+
+        #all-projects .studio-project-content {
+            padding: 24px;
+        }
+
+        #all-projects h3 {
+            font-size: 23px;
+        }
+
+        #all-projects figcaption {
+            min-height: 58px;
+            border-bottom: 1px solid var(--line);
+            font-size: 11px;
+        }
+
+        #all-projects .hero-actions .studio-project-link {
+            margin-top: 0;
+        }
+
+        @media (max-width: 1050px) {
+
+            .directory-controls {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            #all-projects {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .directory-controls {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            #all-projects {
+                grid-template-columns: 1fr;
+            }
+
+            .directory-intro {
+                padding-block: 40px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="studio-page">
+
+
+    <!-- Navigation -->
+
+    <header class="studio-header">
+
+        <nav class="studio-container studio-nav"
+             aria-label="Main navigation">
+
+            <a class="studio-brand" href="home-v3.html">
+                Debasis Pani<span>.</span>
+            </a>
+
+            <div class="studio-nav-links">
+
+                <a href="projects-v3.html"
+                   aria-current="page">
+                    Work
+                </a>
+
+                <a href="lab.html">Lab</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html">Skills</a>
+                <a href="about.html">About</a>
+
+                <a class="studio-button secondary"
+                   href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main class="studio-container">
+
+
+        <!-- Page introduction -->
+
+        <section class="directory-intro">
+
+            <h1>Explore my work.</h1>
+
+            <p>
+                A collection of applied machine learning,
+                deep learning, data science, analytics
+                and engineering projects across industry,
+                graduate studies and research.
+            </p>
+
+        </section>
+
+
+        <!-- Search and filter interface -->
+
+        <section aria-label="Project filters">
+
+            <div class="directory-controls">
+
+
+                <div class="directory-field">
+
+                    <label for="project-search">
+                        Search projects
+                    </label>
+
+                    <input type="search"
+                           id="project-search"
+                           placeholder="Search Python, ML, forecasting...">
+
+                </div>
+
+
+                <div class="directory-field">
+
+                    <label for="category-filter">
+                        Specialization
+                    </label>
+
+                    <select id="category-filter">
+
+                        <option value="all">
+                            All specializations
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="directory-field">
+
+                    <label for="status-filter">
+                        Project status
+                    </label>
+
+                    <select id="status-filter">
+
+                        <option value="all">
+                            All statuses
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button id="reset-filters"
+                        class="studio-button secondary"
+                        type="button">
+
+                    Clear filters
+
+                </button>
+
+
+            </div>
+
+
+            <p class="directory-count"
+               id="project-count"
+               role="status"
+               aria-live="polite">
+
+                Loading projects...
+
+            </p>
+
+        </section>
+
+
+        <!-- Dynamic project directory -->
+
+        <div class="studio-project-grid"
+             id="all-projects">
+
+        </div>
+
+
+        <noscript>
+
+            <p>
+                Please enable JavaScript or
+                <a href="projects.html">
+                    view the original project directory.
+                </a>
+            </p>
+
+        </noscript>
+
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="studio-footer">
+
+        <div class="studio-container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>Debasis Pani</h3>
+
+                    <p>
+                        Data Science &amp; Applied AI
+                        · Denver, Colorado
+                    </p>
+
+                </div>
+
+
+                <div class="hero-actions">
+
+                    <a href="home-v3.html">
+                        Home
+                    </a>
+
+                    <a href="https://github.com/dev-neuronet"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        GitHub ↗
+
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/debasis-pani-63663097/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        LinkedIn ↗
+
+                    </a>
+
+                    <a href="contact.html">
+                        Contact ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Shared portfolio components -->
+
+    <script src="portfolio-data.js?v=1"></script>
+
+    <script src="studio-projects.js?v=1"></script>
+
+
+    <!-- Search and filtering logic -->
+
+    <script>
+
+        const searchInput = document.getElementById(
+            "project-search"
+        );
+
+        const categoryFilter = document.getElementById(
+            "category-filter"
+        );
+
+        const statusFilter = document.getElementById(
+            "status-filter"
+        );
+
+        const resetButton = document.getElementById(
+            "reset-filters"
+        );
+
+        const projectCount = document.getElementById(
+            "project-count"
+        );
+
+        const directory = document.getElementById(
+            "all-projects"
+        );
+
+
+        function addOptions(select, values) {
+
+            values.forEach(function (value) {
+
+                const option = document.createElement(
+                    "option"
+                );
+
+                option.value = value;
+
+                option.textContent = value;
+
+                select.appendChild(option);
+
+            });
+
+        }
+
+
+        function filterProjects() {
+
+            const query = searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+            const filteredProjects =
+                portfolioProjects.filter(function (project) {
+
+
+                    const searchableText = [
+
+                        project.title,
+
+                        project.category,
+
+                        project.description,
+
+                        project.status,
+
+                        project.highlight || "",
+
+                        ...(project.technologies || [])
+
+                    ].join(" ").toLowerCase();
+
+
+                    const matchesSearch =
+                        searchableText.includes(query);
+
+
+                    const matchesCategory =
+
+                        categoryFilter.value === "all" ||
+
+                        project.category === categoryFilter.value;
+
+
+                    const matchesStatus =
+
+                        statusFilter.value === "all" ||
+
+                        project.status === statusFilter.value;
+
+
+                    return (
+
+                        matchesSearch &&
+
+                        matchesCategory &&
+
+                        matchesStatus
+
+                    );
+
+                });
+
+
+            window.StudioProjects.render(
+
+                directory,
+
+                filteredProjects
+
+            );
+
+
+            projectCount.textContent =
+
+                "Showing " +
+
+                filteredProjects.length +
+
+                " of " +
+
+                portfolioProjects.length +
+
+                " projects";
+
+        }
+
+
+        function initializeDirectory() {
+
+            const categories = [
+
+                ...new Set(
+
+                    portfolioProjects.map(
+                        project => project.category
+                    )
+
+                )
+
+            ].sort();
+
+
+            const statuses = [
+
+                ...new Set(
+
+                    portfolioProjects.map(
+                        project => project.status
+                    )
+
+                )
+
+            ].sort();
+
+
+            addOptions(categoryFilter, categories);
+
+            addOptions(statusFilter, statuses);
+
+
+            searchInput.addEventListener(
+                "input",
+                filterProjects
+            );
+
+            categoryFilter.addEventListener(
+                "change",
+                filterProjects
+            );
+
+            statusFilter.addEventListener(
+                "change",
+                filterProjects
+            );
+
+
+            resetButton.addEventListener(
+
+                "click",
+
+                function () {
+
+                    searchInput.value = "";
+
+                    categoryFilter.value = "all";
+
+                    statusFilter.value = "all";
+
+                    filterProjects();
+
+                }
+
+            );
+
+
+            filterProjects();
+
+        }
+
+
+        if (
+
+            typeof portfolioProjects !== "undefined" &&
+
+            window.StudioProjects
+
+        ) {
+
+            initializeDirectory();
+
+        }
+
+
+        else {
+
+            projectCount.textContent =
+                "Unable to load the project directory.";
+
+
+            const fallback = document.createElement("a");
+
+            fallback.href = "projects.html";
+
+            fallback.textContent =
+                "View the original project directory →";
+
+            directory.appendChild(fallback);
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
