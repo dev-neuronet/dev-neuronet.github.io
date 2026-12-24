@@ -119,8 +119,7 @@ const portfolioProjects = [
         image: "assets/analytics-preview.png",
         imageAlt: "Career services dashboard using synthetic data",
 
-        caseStudy: "career-services.html",
-        demo: "analytics-demo.html"
+caseStudy: "career-services.html"
     },
 
     {
