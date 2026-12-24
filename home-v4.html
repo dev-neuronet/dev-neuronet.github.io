@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Debasis Pani | Applied Data Science &amp; AI</title>
+
+    <meta name="description"
+          content="Debasis Pani. Applied data science, machine learning,
+          deep learning and forecasting, backed by technology experience.">
+
+    <meta name="author" content="Debasis Pani">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="canonical"
+          href="https://dev-neuronet.github.io/">
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="/favicon.ico?v=2">
+
+    <link rel="stylesheet" href="studio.css">
+
+    <style>
+        .hp-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: clamp(32px, 6vw, 96px);
+            align-items: center;
+            padding: 56px 0 42px;
+        }
+
+        .hp-name {
+            font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            margin: 0 0 10px;
+            color: #111827;
+        }
+
+        .hp-role {
+            font-size: clamp(1.5rem, 2.9vw, 2.4rem);
+            line-height: 1.2;
+            font-weight: 650;
+            letter-spacing: -0.025em;
+            color: #2855dd;
+            margin: 0 0 24px;
+        }
+
+        .hp-tagline {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+
+        .hp-description {
+            max-width: 60ch;
+            color: #526178;
+            line-height: 1.75;
+            font-size: 1.04rem;
+            margin: 0 0 20px;
+        }
+
+        .hp-tools {
+            font-size: 0.9rem;
+            color: #43516a;
+            line-height: 1.7;
+            margin: 0 0 24px;
+        }
+
+        .hp-photo {
+            margin: 0;
+            width: min(100%, 320px);
+            justify-self: center;
+        }
+
+        .hp-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 35%;
+            border-radius: 12px;
+        }
+
+        .hp-photo figcaption {
+            color: #526178;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .hp-proof {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-block: 1px solid #d6dde6;
+            padding: 22px 0;
+        }
+
+        .hp-proof > div {
+            padding: 0 24px;
+            border-left: 1px solid #d6dde6;
+        }
+
+        .hp-proof > div:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .hp-proof strong {
+            display: block;
+            font-size: clamp(1.15rem, 2vw, 1.55rem);
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .hp-proof span {
+            font-size: 0.9rem;
+            color: #526178;
+        }
+
+        .hp-section {
+            padding: 46px 0;
+        }
+
+        .hp-work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .hp-work-grid .studio-project-media {
+            height: 185px;
+            aspect-ratio: auto;
+        }
+
+        .hp-work-grid .studio-project-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hp-more {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            padding: 28px 0 42px;
+            border-top: 1px solid #d6dde6;
+        }
+
+        .hp-more h2 {
+            font-size: 1.3rem;
+            margin: 0 0 8px;
+        }
+
+        .hp-more p {
+            color: #526178;
+            margin: 0 0 14px;
+            line-height: 1.65;
+        }
+
+        .hp-build {
+            color: #526178;
+            font-size: 0.86rem;
+            padding: 0 0 22px;
+        }
+
+        #work {
+            scroll-margin-top: 110px;
+        }
+
+        @media (max-width: 760px) {
+            .hp-hero {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 36px 0;
+            }
+
+            .hp-photo {
+                width: min(100%, 240px);
+                justify-self: start;
+            }
+
+            .hp-proof,
+            .hp-work-grid,
+            .hp-more {
+                grid-template-columns: 1fr;
+            }
+
+            .hp-proof {
+                gap: 16px;
+            }
+
+            .hp-proof > div {
+                padding: 0;
+                border: 0;
+            }
+
+            .hp-more {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body class="studio-page">
+
+    <header class="studio-header">
+        <nav class="studio-container studio-nav"
+             aria-label="Main navigation">
+
+            <a class="studio-brand" href="./">
+                Debasis Pani<span>.</span>
+            </a>
+
+            <div class="studio-nav-links">
+                <a href="#work">Work</a>
+                <a href="lab.html">Lab</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html">Skills</a>
+                <a href="about.html">About</a>
+
+                <a class="studio-button secondary"
+                   href="contact.html">
+                    Contact
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="studio-container">
+
+        <section class="hp-hero" aria-labelledby="home-name">
+
+            <div>
+                <h1 id="home-name" class="hp-name">
+                    Debasis Pani<span style="color:#2855dd">.</span>
+                </h1>
+
+                <p class="hp-role">
+                    Applied Data Science &amp; AI
+                </p>
+
+                <p class="hp-tagline">
+                    Turning complex data into intelligent decisions
+                    for the future.
+                </p>
+
+                <p class="hp-description">
+                    I'm a Data Analyst at the University of Denver,
+                    pursuing an MS in Applied Data Science &amp; AI.
+                    I bring over a decade of technology and engineering
+                    experience to machine learning, deep learning
+                    and predictive analytics.
+                </p>
+
+                <p class="hp-tools">
+                    Python · SQL · Machine Learning · Deep Learning
+                    · Forecasting · Snowflake
+                </p>
+
+                <div class="hero-actions">
+                    <a class="studio-button primary" href="#work">
+                        Explore my work ↗
+                    </a>
+
+                    <a class="studio-button secondary"
+                       href="experience.html">
+                        View experience →
+                    </a>
+                </div>
+            </div>
+
+            <figure class="hp-photo">
+                <img src="assets/profile.jpg"
+                     alt="Professional portrait of Debasis Pani">
+
+                <figcaption>
+                    University of Denver · Denver, Colorado
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <section class="hp-proof" aria-label="Professional highlights">
+
+            <div>
+                <strong>10+ years</strong>
+                <span>Technology and engineering experience</span>
+            </div>
+
+            <div>
+                <strong>4.0 GPA</strong>
+                <span>MS Applied Data Science &amp; AI</span>
+            </div>
+
+            <div>
+                <strong>Best Project Award</strong>
+                <span>Data science internship · Hercules Industries</span>
+            </div>
+
+        </section>
+
+        <section id="work" class="hp-section">
+
+            <div class="section-heading">
+                <h2>Selected work</h2>
+
+                <a class="studio-project-link"
+                   href="projects-v3.html">
+                    All projects →
+                </a>
+            </div>
+
+            <div class="studio-project-grid hp-work-grid" id="featured-projects">
+                <a href="projects-v3.html">
+                    Browse all projects →
+                </a>
+            </div>
+
+        </section>
+
+        <section class="hp-more">
+
+            <article>
+                <h2>Engineering Lab</h2>
+                <p>
+                    Explore interactive demand forecasting and real
+                    browser-side deep learning inference.
+                </p>
+
+                <a class="studio-project-link" href="lab.html">
+                    Enter the Lab →
+                </a>
+            </article>
+
+            <article>
+                <h2>Technical capabilities</h2>
+                <p>
+                    Explore the methods, tools and professional experience
+                    behind my projects, alongside areas I'm developing.
+                </p>
+
+                <a class="studio-project-link" href="skills.html">
+                    View skills →
+                </a>
+            </article>
+
+        </section>
+
+        <p class="hp-build">
+            Built with HTML, CSS, JavaScript and AI-assisted development.
+            <a href="https://github.com/dev-neuronet/dev-neuronet.github.io"
+               target="_blank" rel="noopener noreferrer">
+                View source ↗
+            </a>
+        </p>
+
+    </main>
+
+    <footer class="studio-footer">
+        <div class="studio-container">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Debasis Pani</h3>
+                    <p>Applied Data Science &amp; AI</p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="https://github.com/dev-neuronet"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/debasis-pani-63663097/"
+                       target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="contact.html">Contact ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="portfolio-data.js?v=3"></script>
+    <script src="studio-projects.js?v=1"></script>
+
+    <script>
+        if (
+            typeof portfolioProjects !== "undefined" &&
+            window.StudioProjects
+        ) {
+            const featuredProjects = portfolioProjects
+                .filter(project => project.featured === true)
+                .slice(0, 2);
+
+            window.StudioProjects.render(
+                document.getElementById("featured-projects"),
+                featuredProjects
+            );
+        }
+    </script>
+
+</body>
+</html>
