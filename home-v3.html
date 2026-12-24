@@ -847,400 +847,70 @@
     </footer>
 
 
-    <!-- Load centralized project data -->
+   <!-- Load centralized project data -->
 
-    <script src="portfolio-data.js"></script>
-
-
-    <script>
-
-        const projectGrid = document.getElementById(
-            "featured-projects"
-        );
+<script src="portfolio-data.js?v=1"></script>
 
 
-        function createElement(tag, className, text) {
+<!-- Load reusable project component -->
 
-            const element = document.createElement(tag);
-
-            if (className) {
-                element.className = className;
-            }
-
-            if (text) {
-                element.textContent = text;
-            }
-
-            return element;
-
-        }
+<script src="studio-projects.js?v=1"></script>
 
 
-        function createProjectCard(project) {
+<!-- Display featured projects -->
 
+<script>
 
-    const card = createElement(
-        "article",
-        "studio-project"
+    const featuredContainer = document.getElementById(
+        "featured-projects"
     );
 
-    card.dataset.project = project.id;
 
+    if (
 
-    // Project visual preview
+        typeof portfolioProjects !== "undefined" &&
 
-    if (project.image) {
+        window.StudioProjects
 
-        const figure = createElement(
-            "figure",
-            "studio-project-figure"
-        );
+    ) {
 
-        figure.style.margin = "0";
+        const featuredProjects = portfolioProjects.filter(
 
-        const media = createElement(
-            "div",
-            "studio-project-media"
-        );
+            function (project) {
 
-        const image = document.createElement("img");
-
-        image.src = project.image;
-
-        image.alt = project.imageAlt || project.title;
-
-        image.loading = "lazy";
-
-        media.appendChild(image);
-
-        figure.appendChild(media);
-
-
-        const caption = createElement(
-            "figcaption",
-            "identity-role",
-            project.previewCaption || project.imageAlt || "Project preview"
-        );
-
-        caption.style.padding = "10px 18px";
-
-        figure.appendChild(caption);
-
-        card.appendChild(figure);
-
-    }
-
-
-    // Research methodology preview
-
-    else if (project.id === "student-outcomes") {
-
-        const figure = createElement(
-            "figure",
-            "studio-project-figure"
-        );
-
-        figure.style.margin = "0";
-
-
-        const media = createElement(
-            "div",
-            "studio-project-media"
-        );
-
-        Object.assign(media.style, {
-
-            display: "flex",
-
-            flexDirection: "column",
-
-            justifyContent: "center",
-
-            alignItems: "center",
-
-            gap: "8px",
-
-            padding: "20px",
-
-            color: "#ffffff"
-
-        });
-
-
-        const workflow = [
-
-            "Graduation & engagement records",
-
-            "Cohort & outcome classification",
-
-            "Knowledge rate & outcome analysis"
-
-        ];
-
-
-        workflow.forEach(function (stage, index) {
-
-            const node = createElement(
-                "div",
-                "",
-                stage
-            );
-
-            Object.assign(node.style, {
-
-                width: "90%",
-
-                maxWidth: "360px",
-
-                background: "#111f33",
-
-                border: "1px solid #40536d",
-
-                padding: "10px",
-
-                textAlign: "center",
-
-                borderRadius: "6px",
-
-                fontSize: "12px",
-
-                lineHeight: "1.4"
-
-            });
-
-            media.appendChild(node);
-
-
-            if (index < workflow.length - 1) {
-
-                const arrow = createElement(
-                    "div",
-                    "",
-                    "↓"
-                );
-
-                arrow.style.color = "#89b4f5";
-
-                arrow.setAttribute("aria-hidden", "true");
-
-                media.appendChild(arrow);
+                return project.featured === true;
 
             }
 
-        });
-
-
-        figure.appendChild(media);
-
-
-        const caption = createElement(
-            "figcaption",
-            "identity-role",
-            "Ongoing research methodology · No student records displayed"
         );
 
-        caption.style.padding = "10px 18px";
 
-        figure.appendChild(caption);
+        window.StudioProjects.render(
 
-        card.appendChild(figure);
+            featuredContainer,
 
-    }
-
-
-    // Project information
-
-    const content = createElement(
-        "div",
-        "studio-project-content"
-    );
-
-
-    content.appendChild(
-
-        createElement(
-            "div",
-            "studio-category",
-            project.category + " · " + project.status
-        )
-
-    );
-
-
-    content.appendChild(
-
-        createElement(
-            "h3",
-            "",
-            project.title
-        )
-
-    );
-
-
-    content.appendChild(
-
-        createElement(
-            "p",
-            "",
-            project.description
-        )
-
-    );
-
-
-    // Project achievement
-
-    if (project.highlight) {
-
-        content.appendChild(
-
-            createElement(
-                "div",
-                "studio-project-highlight",
-                project.highlight
-            )
+            featuredProjects
 
         );
 
     }
 
 
-    // Technology stack
+    else {
 
-    const technologies = createElement(
-        "div",
-        "studio-tech"
-    );
+        const fallback = document.createElement("a");
 
+        fallback.href = "projects.html";
 
-    project.technologies.forEach(function (technology) {
+        fallback.className = "studio-project-link";
 
-        technologies.appendChild(
+        fallback.textContent = "View all projects →";
 
-            createElement(
-                "span",
-                "",
-                technology
-            )
-
-        );
-
-    });
-
-
-    content.appendChild(technologies);
-
-
-    // Project action links
-
-    const actions = createElement(
-        "div",
-        "hero-actions"
-    );
-
-    actions.style.marginTop = "auto";
-
-
-    if (project.caseStudy) {
-
-        const caseStudyLink = createElement(
-            "a",
-            "studio-project-link",
-            "View case study →"
-        );
-
-        caseStudyLink.href = project.caseStudy;
-
-        actions.appendChild(caseStudyLink);
+        featuredContainer.replaceChildren(fallback);
 
     }
 
-
-    if (project.demo) {
-
-        const demoLink = createElement(
-            "a",
-            "studio-button secondary",
-            "Try live demo ↗"
-        );
-
-        demoLink.href = project.demo;
-
-        actions.appendChild(demoLink);
-
-    }
-
-
-    if (project.repository) {
-
-        const repositoryLink = createElement(
-            "a",
-            "studio-project-link",
-            "View source ↗"
-        );
-
-        repositoryLink.href = project.repository;
-
-        repositoryLink.target = "_blank";
-
-        repositoryLink.rel = "noopener noreferrer";
-
-        actions.appendChild(repositoryLink);
-
-    }
-
-
-    content.appendChild(actions);
-
-    card.appendChild(content);
-
-    return card;
-
-}
-        function showFeaturedProjects() {
-
-            projectGrid.replaceChildren();
-
-
-            portfolioProjects
-
-                .filter(function (project) {
-
-                    return project.featured === true;
-
-                })
-
-                .forEach(function (project) {
-
-                    projectGrid.appendChild(
-                        createProjectCard(project)
-                    );
-
-                });
-
-        }
-
-
-        if (typeof portfolioProjects !== "undefined") {
-
-            showFeaturedProjects();
-
-        } else {
-
-            const fallback = createElement(
-                "a",
-                "studio-project-link",
-                "View all projects →"
-            );
-
-            fallback.href = "projects.html";
-
-            projectGrid.replaceChildren(fallback);
-
-        }
-
-    </script>
+</script>
 
 
 </body>
