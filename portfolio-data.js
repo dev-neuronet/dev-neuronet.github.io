@@ -1,31 +1,31 @@
 const portfolioProjects = [
 
-{
-    id: "inventory-intelligence",
-    title: "AI-Powered Inventory Intelligence",
-    category: "Applied AI & Forecasting",
-    status: "Completed",
-    featured: true,
+    {
+        id: "inventory-intelligence",
+        title: "AI-Powered Inventory Intelligence",
+        category: "Applied AI & Forecasting",
+        status: "Completed",
+        featured: true,
 
-    description: "A demand-aware forecasting framework using seven regular-demand models, two-stage XGBoost and rolling RMSE/WAPE model selection. Generates 65-week forecasts and combines demand intelligence with machine learning-based inventory segmentation.",
+        description: "A demand-aware forecasting framework using seven regular-demand models, two-stage XGBoost and rolling RMSE/WAPE model selection. Generates 65-week forecasts and combines demand intelligence with machine learning-based inventory segmentation.",
 
-    technologies: [
-        "Python",
-        "Snowflake",
-        "Snowpark",
-        "XGBoost",
-        "ARIMA / SARIMA",
-        "Time-Series Forecasting"
-    ],
+        technologies: [
+            "Python",
+            "Snowflake",
+            "Snowpark",
+            "XGBoost",
+            "ARIMA / SARIMA",
+            "Time-Series Forecasting"
+        ],
 
-    highlight: "Best Internship Project Award",
+        highlight: "Best Internship Project Award",
 
-    image: "assets/forecasting-preview.png",
-    imageAlt: "Forecasting demonstration using synthetic demand data",
+        image: "assets/forecasting-preview.png",
+        imageAlt: "Forecasting demonstration using synthetic demand data",
 
-    caseStudy: "forecasting.html",
-    demo: "forecast-demo-v3.html"
-},
+        caseStudy: "forecasting.html",
+        demo: "forecast-demo-v3.html"
+    },
 
     {
         id: "nutrition-intelligence",
@@ -41,15 +41,42 @@ const portfolioProjects = [
             "TensorFlow",
             "Keras",
             "EfficientNetB0",
-            "Transfer Learning"
+            "Transfer Learning",
+            "ONNX Runtime Web"
         ],
 
-        highlight: "58.4% reduction in test MAE versus the mean baseline",
+        highlight: "58.4% reduction in calorie prediction test MAE versus the mean baseline",
 
         image: "assets/nutrition-results.png",
         imageAlt: "Deep learning model performance comparison",
 
-        caseStudy: "nutrition.html"
+        caseStudy: "nutrition.html",
+        demo: "nutrition-demo.html",
+
+        lab: {
+            title: "Meal Nutrition Studio",
+
+            description: "Estimate nutritional information from meal photographs using a trained EfficientNetB0 model running directly in the browser.",
+
+            features: [
+                "Live image-based deep learning inference",
+                "Browser-side ONNX model execution",
+                "Numerical deployment validation",
+                "Privacy-preserving local image processing"
+            ],
+
+            tags: [
+                "Deep Learning",
+                "Computer Vision",
+                "ONNX",
+                "TensorFlow",
+                "Model Deployment"
+            ],
+
+            caption: "Deep learning model evaluation",
+
+            action: "Launch nutrition studio"
+        }
     },
 
     {
