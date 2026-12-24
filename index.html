@@ -1,284 +1,941 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Debasis Pani. Technology professional specializing in applied data science, machine learning and AI at the University of Denver.">
 
     <title>Debasis Pani | Data Science & Applied AI</title>
 
-    <!-- Search Engine Metadata -->
+    <link rel="stylesheet" href="studio.css">
 
-<meta name="description"
-      content="Explore Debasis Pani's professional portfolio in data science, applied AI, machine learning, demand forecasting and business intelligence.">
-
-<link rel="canonical"
-      href="https://dev-neuronet.github.io/">
-
-<meta name="theme-color" content="#0b1220">
-
-
-<!-- Social Media Preview -->
-
-<meta property="og:type" content="website">
-
-<meta property="og:title"
-      content="Debasis Pani | Data Science & Applied AI">
-
-<meta property="og:description"
-      content="Turning complex data into intelligent decisions for the future. Explore my experience, projects and interactive demonstrations.">
-
-<meta property="og:url"
-      content="https://dev-neuronet.github.io/">
-
-<meta property="og:image"
-      content="https://dev-neuronet.github.io/assets/profile.jpg">
-
-<meta property="og:image:alt"
-      content="Professional portrait of Debasis Pani">
-
-<meta name="twitter:card" content="summary">
-
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
 </head>
 
-<body>
-
-<!-- Navigation -->
-<nav class="navbar">
-
-    <a class="logo" href="#home">DP.</a>
-
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="experience.html">Experience</a>
-        <a href="skills.html">Skills</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://github.com/dev-neuronet">GitHub</a>
-    </div>
-
-</nav>
+<body class="studio-page">
 
 
-    <!-- Introduction -->
-    <header class="hero" id="home">
+    <!-- Navigation -->
 
-        <div class="hero-content">
+    <header class="studio-header">
 
-            <p class="eyebrow">
-                DATA SCIENCE & APPLIED AI
-            </p>
+        <nav class="studio-container studio-nav"
+             aria-label="Main navigation">
 
-            <h1>Debasis Pani</h1>
+            <a class="studio-brand" href="home-v3.html">
+                Debasis Pani<span>.</span>
+            </a>
 
-            <h2>
-                Turning complex data into intelligent decisions for the future.
-            </h2>
+            <div class="studio-nav-links">
 
-            <p>
-               I'm pursuing an MS in Applied Data Science & AI at the University
-of Denver, following more than a decade in telecommunications
-and technology operations. My work spans predictive modeling,
-applied AI and business analytics, including an award-winning
-inventory intelligence framework at Hercules Industries.
-            </p>
+                <a href="#work">Work</a>
+                <a href="lab.html">Lab</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html">Skills</a>
+                <a href="about.html">About</a>
 
-            <div class="hero-actions">
-<a href="projects.html">Explore my work</a>
-<a href="lab.html">Try interactive demos</a>
+                <a class="studio-button secondary"
+                   href="contact.html">
+                    Contact
+                </a>
+
             </div>
 
-        </div>
-
-        <div class="hero-image">
-
-            <img src="assets/profile.jpg"
-                 alt="Portrait of Debasis Pani"
-                 class="profile-photo"
-                 width="300">
-
-        </div>
+        </nav>
 
     </header>
 
 
     <main>
 
-        <!-- Key achievements -->
-        <section class="achievements">
 
-            <div class="stat">
+        <!-- Professional introduction -->
 
-                <h2>10+</h2>
+        <section class="studio-hero studio-container">
 
-                <p>Years in technology</p>
+            <div class="hero-layout">
+
+                <div>
+
+                    <div class="hero-identity">
+
+                        <img src="assets/profile.jpg"
+                             alt="Debasis Pani"
+                             class="identity-photo">
+
+                        <div>
+
+                            <div class="identity-name">
+                                Debasis Pani
+                            </div>
+
+                            <div class="identity-role">
+                                University of Denver · Colorado
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <h1>
+                        Data Science
+                        &amp; <span>Applied AI.</span>
+                    </h1>
+
+                    <p>
+                        <strong>
+                            Turning complex data into intelligent
+                            decisions for the future.
+                        </strong>
+                    </p>
+
+                    <p class="hero-description">
+
+                        I bring over a decade of experience in
+                        technology and telecommunications to
+                        practical problems in machine learning,
+                        deep learning and predictive analytics.
+
+                        Currently pursuing an MS in Applied Data
+                        Science &amp; AI at the University of Denver.
+
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <a class="studio-button primary"
+                           href="#work">
+
+                            Explore my work ↗
+
+                        </a>
+
+                        <a class="studio-button secondary"
+                           href="lab.html">
+
+                            Explore the Lab →
+
+                        </a>
+
+                    </div>
+
+
+                    <p class="identity-role">
+
+                        Built with HTML, CSS, JavaScript
+                        and AI-assisted development.
+
+                        <a class="studio-project-link"
+                           href="https://github.com/dev-neuronet/dev-neuronet.github.io"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View source ↗
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+               
+<!-- Interactive model evaluation -->
+
+<aside class="engineering-panel"
+       aria-label="Interactive deep learning model evaluation">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <div class="panel-label">
+                Deep learning · Held-out test results
+            </div>
+
+            <h3>
+                Model Performance Explorer
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <!-- Model selector -->
+
+    <div style="margin-top: 24px;">
+
+        <label class="panel-label"
+               for="model-select">
+
+            Select a trained model
+
+        </label>
+
+        <select id="model-select"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin-top: 9px;
+                    background: #111f33;
+                    color: #ffffff;
+                    border: 1px solid #40536d;
+                    border-radius: 6px;
+                    font: inherit;
+                    font-size: 14px;
+                ">
+
+            <option value="79.83">
+                Custom CNN 1
+            </option>
+
+            <option value="79.19">
+                Custom CNN 2
+            </option>
+
+            <option value="90.24">
+                MobileNetV2 frozen
+            </option>
+
+            <option value="90.23">
+                MobileNetV2 fine-tuned
+            </option>
+
+            <option value="78.03">
+                EfficientNetB0 frozen
+            </option>
+
+            <option value="70.06" selected>
+                EfficientNetB0 fine-tuned
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Evaluation chart -->
+
+    <div class="model-chart">
+
+        <div>
+
+            <div class="model-label">
+
+                <span>Mean baseline</span>
+
+                <span class="model-value">
+                    168.41 kcal
+                </span>
 
             </div>
 
-            <div class="stat">
+            <div class="model-track">
 
-                <h2>4.0</h2>
+                <div class="model-fill"
+                     style="width: 93.56%">
 
-                <p>Graduate GPA</p>
+                </div>
 
             </div>
 
-            <div class="stat">
+        </div>
 
-                <h2>58.4%</h2>
 
-                <p>
-                    Calorie prediction error reduction
-                    against a mean baseline
-                </p>
+        <div>
+
+            <div class="model-label">
+
+                <span id="selected-model-name">
+                    EfficientNetB0 fine-tuned
+                </span>
+
+                <span class="model-value"
+                      id="selected-model-value">
+
+                    70.06 kcal
+
+                </span>
+
+            </div>
+
+            <div class="model-track">
+
+                <div class="model-fill best"
+                     id="selected-model-bar"
+                     style="
+                        width: 38.92%;
+                        transition: width 300ms ease;
+                     ">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel-label">
+
+        Test MAE · Scale: 0–180 kcal
+        · Lower is better
+
+    </div>
+
+
+    <!-- Dynamic evaluation results -->
+
+    <div class="panel-result"
+         style="margin-top: 24px;"
+         aria-live="polite">
+
+        <div class="panel-result-number"
+             id="model-improvement">
+
+            58.4%
+
+        </div>
+
+        <div class="panel-result-description">
+
+            Reduction in test calorie prediction MAE
+            compared with the mean baseline.
+
+        </div>
+
+        <div style="margin-top: 18px;">
+
+            <span id="absolute-improvement"
+                  style="
+                    color: #ffffff;
+                    font-family: monospace;
+                    font-size: 22px;
+                    font-weight: 600;
+                  ">
+
+                98.35 kcal
+
+            </span>
+
+            <div class="panel-result-description">
+
+                Absolute reduction in test MAE
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <p>
+
+        <a href="nutrition.html"
+           style="color: #89b4f5; font-size: 13px;">
+
+            View methodology and full results →
+
+        </a>
+
+    </p>
+
+</aside>
+
+
+<!-- Model evaluation logic -->
+
+<script>
+
+    const modelSelect = document.getElementById(
+        "model-select"
+    );
+
+    const baselineMAE = 168.41;
+
+    const chartMaximum = 180;
+
+
+    function updateModelEvaluation() {
+
+        const selectedMAE = Number(modelSelect.value);
+
+        const selectedName =
+            modelSelect.options[
+                modelSelect.selectedIndex
+            ].text;
+
+
+        const absoluteReduction =
+            baselineMAE - selectedMAE;
+
+
+        const percentageReduction =
+            (absoluteReduction / baselineMAE) * 100;
+
+
+        document.getElementById(
+            "selected-model-name"
+        ).textContent = selectedName;
+
+
+        document.getElementById(
+            "selected-model-value"
+        ).textContent =
+            selectedMAE.toFixed(2) + " kcal";
+
+
+        document.getElementById(
+            "selected-model-bar"
+        ).style.width =
+            (selectedMAE / chartMaximum * 100) + "%";
+
+
+        document.getElementById(
+            "model-improvement"
+        ).textContent =
+            percentageReduction.toFixed(1) + "%";
+
+
+        document.getElementById(
+            "absolute-improvement"
+        ).textContent =
+            absoluteReduction.toFixed(2) + " kcal";
+
+    }
+
+
+    modelSelect.addEventListener(
+        "change",
+        updateModelEvaluation
+    );
+
+
+    updateModelEvaluation();
+
+</script>
+
+
+            </div>
+
+
+            <!-- Professional evidence -->
+
+            <div class="evidence-strip">
+
+                <div class="evidence-item">
+
+                    <div class="evidence-value">
+                        10+ years
+                    </div>
+
+                    <div class="evidence-label">
+                        Technology &amp; engineering experience
+                    </div>
+
+                </div>
+
+                <div class="evidence-item">
+
+                    <div class="evidence-value">
+                        4.0 GPA
+                    </div>
+
+                    <div class="evidence-label">
+                        MS Applied Data Science &amp; AI
+                    </div>
+
+                </div>
+
+                <div class="evidence-item">
+
+                    <div class="evidence-value">
+                        Best Project Award
+                    </div>
+
+                    <div class="evidence-label">
+                        Data science internship
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- Featured projects -->
-        <section id="projects">
+        <!-- Future introduction video -->
 
-            <h2>Selected Work</h2>
+        <section class="studio-section studio-container"
+                 id="introduction-video"
+                 hidden>
 
-            <div class="project-grid">
+            <div class="section-heading">
 
-                <!-- Project 1 -->
+                <h2>Meet Debasis</h2>
 
-<!-- Project 1 -->
-<article class="project-card">
+            </div>
 
-    <p class="category">
-        APPLIED AI & DATA SCIENCE
-    </p>
+            <div class="studio-video">
 
-    <h3>AI-Powered Inventory Intelligence</h3>
+                <!-- Professional introduction video
+                     will be added here later. -->
 
-    <p>
-        Developed a scalable framework combining demand
-        forecasting, automated model selection and
-        intelligent inventory segmentation at Hercules Industries.
-    </p>
+            </div>
 
-    <p>
-        <strong>Best Project Award — Summer 2026</strong>
-    </p>
-
-    <p class="tech-stack">
-        Snowflake · Snowpark · XGBoost · Clustering
-    </p>
-
-    <a class="case-link" href="forecasting.html">
-        View case study →
-    </a>
-
-</article>
+        </section>
 
 
+        <!-- Dynamic featured work -->
 
-                
-<!-- Project 2 -->
-<article class="project-card">
+        <section class="studio-section studio-container"
+                 id="work">
 
-    <p class="category">
-        DEEP LEARNING
-    </p>
+            <div class="section-heading">
 
-    <h3>Computer Vision for Nutrition</h3>
+                <div>
 
-    <p>
-        Developed and evaluated deep learning
-        models to estimate calories, protein,
-        carbohydrates and fat from food images.
-    </p>
+                    <h2>Selected work</h2>
 
-    <p class="tech-stack">
-        TensorFlow · Keras · CNN · EfficientNet
-    </p>
+                    <p>
+                        Applied machine learning, engineering
+                        and analytics across industry and research.
+                    </p>
 
-    <a class="case-link" href="nutrition.html">
-        View case study →
-    </a>
+                </div>
 
-</article>
+                <a class="studio-project-link"
+                   href="projects-v3.html">
 
+                    All projects →
+
+                </a>
+
+            </div>
 
 
-                <!-- Project 3 -->
-                <article class="project-card">
+            <div class="studio-project-grid"
+                 id="featured-projects">
 
-    <p class="category">BUSINESS ANALYTICS</p>
+                <p>Loading featured projects...</p>
 
-    <h3>Student Career Outcomes Intelligence</h3>
+            </div>
 
-    <p>
-        An ongoing University of Denver research project
-        exploring graduate career outcomes, internship
-        participation and career service engagement.
-    </p>
+            <noscript>
 
-    <p class="tech-stack">
-        Python · Statistics · Data Analytics · Tableau
-    </p>
+                <p>
 
-    <a class="case-link" href="career-outcomes.html">
-        View case study →
-    </a>
+                    <a href="projects-v3.html">
+                        View all project case studies.
+                    </a>
 
-        </article>
+                </p>
 
-    </div>
+            </noscript>
 
-    <div style="text-align: center; margin-top: 40px;">
+        </section>
 
-        <a class="case-link" href="projects.html">
-            Explore all projects →
+
+        <!-- Dynamic Engineering Lab -->
+
+        <section class="studio-section studio-container" id="engineering-lab">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Engineering Lab</h2>
+                    <p>
+                        Explore fitted model outputs, evaluation results
+                        and interactive analytics through public demonstrations.
+                    </p>
+                </div>
+
+                <a class="studio-project-link" href="lab.html">
+                    Enter the Lab →
+                </a>
+
+            </div>
+
+            <div class="studio-project-grid" id="homepage-lab-projects">
+                <p>Loading interactive experiments...</p>
+            </div>
+
+            <noscript>
+                <p><a href="lab.html">View all interactive experiments →</a></p>
+            </noscript>
+
+        </section>
+
+
+<!-- Professional journey -->
+
+<section class="studio-section studio-container"
+         id="career-journey">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>From engineering to applied AI</h2>
+
+            <p>
+                My professional journey across enterprise
+                technology, data science and artificial
+                intelligence.
+            </p>
+
+        </div>
+
+        <a class="studio-project-link"
+           href="experience.html">
+            View full experience →
         </a>
 
     </div>
 
+
+    <ol class="career-timeline">
+
+
+       <!-- University of Denver -->
+
+<li class="career-milestone">
+
+    <div class="milestone-date">
+        Mar 2026 - Present
+    </div>
+
+    <h3>
+        Data Analyst | Part-time
+    </h3>
+
+    <div class="milestone-company">
+        University of Denver
+    </div>
+
+    <p>
+        Conducting statistical analysis, developing interactive
+        dashboards, analyzing student feedback and researching
+        graduate career outcomes while pursuing my MS in
+        Applied Data Science &amp; AI.
+    </p>
+
+</li>
+
+
+        <!-- Hercules Industries -->
+
+        <li class="career-milestone milestone-highlight">
+
+            <div class="milestone-date">
+                Summer 2026
+            </div>
+
+            <h3>
+                Data Scientist Intern
+            </h3>
+
+            <div class="milestone-company">
+                Hercules Industries
+            </div>
+
+            <p>
+                Developed a demand-aware forecasting engine with
+                rolling model validation and 65-week forecasts,
+                alongside machine learning-based inventory segmentation.
+            </p>
+
+            <strong class="milestone-award">
+                Best Internship Project Award
+            </strong>
+
+        </li>
+
+
+        <!-- du -->
+
+        <li class="career-milestone">
+
+            <div class="milestone-date">
+                2012–2025
+            </div>
+
+            <h3>
+                Enterprise Technology &amp; Operations
+            </h3>
+
+            <div class="milestone-company">
+                du · United Arab Emirates
+            </div>
+
+            <p>
+                Professional experience in enterprise systems,
+                technology operations, automation and
+                technical team leadership.
+            </p>
+
+        </li>
+
+
+        <!-- Earlier career -->
+
+        <li class="career-milestone">
+
+            <div class="milestone-date">
+                Early career
+            </div>
+
+            <h3>
+                Telecommunications Engineering
+            </h3>
+
+            <div class="milestone-company">
+                Huawei · Nokia Siemens Networks
+            </div>
+
+            <p>
+                Established my engineering foundations
+                through telecommunications systems,
+                network operations and technical
+                problem solving.
+            </p>
+
+        </li>
+
+
+    </ol>
+
 </section>
-
-
-        <!-- About section -->
-        <section id="about">
-
-            <h2>My Background</h2>
-
-            <p>
-                Before pursuing my master's degree, I spent
-                over a decade in telecommunications and
-                technology operations, working across
-                systems administration, automation,
-                service reliability and team leadership.
-            </p>
-
-            <p>
-                Today, I apply that experience to solving
-                business problems through data science,
-                machine learning and artificial intelligence.
-            </p>
-
-        </section>
 
     </main>
 
 
     <!-- Footer -->
-    <footer>
 
-        <p>Debasis Pani | Denver, Colorado</p>
+    <footer class="studio-footer">
 
-        <a href="https://github.com/dev-neuronet">
-            GitHub
-        </a>
+        <div class="studio-container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>Debasis Pani</h3>
+
+                    <p>
+                        Data Science &amp; Applied AI
+                        · Denver, Colorado
+                    </p>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <a href="https://github.com/dev-neuronet"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        GitHub ↗
+
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/debasis-pani-63663097/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        LinkedIn ↗
+
+                    </a>
+
+                    <a href="contact.html">
+
+                        Contact ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </footer>
+
+
+   <!-- Load centralized project data -->
+
+<script src="portfolio-data.js?v=3"></script>
+
+
+<!-- Load reusable project component -->
+
+<script src="studio-projects.js?v=1"></script>
+
+
+<!-- Display featured projects -->
+
+<script>
+
+    const featuredContainer = document.getElementById(
+        "featured-projects"
+    );
+
+
+    if (
+
+        typeof portfolioProjects !== "undefined" &&
+
+        window.StudioProjects
+
+    ) {
+
+        const featuredProjects = portfolioProjects.filter(
+
+            function (project) {
+
+                return project.featured === true;
+
+            }
+
+        );
+
+
+        window.StudioProjects.render(
+
+            featuredContainer,
+
+            featuredProjects
+
+        );
+
+    }
+
+
+    else {
+
+        const fallback = document.createElement("a");
+
+        fallback.href = "projects-v3.html";
+
+        fallback.className = "studio-project-link";
+
+        fallback.textContent = "View all projects →";
+
+        featuredContainer.replaceChildren(fallback);
+
+    }
+
+</script>
+
+
+
+
+<!-- Display featured interactive experiments from the same project data -->
+
+<script>
+
+    (function () {
+
+        const container = document.getElementById("homepage-lab-projects");
+
+        const existingLabs = {
+            "inventory-intelligence": {
+                title: "Demand Intelligence Studio",
+                description: "Compare fitted forecasting models across four synthetic demand patterns, inspect rolling RMSE/WAPE rankings and explore 65-week forecasts.",
+                action: "Launch forecasting studio →"
+            },
+            "career-services": {
+                title: "Career Services Analytics Explorer",
+                description: "Explore synthetic survey metrics, response patterns and service engagement through an interactive dashboard.",
+                action: "Launch analytics explorer →"
+            }
+        };
+
+        function element(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function showFallback() {
+            const link = element(
+                "a", "studio-project-link", "Explore the Engineering Lab →"
+            );
+            link.href = "lab.html";
+            container.replaceChildren(link);
+        }
+
+        if (typeof portfolioProjects === "undefined" ||
+            !Array.isArray(portfolioProjects)) {
+            showFallback();
+            return;
+        }
+
+        const featuredDemos = portfolioProjects.filter(function (project) {
+            return project.featured === true && project.demo;
+        });
+
+        if (!featuredDemos.length) {
+            showFallback();
+            return;
+        }
+
+        container.replaceChildren();
+
+        featuredDemos.forEach(function (project) {
+
+            const lab = {
+                ...(existingLabs[project.id] || {}),
+                ...(project.lab || {})
+            };
+
+            const article = element("article", "studio-project");
+
+            if (project.image) {
+                const media = element("div", "studio-project-media");
+                const image = element("img");
+                image.src = project.image;
+                image.alt = project.imageAlt || project.title;
+                image.loading = "lazy";
+                image.addEventListener("error", function () {
+                    media.remove();
+                }, { once: true });
+                media.appendChild(image);
+                article.appendChild(media);
+            }
+
+            const content = element("div", "studio-project-content");
+            const category = element(
+                "div", "studio-category", "Interactive experiment"
+            );
+            const title = element("h3", "", lab.title || project.title);
+            const description = element(
+                "p", "", lab.description || project.description
+            );
+            const link = element(
+                "a", "studio-project-link", lab.action || "Launch demo →"
+            );
+            link.href = project.demo;
+
+            content.append(category, title, description, link);
+            article.appendChild(content);
+            container.appendChild(article);
+
+        });
+
+    })();
+
+</script>
 
 </body>
 
