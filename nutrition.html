@@ -13,6 +13,25 @@
 @media(max-width:950px){.hero{grid-template-columns:1fr;gap:25px}.layout{grid-template-columns:1fr;gap:20px}.toc{position:static;display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--border);padding-bottom:14px}.toc strong{width:100%;margin:0 0 4px}.toc a{border-left:0;border:1px solid var(--border);border-radius:5px;padding:6px 10px}.hero h1{font-size:60px}}
 @media(max-width:650px){main{padding:28px 16px 58px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:43px}.hero p{font-size:16px}.eyebrow{font-size:12px!important}.metrics{grid-template-columns:repeat(2,1fr);gap:15px;padding:16px 0;margin-bottom:24px}.metric:nth-child(3){border-left:0;padding-left:0}.metric strong{font-size:25px}.metric span{font-size:12px}.metric{padding:0 10px}.experiment{padding:18px 15px}.experiment-head{flex-direction:column;gap:4px}.chart-grid{grid-template-columns:1fr;gap:14px}.result-box{border-left:0;border-top:1px solid #33465e;padding:14px 0 0}.result-box .number{font-size:40px}.targets button{font-size:12px;padding:8px 10px}.split{padding:17px 14px}.split-legend{gap:8px}.split-legend strong{font-size:20px}.split-legend p{font-size:11px}.subgrid,.error-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.content section{margin-bottom:32px}.footer{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+
+/* Real-meal evidence panel: existing case study styles remain unchanged. */
+.content section.meal-example{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);gap:0;margin:22px 0 18px;background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;align-items:center}
+.meal-photo{margin:0;min-width:0;padding:18px;background:#edf1f7;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.meal-photo img{display:block;width:100%;height:auto;max-height:410px;object-fit:contain;border-radius:8px}
+.meal-photo figcaption{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px;text-align:center}
+.meal-comparison{padding:25px;min-width:0}
+.meal-comparison h3{font-size:24px;letter-spacing:-.6px;line-height:1.3;margin:0 0 8px}
+.meal-comparison p{font-size:14px;color:var(--muted);margin:0 0 15px}
+.meal-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:15px}
+.meal-table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+.meal-table caption{padding:9px 10px;text-align:left;font-weight:600;color:var(--muted);background:#f5f7fa;font-size:12px}
+.meal-table th,.meal-table td{padding:10px;border-top:1px solid var(--border);text-align:right;white-space:nowrap}
+.meal-table th:first-child{text-align:left}.meal-table td:last-child{font-weight:650;color:var(--blue)}
+.meal-table thead{color:var(--muted);background:#f5f7fa}
+.meal-comparison p.meal-note{font-size:12px;margin:0;line-height:1.65}
+.meal-note strong{color:var(--ink)}
+@media(max-width:700px){.content section.meal-example{grid-template-columns:1fr}.meal-photo img{max-height:320px}.meal-comparison{padding:19px}.meal-table th,.meal-table td{padding:9px 7px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -67,7 +86,28 @@
 </section>
 <section id="limitations"><h2>What the average error hides</h2><p>Performance was not uniform across meals. The model tended to overestimate lower-calorie meals and underestimate higher-calorie meals. In one held-out example, a meal labeled 1,013 kcal was predicted at 638 kcal, an underestimate of about 375 kcal.</p>
 <div class="error-grid"><article><h3>All held-out test images</h3><strong>70.06 kcal</strong><p>Calorie MAE across 507 test images.</p></article><article><h3>Higher-calorie subset</h3><strong>216.77 kcal</strong><p>Calorie MAE for the 38 test meals above 600 kcal.</p></article></div>
-<ul class="bullets"><li>Overhead photographs cannot reliably reveal exact portions, oils or hidden ingredients.</li><li>The data came from a consistent camera setup at one cafeteria; generalization to other cuisines, angles and lighting remains unverified.</li><li>The model used linear outputs; it did not impose non-negativity or provide calibrated uncertainty intervals.</li><li>For a new meal photo, the saved model predicted 586 kcal, 52.2 g protein, 34.5 g carbohydrates and 28.2 g fat without retraining. The reference values shown in the presentation were 700 kcal, 45 g protein, 65 g carbohydrates and 28 g fat. This is an illustrative comparison, not a measured accuracy test.</li></ul>
+<ul class="bullets"><li>Overhead photographs cannot reliably reveal exact portions, oils or hidden ingredients.</li><li>The data came from a consistent camera setup at one cafeteria; generalization to other cuisines, angles and lighting remains unverified.</li><li>The model used linear outputs; it did not impose non-negativity or provide calibrated uncertainty intervals.</li></ul>
+
+<section class="meal-example" aria-labelledby="meal-example-title">
+<figure class="meal-photo">
+<img src="assets/meal-example.png?v=1" alt="Original meal photograph with rice and a creamy sauce, used as an input for the image inference demonstration" width="1170" height="1332" loading="lazy" decoding="async">
+<figcaption>Original photograph from the final project presentation.</figcaption>
+</figure>
+<div class="meal-comparison">
+<h3 id="meal-example-title">Testing on a real meal</h3>
+<p>I loaded the saved fine-tuned model in Colab and generated predictions from this new photograph without retraining.</p>
+<div class="meal-table-wrap"><table class="meal-table">
+<caption>Illustrative prediction comparison</caption>
+<thead><tr><th scope="col">Target</th><th scope="col">Reference</th><th scope="col">Prediction</th></tr></thead>
+<tbody>
+<tr><th scope="row">Calories</th><td>700 kcal</td><td>586 kcal</td></tr>
+<tr><th scope="row">Protein</th><td>45 g</td><td>52.2 g</td></tr>
+<tr><th scope="row">Carbohydrates</th><td>65 g</td><td>34.5 g</td></tr>
+<tr><th scope="row">Fat</th><td>28 g</td><td>28.2 g</td></tr>
+</tbody></table></div>
+<p class="meal-note"><strong>Interpretation:</strong> The calorie estimate was 114 kcal below the reported reference. A photograph alone cannot reveal exact portion weights or hidden ingredients. This comparison uses the reference values reported in the presentation; it is not an independently measured accuracy test.</p>
+</div>
+</section>
 <div class="callout"><strong>Next experiment:</strong> Evaluate against independently weighed meals with recorded ingredients, investigate portion information and calibrate uncertainty. This research prototype is not a validated nutrition tracking tool.</div>
 </section>
 
