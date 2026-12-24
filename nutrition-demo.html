@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run a fine-tuned EfficientNetB0 nutrition regression model directly in your browser. An interactive deep learning research prototype by Debasis Pani.">
+<meta name="theme-color" content="#f5f7fa">
+<title>Meal Nutrition Studio | Debasis Pani</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#101828;--muted:#526178;--border:#dbe2eb;--blue:#2452d8;--soft:#edf2ff;--green:#08785a;--navy:#0d1728;--dark-line:#31435c;--dark-muted:#aebed3;--mint:#71e5b9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #91b4ff;outline-offset:4px}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible{outline-color:#8cb6fa}[hidden]{display:none!important}.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1370px;margin:auto;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:22px;font-weight:780;letter-spacing:-1.2px;color:var(--ink)}.brand span,.hero h1 span{color:var(--blue)}.nav-links{display:flex;flex-wrap:wrap;gap:25px}.nav-links a{font-size:14px;color:var(--ink)}.nav-links a.active{color:var(--blue)}main{max-width:1370px;margin:auto;padding:42px 30px 75px}.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 24px}.breadcrumb span{padding:0 9px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:40px;align-items:end;margin-bottom:28px}.eyebrow{font:600 12px/1.5 var(--mono);color:var(--blue);letter-spacing:.035em;margin:0}.hero h1{font-size:clamp(42px,6vw,73px);letter-spacing:-.063em;line-height:1.04;margin:12px 0 15px}.hero .lead{max-width:800px;color:var(--muted);font-size:18px;margin:0;line-height:1.65}.aside{border-left:2px solid var(--blue);padding:4px 0 4px 18px}.aside strong{display:block;font-size:15px}.aside p{font-size:13px;color:var(--muted);margin:5px 0 0}.model-meta{display:flex;flex-wrap:wrap;gap:6px 19px;border-block:1px solid var(--border);margin:0 0 28px;padding:14px 0;color:var(--muted);font-size:12px}.model-meta strong{color:var(--ink);font-weight:700}.studio{background:var(--navy);color:#eef3fa;border:1px solid #253852;border-radius:17px;overflow:hidden;box-shadow:0 15px 44px rgba(13,23,40,.12)}.studio-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 25px;border-bottom:1px solid var(--dark-line)}.studio-head h2{font-size:21px;line-height:1.2;letter-spacing:-.5px;margin:0}.runtime{display:flex;align-items:center;gap:7px;color:var(--dark-muted);font:500 11px/1.5 var(--mono);text-align:right}.dot{width:8px;height:8px;border-radius:50%;background:#8395ae;flex:none}.runtime[data-state="busy"] .dot{background:#83b6ff;animation:pulse 1.5s ease infinite}.runtime[data-state="ready"] .dot{background:var(--mint)}.runtime[data-state="error"] .dot{background:#ff9a91}@keyframes pulse{50%{opacity:.4}}.workspace{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:0}.input-pane,.output-pane{padding:24px;min-width:0}.output-pane{border-left:1px solid var(--dark-line);background:#0f1b2d}.pane-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}.pane-heading h3{font-size:16px;margin:0;letter-spacing:-.2px}.pane-heading span{font:500 11px/1.4 var(--mono);color:var(--dark-muted)}.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:273px;aspect-ratio:16/10;border:1px dashed #607996;border-radius:12px;background:#132136;color:#dbe8fc;padding:22px;gap:10px;cursor:pointer;overflow:hidden;transition:background .15s,border-color .15s}.drop:hover,.drop.drag{background:#1a2f49;border-color:#91baff}.drop.has-image{padding:0;border-style:solid;background:#091221;cursor:default}.drop img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.drop svg{width:36px;height:36px;color:#9dbbf4}.drop strong{font-size:18px}.drop p{font-size:12px;color:#aabdd5;max-width:280px;margin:0}.drop:focus-visible{outline:3px solid #91b4ff;outline-offset:3px}.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.file-line{font:500 11px/1.6 var(--mono);color:var(--dark-muted);min-height:22px;overflow-wrap:anywhere;margin:9px 0 12px}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.btn{border:1px solid transparent;background:transparent;color:#e8f1ff;border-radius:8px;font-size:13px;font-weight:700;padding:11px 14px;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;min-height:41px}.btn.primary{background:#9abefa;color:#0b172b;flex:1;min-width:130px}.btn.primary:hover:enabled{background:#b6d1ff}.btn.secondary{border-color:#405671;background:#1a2b42}.btn.secondary:hover:enabled{background:#283e59}.btn.clear{padding-inline:10px;color:#c2d1e5}.btn.clear:hover:enabled{text-decoration:underline}.live-status{min-height:43px;margin-top:14px;color:#aac0da;font-size:12px;line-height:1.5}.live-status[data-kind="error"]{color:#ffb8b2}.live-status[data-kind="success"]{color:var(--mint)}.output-intro{color:var(--dark-muted);font-size:13px;margin:0 0 14px}.calorie{background:#132238;border:1px solid #38516e;border-radius:11px;padding:19px 22px;margin-bottom:12px}.metric-name{font:600 11px/1.45 var(--mono);color:#b6c7de;letter-spacing:.02em}.calorie-number{display:flex;align-items:baseline;gap:10px;line-height:1.15;margin:10px 0 7px}.calorie-number strong{font-size:clamp(44px,5.6vw,67px);letter-spacing:-.07em;font-weight:730;color:var(--mint);font-variant-numeric:tabular-nums}.calorie-number span{font-size:18px;color:#d0e3dc}.calorie small{font-size:12px;color:#b7c8db}.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 15px}.macro{border:1px solid #31445e;background:#142338;border-radius:9px;padding:13px 11px;min-width:0}.macro .metric-name{font-family:inherit;letter-spacing:0;font-size:12px;overflow-wrap:anywhere}.macro strong{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1.3;margin:10px 0 0}.macro strong span{font-size:12px;color:#aebfd4;letter-spacing:0;font-weight:500}.inference-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.stat{border-top:1px solid var(--dark-line);padding-top:9px;font-size:11px;color:#b3c4da}.stat strong{display:block;font:600 12px/1.6 var(--mono);color:#f0f5fc}.estimate-note{color:var(--dark-muted);font-size:12px;margin:0;line-height:1.65}.negative{background:#3b3026;border:1px solid #7c5c38;border-radius:7px;padding:10px;color:#ffe1bd;font-size:12px;margin:10px 0}.studio-foot{border-top:1px solid var(--dark-line);padding:13px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#b3c4da}.studio-foot strong{color:#e0f2e9}.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.65fr);gap:22px;margin-top:27px}.panel{border:1px solid var(--border);border-radius:13px;background:#fff;padding:22px;min-width:0}.panel h2{font-size:23px;letter-spacing:-.6px;line-height:1.2;margin:0 0 12px}.panel p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 10px}.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:17px 0 13px}.pipeline div{padding:12px 8px;background:var(--soft);border-radius:7px;color:#365584;text-align:center;line-height:1.4;font-size:11px;overflow-wrap:anywhere}.pipeline strong{display:block;color:var(--ink);font-size:12px;margin-bottom:5px}.pipeline div:last-child{background:#eaf8f3;color:#166447}.validation{border-top:1px solid var(--border);margin-top:12px;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:14px}.validation strong{font-size:25px;color:var(--green);letter-spacing:-.6px;display:block}.validation span{font-size:12px;color:var(--muted)}.panel a{font-size:13px}.details{margin-top:14px;border-top:1px solid var(--border);padding-top:13px;font-size:13px}.details summary{cursor:pointer;font-weight:650;color:var(--blue)}.details p{font-size:12px;margin:8px 0 0}.details pre{overflow:auto;background:#f1f4f9;border:1px solid var(--border);border-radius:7px;padding:10px;font:11px/1.6 var(--mono);margin:10px 0 0;color:var(--ink)}footer{max-width:1370px;margin:auto;border-top:1px solid var(--border);padding:23px 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:950px){.hero{grid-template-columns:1fr;gap:15px}.aside{max-width:570px}.method{grid-template-columns:1fr}.drop{min-height:220px}.input-pane,.output-pane{padding:18px}.studio-head{padding:17px 18px}.studio-foot{padding:13px 18px}}
+@media(max-width:700px){main{padding:28px 15px 55px}.nav-inner{padding:12px 15px;align-items:start;flex-direction:column;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:45px}.hero .lead{font-size:16px}.workspace{grid-template-columns:1fr}.output-pane{border-left:0;border-top:1px solid var(--dark-line)}.drop{min-height:235px}.calorie-number strong{font-size:52px}.macros{gap:7px}.macro strong{font-size:26px}.model-meta{gap:7px 13px}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-head h2{font-size:18px}.studio-head{gap:5px}.runtime{font-size:10px}.panel{padding:17px}footer{padding:20px 15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a class="active" href="lab.html">Lab</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
+<main>
+<p class="breadcrumb"><a href="lab.html">Engineering Lab</a><span>/</span>Computer vision</p>
+<header class="hero"><div><p class="eyebrow">LIVE MODEL INFERENCE</p><h1>Meal Nutrition <span>Studio.</span></h1><p class="lead">Run my trained EfficientNetB0 regression model on an overhead meal photograph and inspect its four nutritional estimates. Inference takes place on your device.</p></div><aside class="aside"><strong>Research prototype</strong><p>Built from my graduate deep learning experiment, not a nutrition-tracking product. <a href="nutrition.html">Read the full case study →</a></p></aside></header>
+<div class="model-meta"><span>Model <strong>Fine-tuned EfficientNetB0</strong></span><span>Input <strong>224 × 224 RGB</strong></span><span>Runtime <strong>ONNX Runtime Web</strong></span><span>Model download <strong>15.7 MiB</strong></span></div>
+<section class="studio" aria-labelledby="studio-title">
+<div class="studio-head"><h2 id="studio-title">Inference workspace</h2><div id="runtime" class="runtime" data-state="idle"><span class="dot" aria-hidden="true"></span><span id="runtime-label">Model not loaded</span></div></div>
+<div class="workspace">
+<div class="input-pane">
+<div class="pane-heading"><h3>Meal photograph</h3><span>Local image input</span></div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a meal photograph or drop an image here">
+<input type="file" accept="image/jpeg,image/png,image/webp" id="file" tabindex="-1" aria-label="Choose meal image">
+<div id="drop-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4.5 18 5-5 3 3 3.3-4.1 4.7 5.1"/></svg><p><strong>Drop a meal photo here</strong></p><p>or click to choose a JPEG, PNG or WebP file</p><p>Up to 16 MiB · use an overhead view</p></div>
+<img id="preview" alt="Selected meal photograph" hidden>
+</div>
+<div class="file-line" id="file-info">No image selected</div>
+<div class="actions"><button type="button" class="btn secondary" id="example">Use example</button><button type="button" class="btn primary" id="analyze" disabled>Run inference →</button><button type="button" class="btn clear" id="clear" disabled>Clear</button></div>
+<div class="live-status" id="status" role="status" aria-live="polite">Choose a meal image to start. The model downloads on your first run.</div>
+</div>
+<div class="output-pane">
+<div class="pane-heading"><h3>Model estimates</h3><span id="run-id">Awaiting inference</span></div>
+<p class="output-intro">Four independent regression outputs, restored to their original units.</p>
+<div class="calorie"><div class="metric-name">ESTIMATED ENERGY</div><div class="calorie-number"><strong id="calories">—</strong><span>kcal</span></div><small>Predicted from the image, not measured</small></div>
+<div class="macros">
+<div class="macro"><span class="metric-name">Protein</span><strong><span id="protein" style="font-size:inherit;color:inherit;font-weight:inherit">—</span> <span>g</span></strong></div>
+<div class="macro"><span class="metric-name">Carbohydrates</span><strong><span id="carbs" style="font-size:inherit;color:inherit;font-weight:inherit">—</span> <span>g</span></strong></div>
+<div class="macro"><span class="metric-name">Fat</span><strong><span id="fat" style="font-size:inherit;color:inherit;font-weight:inherit">—</span> <span>g</span></strong></div>
+</div>
+<p id="negative" class="negative" hidden></p>
+<div class="inference-stats"><div class="stat">Model execution time<strong id="latency">—</strong></div><div class="stat">Browser conversion check<strong id="parity">Not run</strong></div></div>
+<p class="estimate-note">Estimates depend on visual appearance and cannot reliably identify hidden ingredients, quantities, or portion weight. The independently predicted macros may not reconcile with the calorie estimate. Not intended for dietary or medical decisions.</p>
+</div>
+</div>
+<div class="studio-foot"><span><strong>Local inference:</strong> selected images are never sent to an inference server.</span><span>Runtime library downloads from a public CDN.</span></div>
+</section>
+<section class="method" aria-label="Model deployment and limitations">
+<article class="panel"><h2>From checkpoint to browser</h2><p>I converted my trained Keras model to an ONNX graph, retaining its learned parameters and incorporating the original target scaling. The website reimplements the original image resize before executing the graph. Transparent pixels are composited on white; browser image decoding can differ slightly from Python.</p><div class="pipeline"><div><strong>RGB image</strong>Local decode</div><div><strong>224 × 224</strong>Bilinear resize</div><div><strong>EfficientNetB0</strong>ONNX inference</div><div><strong>4 estimates</strong>Inverse scaling in graph</div></div><div class="validation"><div><strong>5 / 5</strong><span>Python conversion parity tests passed</span></div><div><strong>0.002321</strong><span>Largest absolute difference (in each output’s own unit)</span></div></div><details class="details"><summary>Inspect browser execution</summary><p>The browser runs a deterministic numerical check before its first prediction. This checks deployment consistency, not real-world nutrition accuracy.</p><pre id="execution-info">No browser execution yet.</pre></details></article>
+<article class="panel"><h2>What the model can tell us</h2><p>On the held-out test set, the fine-tuned model reached a calorie MAE of 70.06 kcal, a 58.4% reduction from the mean baseline. This is a dataset-level evaluation, not an uncertainty interval for any individual image.</p><p>The model was trained on a selected Nutrition5k subset. It always returns numerical outputs, even for non-food images, and does not detect whether a photograph falls outside its training distribution.</p><a href="nutrition.html">Explore training, validation and limitations →</a></article>
+</section>
+</main>
+<footer><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="lab.html">Back to the Lab →</a><a href="https://github.com/dev-neuronet">GitHub ↗</a></footer>
+<noscript><p style="padding:16px">JavaScript is required for the local inference demonstration.</p></noscript>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DIST="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+const modelURL="assets/nutrition_model.onnx";
+const manifestURL="assets/nutrition_manifest.json";
+const sampleURL="assets/meal-example.png";
+let selected=null, objectURL=null, session=null, manifest=null, runtimePromise=null, busy=false, runCount=0, parityResult=null;
+const status=(message,kind="normal")=>{$("status").textContent=message;$("status").dataset.kind=kind;};
+const runtime=(message,state)=>{$("runtime-label").textContent=message;$("runtime").dataset.state=state;};
+function controls(){ $("analyze").disabled=busy||!selected; $("example").disabled=busy; $("clear").disabled=busy||!selected; $("file").disabled=busy; $("drop").setAttribute("aria-disabled",String(busy)); }
+function resetOutput(){for(const name of ["calories","protein","carbs","fat","latency"])$(name).textContent="—";$("run-id").textContent="Awaiting inference";$("negative").hidden=true;}
+function revoke(){if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}}
+function emptyImage(){selected=null;revoke();$("preview").removeAttribute("src");$("preview").hidden=true;$("drop-placeholder").hidden=false;$("drop").classList.remove("has-image");$("file-info").textContent="No image selected";$("file").value="";resetOutput();}
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("This image could not be decoded. Try a JPEG or PNG photograph."));img.src=src;});}
+function checkImage(img){if(!img.naturalWidth||!img.naturalHeight)throw new Error("The image is empty.");if(img.naturalWidth*img.naturalHeight>40000000)throw new Error("This image is too large to process safely. Resize it to under 40 megapixels first.");}
+async function chooseFile(file){
+ if(busy||!file)return;
+ busy=true;controls();emptyImage();status("Decoding image…");
+ try{if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Choose a JPEG, PNG or WebP photograph.");if(file.size>16*1024*1024)throw new Error("Please select an image smaller than 16 MiB.");
+ objectURL=URL.createObjectURL(file);const img=await loadImage(objectURL);checkImage(img);setImage(img,objectURL,file.name+" · "+(file.size/1048576).toFixed(2)+" MiB");
+ }catch(err){emptyImage();status(err.message,"error");}finally{busy=false;controls();}
+}
+function setImage(img,src,label){selected=img;$("preview").src=src;$("preview").hidden=false;$("drop-placeholder").hidden=true;$("drop").classList.add("has-image");$("file-info").textContent=label+" · "+img.naturalWidth+" × "+img.naturalHeight+" px";resetOutput();status("Image ready. Run inference to estimate its nutrition.");}
+$("file").addEventListener("change",()=>chooseFile($("file").files[0]));
+$("drop").addEventListener("click",e=>{if(!busy&&e.target!==$("file"))$("file").click();});
+$("drop").addEventListener("keydown",e=>{if(!busy&&(e.key==="Enter"||e.key===" ")){e.preventDefault();$("file").click();}});
+for(const evt of ["dragenter","dragover"])$("drop").addEventListener(evt,e=>{e.preventDefault();if(!busy)$("drop").classList.add("drag");});
+for(const evt of ["dragleave","drop"])$("drop").addEventListener(evt,e=>{e.preventDefault();$("drop").classList.remove("drag");});
+$("drop").addEventListener("drop",e=>{if(!busy&&e.dataTransfer.files.length)chooseFile(e.dataTransfer.files[0]);});
+$("example").addEventListener("click",async()=>{if(busy)return;busy=true;controls();emptyImage();status("Loading the portfolio meal photograph…");try{const img=await loadImage(sampleURL);checkImage(img);setImage(img,sampleURL,"Portfolio meal example");}catch(err){status(err.message,"error");}finally{busy=false;controls();}});
+$("clear").addEventListener("click",()=>{if(!busy){emptyImage();status("Choose a meal image to start.");controls();}});
+function loadRuntime(){
+ if(window.ort)return Promise.resolve(window.ort);
+ if(runtimePromise)return runtimePromise;
+ runtimePromise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=DIST+"ort.min.js";script.async=true;script.crossOrigin="anonymous";script.onload=()=>{if(window.ort)resolve(window.ort);else reject(new Error("The ONNX Runtime library did not initialize."));};script.onerror=()=>{script.remove();reject(new Error("Could not download the ONNX Runtime library. Check your connection and retry."));};document.head.append(script);}).catch(error=>{runtimePromise=null;throw error;});
+ return runtimePromise;
+}
+async function runGraph(sess,values){
+ const tensor=new ort.Tensor("float32",values,[1,224,224,3]);
+ let outputs;
+ try{outputs=await sess.run({[manifest.input_name]:tensor});const out=outputs[manifest.output_name];if(!out||out.data.length!==4)throw new Error("Unexpected model output.");const result=Array.from(out.data);if(!result.every(Number.isFinite))throw new Error("The model returned a non-finite estimate.");return result;}
+ finally{tensor.dispose?.();if(outputs)Object.values(outputs).forEach(x=>x.dispose?.());}
+}
+async function initialize(){
+ if(session)return;
+ runtime("Downloading runtime","busy");status("Loading ONNX Runtime Web…");
+ await loadRuntime();
+ ort.env.wasm.numThreads=1;
+ ort.env.wasm.proxy=false;
+ ort.env.wasm.wasmPaths=DIST;
+ runtime("Loading model","busy");status("Downloading the 15.7 MiB model and initializing the CPU runtime…");
+ const [metaResponse,modelResponse]=await Promise.all([fetch(manifestURL),fetch(modelURL)]);
+ if(!metaResponse.ok||!modelResponse.ok)throw new Error("The model files are not available. Wait for the GitHub Pages deployment and try again.");
+ manifest=await metaResponse.json();
+ if(manifest.input_name!=="meal_rgb"||manifest.output_name!=="Identity:0"||JSON.stringify(manifest.input_shape)!=="[1,224,224,3]"||manifest.output_already_inverse_scaled!==true||JSON.stringify(manifest.targets)!==JSON.stringify(["calories_kcal","protein_g","carbs_g","fat_g"]))throw new Error("The model manifest does not match this application.");
+ const bytes=new Uint8Array(await modelResponse.arrayBuffer());
+ const candidate=await ort.InferenceSession.create(bytes,{executionProviders:["wasm"],graphOptimizationLevel:"all"});
+ try{
+ if(candidate.inputNames.length!==1||candidate.inputNames[0]!==manifest.input_name||candidate.outputNames.length!==1||candidate.outputNames[0]!==manifest.output_name)throw new Error("Unexpected ONNX input or output signature.");
+ runtime("Checking conversion","busy");status("Running numerical equivalence check in this browser…");
+ const pattern=new Float32Array(224*224*3);for(let i=0;i<pattern.length;i++)pattern[i]=(i*37+17)%256;
+ const expected=manifest.parity_test.results.deterministic_rgb_pattern.onnx_raw;
+ if(!Array.isArray(expected)||expected.length!==4||!expected.every(Number.isFinite))throw new Error("Validation reference is missing.");
+ const actual=await runGraph(candidate,pattern);
+ const diffs=actual.map((v,i)=>Math.abs(v-expected[i]));const max=Math.max(...diffs);
+ if(!diffs.every((d,i)=>d<=.03+.001*Math.abs(expected[i])))throw new Error("Browser parity check failed. Inference is disabled until the model is verified.");
+ session=candidate;parityResult={expected,actual,max};$("parity").textContent="Passed";
+ $("execution-info").textContent="Execution provider: WASM (CPU)\nInput tensor: [1, 224, 224, 3], float32 RGB [0,255]\nOutput: "+manifest.output_name+" — [1, 4]\nBrowser parity max absolute difference: "+max.toFixed(6)+"\nTolerance: atol 0.03, rtol 0.001";
+ runtime("Model ready","ready");
+ }catch(err){try{await candidate.release();}catch{}$("parity").textContent="Failed";throw err;}
+}
+function preprocess(img){
+ const w=img.naturalWidth,h=img.naturalHeight;
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+ const ctx=cv.getContext("2d",{willReadFrequently:true});if(!ctx)throw new Error("This browser cannot access image pixels.");
+ // Transparent images are composited against white; opaque food photos use their decoded RGB values.
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0);
+ const pixels=ctx.getImageData(0,0,w,h).data,result=new Float32Array(224*224*3);
+ // TensorFlow resize: bilinear sampling with half-pixel centers, no antialiasing.
+ const clamp=(n,max)=>Math.max(0,Math.min(max,n));
+ for(let y=0;y<224;y++){
+ const sy=(y+.5)*h/224-.5,yfloor=Math.floor(sy),y0=clamp(yfloor,h-1),y1=clamp(yfloor+1,h-1),wy=sy-yfloor;
+ for(let x=0;x<224;x++){
+ const sx=(x+.5)*w/224-.5,xfloor=Math.floor(sx),x0=clamp(xfloor,w-1),x1=clamp(xfloor+1,w-1),wx=sx-xfloor;
+ const a=(y0*w+x0)*4,b=(y0*w+x1)*4,c=(y1*w+x0)*4,d=(y1*w+x1)*4,j=(y*224+x)*3;
+ for(let k=0;k<3;k++){const top=pixels[a+k]+(pixels[b+k]-pixels[a+k])*wx,bottom=pixels[c+k]+(pixels[d+k]-pixels[c+k])*wx;result[j+k]=top+(bottom-top)*wy;}
+ }}
+ cv.width=1;cv.height=1;return result;
+}
+function showResults(raw,ms){const display=raw.map(v=>Math.max(0,v));$("calories").textContent=Math.round(display[0]).toLocaleString("en-US");$("protein").textContent=display[1].toFixed(1);$("carbs").textContent=display[2].toFixed(1);$("fat").textContent=display[3].toFixed(1);$("latency").textContent=ms>=1000?(ms/1000).toFixed(2)+" s":Math.round(ms)+" ms";$("run-id").textContent="Run "+String(++runCount).padStart(2,"0")+" · complete";
+ const negative=raw.map((v,i)=>v<0?["Calories","Protein","Carbohydrates","Fat"][i]:null).filter(Boolean);
+ $("negative").hidden=!negative.length;if(negative.length)$("negative").textContent=negative.join(", ")+": negative raw estimate shown as zero. This signals a model limitation.";
+ if(parityResult){const details=$("execution-info");details.textContent=details.textContent.split("\nLatest raw output:")[0]+"\nLatest raw output: "+raw.map(v=>v.toFixed(5)).join(", ");}
+}
+$("analyze").addEventListener("click",async()=>{
+ if(busy||!selected)return;busy=true;controls();resetOutput();
+ try{await initialize();status("Preparing RGB pixels and resizing the image…");await new Promise(r=>setTimeout(r,0));const pixels=preprocess(selected);runtime("Running inference","busy");status("Executing the trained model on your device…");await new Promise(r=>setTimeout(r,0));
+ const t=performance.now();const raw=await runGraph(session,pixels);const ms=performance.now()-t;showResults(raw,ms);runtime("Model ready","ready");status("Inference complete. No image was uploaded to a server.","success");
+ }catch(err){console.error(err);runtime("Inference failed","error");status(err.message||"Inference failed. Try refreshing the page.","error");}finally{busy=false;controls();}
+});
+window.addEventListener("pagehide",revoke);
+controls();
+</script>
+</body>
+</html>
