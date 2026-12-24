@@ -999,57 +999,277 @@ body.studio-page {
 
 <script>
 
-    const featuredContainer = document.getElementById(
-        "featured-projects"
-    );
+    (function () {
+
+        const container = document.getElementById(
+            "featured-projects"
+        );
+
+        if (!container) return;
 
 
-    if (
+        const summaries = {
 
-        typeof portfolioProjects !== "undefined" &&
+            "inventory-intelligence": {
 
-        window.StudioProjects
+                context: "Industry · Data Science Internship",
 
-    ) {
+                description:
+                    "Developed an automated demand forecasting " +
+                    "engine with model selection, rolling validation " +
+                    "and machine learning-based inventory segmentation."
 
-        const featuredProjects = portfolioProjects.filter(
+            },
 
-            function (project) {
+            "nutrition-intelligence": {
 
-                return project.featured === true;
+                context: "Graduate Project",
+
+                description:
+                    "Trained, evaluated and deployed deep learning " +
+                    "models for image-based nutritional estimation " +
+                    "and browser-side inference."
+
+            },
+
+            "student-outcomes": {
+
+                context: "Institutional Research",
+
+                description:
+                    "Investigating graduate career outcomes, " +
+                    "internship participation and student engagement " +
+                    "through statistical analysis."
+
+            },
+
+            "career-services": {
+
+                context: "Professional Analytics",
+
+                description:
+                    "Developed interactive dashboards and analyzed " +
+                    "survey feedback using business intelligence " +
+                    "and natural language processing."
 
             }
 
+        };
+
+
+        function element(tag, className, text) {
+
+            const node = document.createElement(tag);
+
+            if (className) {
+                node.className = className;
+            }
+
+            if (text !== undefined) {
+                node.textContent = text;
+            }
+
+            return node;
+
+        }
+
+
+        function showFallback() {
+
+            const link = element(
+                "a",
+                "studio-project-link",
+                "View all projects →"
+            );
+
+            link.href = "projects-v3.html";
+
+            container.replaceChildren(link);
+
+        }
+
+
+        if (
+            typeof portfolioProjects === "undefined" ||
+            !Array.isArray(portfolioProjects)
+        ) {
+
+            showFallback();
+            return;
+
+        }
+
+
+        const projects = portfolioProjects.filter(
+
+            project => project.featured === true
+
         );
 
 
-        window.StudioProjects.render(
+        if (!projects.length) {
 
-            featuredContainer,
+            showFallback();
+            return;
 
-            featuredProjects
-
-        );
-
-    }
+        }
 
 
-    else {
+        container.replaceChildren();
 
-        const fallback = document.createElement("a");
 
-        fallback.href = "projects-v3.html";
+        projects.forEach(function (project) {
 
-        fallback.className = "studio-project-link";
+            const summary = summaries[project.id] || {};
 
-        fallback.textContent = "View all projects →";
 
-        featuredContainer.replaceChildren(fallback);
+            const card = element(
+                "article",
+                "studio-project"
+            );
 
-    }
+            card.dataset.project = project.id;
+
+
+            const content = element(
+                "div",
+                "studio-project-content"
+            );
+
+
+            let category =
+                project.homepageContext ||
+                summary.context ||
+                project.category;
+
+
+            if (project.status === "In Progress") {
+
+                category += " · In progress";
+
+            }
+
+
+            content.appendChild(
+
+                element(
+                    "div",
+                    "studio-category",
+                    category
+                )
+
+            );
+
+
+            const heading = element("h3");
+
+
+            const title = element(
+                "a",
+                "homepage-project-link",
+                project.title
+            );
+
+            title.href =
+                project.caseStudy ||
+                project.repository ||
+                "projects-v3.html";
+
+
+            heading.appendChild(title);
+            content.appendChild(heading);
+
+
+            content.appendChild(
+
+                element(
+                    "p",
+                    "",
+                    project.homepageDescription ||
+                    summary.description ||
+                    project.description
+                )
+
+            );
+
+
+            if (project.highlight) {
+
+                content.appendChild(
+
+                    element(
+                        "div",
+                        "studio-project-highlight",
+                        project.highlight
+                    )
+
+                );
+
+            }
+
+
+            const technologies = element(
+                "div",
+                "studio-tech"
+            );
+
+
+            (project.technologies || []).forEach(
+
+                function (technology) {
+
+                    technologies.appendChild(
+
+                        element("span", "", technology)
+
+                    );
+
+                }
+
+            );
+
+
+            content.appendChild(technologies);
+
+
+            if (project.demo) {
+
+                const actions = element(
+                    "div",
+                    "hero-actions"
+                );
+
+                actions.style.marginTop = "auto";
+
+
+                const demo = element(
+                    "a",
+                    "studio-button homepage-demo-link",
+                    "Try live demo ↗"
+                );
+
+                demo.href = project.demo;
+
+                demo.setAttribute(
+                    "aria-label",
+                    "Try live demo: " + project.title
+                );
+
+
+                actions.appendChild(demo);
+                content.appendChild(actions);
+
+            }
+
+
+            card.appendChild(content);
+            container.appendChild(card);
+
+        });
+
+    })();
 
 </script>
-
 
 
 
