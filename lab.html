@@ -1,82 +1,1185 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Explore Debasis Pani's interactive data science experiments, forecasting benchmark, analytics and future demonstrations.">
-<title>Engineering Lab | Debasis Pani</title>
-<style>
-:root{--bg:#f5f7fa;--paper:#fff;--ink:#101828;--muted:#526178;--border:#dbe2eb;--blue:#2452d8;--blue-soft:#edf2ff;--navy:#0c1728;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #7899fa;outline-offset:4px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}.nav-inner{max-width:1370px;margin:auto;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:22px;font-weight:780;letter-spacing:-1.2px;color:var(--ink)}.brand span{color:var(--blue)}.nav-links{display:flex;flex-wrap:wrap;gap:25px}.nav-links a{font-size:14px;color:var(--ink)}.nav-links a.active{color:var(--blue)}
-main{max-width:1370px;margin:auto;padding:45px 30px 85px}.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 27px}.breadcrumb span{padding:0 9px}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,310px);gap:38px;align-items:end;margin-bottom:38px}.hero h1{font-size:clamp(45px,6.7vw,84px);letter-spacing:-.065em;line-height:1.03;margin:0 0 16px}.hero h1 span{color:var(--blue)}.hero p{font-size:19px;max-width:785px;margin:0;color:var(--muted);line-height:1.65}.hero-note{border-left:2px solid var(--blue);padding:6px 0 6px 20px}.hero-note strong{font-size:15px}.hero-note p{font-size:13px;margin-top:5px}.experiments{border-top:1px solid var(--border);padding-top:24px}.experiment-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:18px}.experiment-head h2{font-size:25px;margin:0;letter-spacing:-.6px}.experiment-head p{margin:0;color:var(--muted);font-size:13px}.experiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}.experiment{background:#fff;border:1px solid var(--border);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 9px 25px rgba(12,23,40,.04);transition:border-color .15s,transform .15s,box-shadow .15s}.experiment:hover{border-color:#a3b9f0;box-shadow:0 12px 30px rgba(12,23,40,.08);transform:translateY(-2px)}.preview{display:block;padding:12px;background:var(--navy);border-bottom:1px solid var(--border);margin:0;overflow:hidden}.preview img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:8px}.preview figcaption{font-size:11px;line-height:1.4;color:#c0cfe2;margin:8px 0 0 3px}.body{display:flex;flex-direction:column;flex:1;padding:26px 26px 24px}.category{font:650 11px/1.5 var(--mono);color:var(--blue);letter-spacing:.035em;margin:0 0 10px}.body h3{font-size:28px;letter-spacing:-.9px;line-height:1.2;margin:0 0 11px}.body>.description{font-size:15px;color:var(--muted);margin:0 0 17px}.features{margin:0 0 20px;padding-left:19px;color:var(--muted);font-size:13px}.features li{margin:5px 0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}.tags span{font:500 11px/1.45 var(--mono);padding:5px 8px;color:#304a85;background:var(--blue-soft);border-radius:5px}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:17px;border-top:1px solid var(--border);margin-top:auto}.primary{display:inline-flex;justify-content:center;align-items:center;color:white;background:var(--blue);padding:11px 15px;border-radius:8px;font-size:13px;font-weight:700}.primary:hover{filter:brightness(.94);text-decoration:none}.secondary{font-size:13px}.load-state{font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--border);padding:17px 20px;border-radius:10px}.error{color:#952b2b;background:#fff4f4;border-color:#ecc7c7}.footer{max-width:1370px;padding:24px 30px;margin:auto;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px}.experiment-grid{grid-template-columns:1fr}.preview img{max-height:430px}.hero-note{max-width:650px}}@media(max-width:600px){main{padding:30px 16px 55px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:46px}.hero p{font-size:16px}.hero-note p{font-size:13px}.body{padding:20px}.body h3{font-size:23px}.preview{padding:9px}.footer{padding:20px 16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
-<script src="portfolio-data.js?v=2" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
- const grid=document.getElementById('experiment-grid'),status=document.getElementById('load-state'),count=document.getElementById('experiment-count');
- const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
- // Optional display information for the existing demonstrations. New projects with
- // a demo URL appear automatically and can supply their own optional lab fields.
- const details={
-   'inventory-intelligence':{
-     title:'Demand Intelligence Studio',
-     description:'Inspect a reproducible synthetic demand benchmark with genuinely fitted statistical and XGBoost models. Explore different demand behaviors, model rankings and the 65-week forecast.',
-     features:['Four demand groups with demand-aware model eligibility','Rolling RMSE/WAPE validation and independent 13-week backtests','Two-stage XGBoost predictions and downloadable forecast values'],
-     tags:['Time Series','XGBoost','ARIMA / SARIMA','Python','Model Evaluation'],
-     caption:'Synthetic demand benchmark · actual model outputs',
-     action:'Launch forecasting studio'
-   },
-   'career-services':{
-     title:'Career Services Analytics Explorer',
-     description:'Interact with a synthetic survey dashboard, filter responses and explore student satisfaction and service engagement patterns.',
-     features:['Explore topics and satisfaction distributions','Inspect Net Promoter Score and response patterns','Filter synthetic survey records interactively'],
-     tags:['KPI Analytics','Data Visualization','JavaScript'],
-     caption:'Dashboard demonstration · synthetic survey data',
-     action:'Launch analytics explorer'
-   }
- };
- try{
-   if(typeof portfolioProjects==='undefined'||!Array.isArray(portfolioProjects))throw new Error('Project data unavailable');
-   const demos=portfolioProjects.filter(project=>typeof project.demo==='string'&&project.demo.trim());
-   count.textContent=demos.length+' '+(demos.length===1?'experiment':'experiments')+' available';
-   if(!demos.length){status.textContent='No demonstrations published yet.';return;}
-   for(const project of demos){
-     const lab={...(details[project.id]||{}),...(project.lab||{})};
-     const card=el('article',undefined,'experiment');
-     if(project.image){
-       const fig=el('figure',undefined,'preview'),img=el('img');
-       img.src=project.image;img.alt=project.imageAlt||project.title+' experiment preview';img.loading='lazy';
-       img.addEventListener('error',()=>{fig.remove()},{once:true});
-       fig.append(img);
-       if(lab.caption)fig.append(el('figcaption',lab.caption));
-       card.append(fig);
-     }
-     const body=el('div',undefined,'body');
-     body.append(el('p',project.category,'category'),el('h3',lab.title||project.title),el('p',lab.description||project.description,'description'));
-     if(Array.isArray(lab.features)&&lab.features.length){
-       const list=el('ul',undefined,'features');lab.features.forEach(feature=>list.append(el('li',feature)));body.append(list);
-     }
-     const tags=lab.tags||project.technologies||[];
-     if(tags.length){const tagBox=el('div',undefined,'tags');tags.forEach(t=>tagBox.append(el('span',t)));body.append(tagBox);}
-     const actions=el('div',undefined,'actions'),launch=el('a',(lab.action||'Launch demo')+' ↗','primary');launch.href=project.demo;actions.append(launch);
-     if(project.caseStudy){const source=el('a','Read case study →','secondary');source.href=project.caseStudy;actions.append(source);}
-     body.append(actions);card.append(body);grid.append(card);
-   }
-   status.hidden=true;
- }catch(error){status.classList.add('error');status.textContent='The project list could not load. Refresh the page, or open the forecasting and analytics demonstrations directly.';const links=el('div');const a=el('a','Forecasting studio');a.href='forecast-demo-v3.html';const b=el('a','Analytics explorer');b.href='analytics-demo.html';links.append(a,document.createTextNode(' · '),b);status.append(links);}
-});
-</script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Explore Debasis Pani's interactive data science
+        experiments, forecasting models and deep learning applications."
+    >
+
+    <title>Engineering Lab | Debasis Pani</title>
+
+
+    <style>
+
+        :root {
+            --bg: #f5f7fa;
+            --paper: #ffffff;
+            --ink: #101828;
+            --muted: #526178;
+            --border: #dbe2eb;
+            --blue: #2452d8;
+            --blue-soft: #edf2ff;
+            --navy: #0c1728;
+            --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+
+        /* Global styles */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #7899fa;
+            outline-offset: 4px;
+        }
+
+
+        /* Navigation */
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(245, 247, 250, 0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1370px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 780;
+            letter-spacing: -1.2px;
+            color: var(--ink);
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+
+        /* Main page */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 45px 30px 85px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 27px;
+        }
+
+        .breadcrumb span {
+            padding: 0 9px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr)
+                minmax(230px, 310px);
+            gap: 38px;
+            align-items: end;
+            margin-bottom: 38px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6.7vw, 84px);
+            letter-spacing: -0.065em;
+            line-height: 1.03;
+            margin: 0 0 16px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 785px;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .hero-note {
+            border-left: 2px solid var(--blue);
+            padding: 6px 0 6px 20px;
+        }
+
+        .hero-note strong {
+            font-size: 15px;
+        }
+
+        .hero-note p {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+
+        /* Experiments */
+
+        .experiments {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+
+        .experiment-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .experiment-head h2 {
+            font-size: 25px;
+            margin: 0;
+            letter-spacing: -0.6px;
+        }
+
+        .experiment-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .experiment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .experiment {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 9px 25px rgba(12, 23, 40, 0.04);
+            transition: border-color 0.15s,
+                transform 0.15s,
+                box-shadow 0.15s;
+        }
+
+        .experiment:hover {
+            border-color: #a3b9f0;
+            box-shadow: 0 12px 30px rgba(12, 23, 40, 0.08);
+            transform: translateY(-2px);
+        }
+
+
+        /* Experiment preview */
+
+        .preview {
+            display: block;
+            padding: 12px;
+            background: var(--navy);
+            border-bottom: 1px solid var(--border);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .preview figcaption {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #c0cfe2;
+            margin: 8px 0 0 3px;
+        }
+
+
+        /* Experiment content */
+
+        .body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 26px 26px 24px;
+        }
+
+        .category {
+            font: 650 11px/1.5 var(--mono);
+            color: var(--blue);
+            letter-spacing: 0.035em;
+            margin: 0 0 10px;
+        }
+
+        .body h3 {
+            font-size: 28px;
+            letter-spacing: -0.9px;
+            line-height: 1.2;
+            margin: 0 0 11px;
+        }
+
+        .body > .description {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 0 0 17px;
+        }
+
+        .features {
+            margin: 0 0 20px;
+            padding-left: 19px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .features li {
+            margin: 5px 0;
+        }
+
+
+        /* Technology tags */
+
+        .tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 0 0 20px;
+        }
+
+        .tags span {
+            font: 500 11px/1.45 var(--mono);
+            padding: 5px 8px;
+            color: #304a85;
+            background: var(--blue-soft);
+            border-radius: 5px;
+        }
+
+
+        /* Experiment links */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        .primary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: var(--blue);
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .primary:hover {
+            filter: brightness(0.94);
+            text-decoration: none;
+        }
+
+        .secondary {
+            font-size: 13px;
+        }
+
+
+        /* Loading and error states */
+
+        .load-state {
+            font-size: 14px;
+            color: var(--muted);
+            background: var(--paper);
+            border: 1px solid var(--border);
+            padding: 17px 20px;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: #952b2b;
+            background: #fff4f4;
+            border-color: #ecc7c7;
+        }
+
+
+        /* Footer */
+
+        .footer {
+            max-width: 1370px;
+            padding: 24px 30px;
+            margin: auto;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+
+        /* Tablet layout */
+
+        @media (max-width: 850px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .experiment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview img {
+                max-height: 430px;
+            }
+
+            .hero-note {
+                max-width: 650px;
+            }
+
+        }
+
+
+        /* Mobile layout */
+
+        @media (max-width: 600px) {
+
+            main {
+                padding: 30px 16px 55px;
+            }
+
+            .nav-inner {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 7px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-note p {
+                font-size: 13px;
+            }
+
+            .body {
+                padding: 20px;
+            }
+
+            .body h3 {
+                font-size: 23px;
+            }
+
+            .preview {
+                padding: 9px;
+            }
+
+            .footer {
+                padding: 20px 16px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- Centralized project data -->
+
+    <script src="portfolio-data.js?v=3" defer></script>
+
 </head>
+
+
 <body>
-<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a class="active" href="lab.html" aria-current="page">Lab</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
-<main>
-<p class="breadcrumb"><a href="home-v3.html">Portfolio</a><span>/</span>Engineering Lab</p>
-<header class="hero"><div><h1>Engineering <span>Lab.</span></h1><p>Explore the practical side of my data science work. Experiment with model outputs, inspect evaluation results and interact with analytical dashboards.</p></div><aside class="hero-note"><strong>Public demonstrations</strong><p>The forecasting and career services experiments use synthetic data. No confidential company or student records are exposed.</p></aside></header>
-<section class="experiments" aria-labelledby="experiments-title"><div class="experiment-head"><h2 id="experiments-title">Interactive experiments</h2><p id="experiment-count" aria-live="polite"></p></div><div id="load-state" class="load-state" role="status">Loading available experiments…</div><div class="experiment-grid" id="experiment-grid"></div>
-<noscript><p>Open the <a href="forecast-demo-v3.html">Demand Intelligence Studio</a> or <a href="analytics-demo.html">Career Services Analytics Explorer</a>.</p></noscript>
-</section>
-</main>
-<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="projects-v3.html">All projects →</a><a href="https://github.com/dev-neuronet">GitHub ↗</a></footer>
+
+    <!-- Navigation -->
+
+    <nav class="nav" aria-label="Portfolio navigation">
+
+        <div class="nav-inner">
+
+            <a class="brand" href="home-v3.html">
+                Debasis Pani<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="projects-v3.html">Work</a>
+
+                <a class="active"
+                   href="lab.html"
+                   aria-current="page">
+
+                    Lab
+
+                </a>
+
+                <a href="experience.html">Experience</a>
+
+                <a href="skills.html">Skills</a>
+
+                <a href="about.html">About</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <p class="breadcrumb">
+
+            <a href="home-v3.html">Portfolio</a>
+
+            <span>/</span>
+
+            Engineering Lab
+
+        </p>
+
+
+        <!-- Lab introduction -->
+
+        <header class="hero">
+
+            <div>
+
+                <h1>Engineering <span>Lab.</span></h1>
+
+                <p>
+
+                    Explore the practical side of my data science
+                    and AI work. Compare forecasting models,
+                    investigate their performance and run trained
+                    deep learning models directly in your browser.
+
+                </p>
+
+            </div>
+
+
+            <aside class="hero-note">
+
+                <strong>Public demonstrations</strong>
+
+                <p>
+
+                    The forecasting benchmark uses synthetic demand data.
+                    The nutrition model performs inference directly in
+                    your browser. No confidential company or student
+                    records are exposed.
+
+                </p>
+
+            </aside>
+
+        </header>
+
+
+        <!-- Dynamically generated experiments -->
+
+        <section class="experiments"
+                 aria-labelledby="experiments-title">
+
+            <div class="experiment-head">
+
+                <h2 id="experiments-title">
+
+                    Interactive experiments
+
+                </h2>
+
+                <p id="experiment-count"
+                   aria-live="polite"></p>
+
+            </div>
+
+
+            <div id="load-state"
+                 class="load-state"
+                 role="status">
+
+                Loading available experiments…
+
+            </div>
+
+
+            <div class="experiment-grid"
+                 id="experiment-grid">
+
+            </div>
+
+
+            <noscript>
+
+                <p>
+
+                    JavaScript is required for interactive experiments.
+
+                    <a href="forecast-demo-v3.html">
+                        Demand Intelligence Studio
+                    </a>
+
+                    or
+
+                    <a href="nutrition-demo.html">
+                        Meal Nutrition Studio
+                    </a>.
+
+                </p>
+
+            </noscript>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <span>
+
+            Debasis Pani · Data Science &amp; Applied AI
+
+        </span>
+
+        <a href="projects-v3.html">
+
+            All projects →
+
+        </a>
+
+        <a href="https://github.com/dev-neuronet">
+
+            GitHub ↗
+
+        </a>
+
+    </footer>
+
+
+    <!-- Dynamic experiment rendering -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const grid = document.getElementById(
+                "experiment-grid"
+            );
+
+            const status = document.getElementById(
+                "load-state"
+            );
+
+            const count = document.getElementById(
+                "experiment-count"
+            );
+
+
+            // Reusable HTML element creator
+
+            function createElement(tag, text, className) {
+
+                const element = document.createElement(tag);
+
+                if (text !== undefined) {
+
+                    element.textContent = text;
+
+                }
+
+                if (className) {
+
+                    element.className = className;
+
+                }
+
+                return element;
+
+            }
+
+
+            // Default information for existing demonstrations.
+            // Project-specific metadata can override these values.
+
+            const details = {
+
+                "inventory-intelligence": {
+
+                    title: "Demand Intelligence Studio",
+
+                    description:
+
+                        "Inspect a reproducible synthetic demand " +
+                        "benchmark with genuinely fitted statistical " +
+                        "and XGBoost models. Explore different demand " +
+                        "behaviors, model rankings and 65-week forecasts.",
+
+                    features: [
+
+                        "Four demand groups with demand-aware model eligibility",
+
+                        "Rolling RMSE/WAPE validation and independent backtests",
+
+                        "Two-stage XGBoost predictions and downloadable forecasts"
+
+                    ],
+
+                    tags: [
+
+                        "Time Series",
+
+                        "XGBoost",
+
+                        "ARIMA / SARIMA",
+
+                        "Python",
+
+                        "Model Evaluation"
+
+                    ],
+
+                    caption:
+
+                        "Synthetic demand benchmark · actual model outputs",
+
+                    action:
+
+                        "Launch forecasting studio"
+
+                },
+
+
+                "nutrition-intelligence": {
+
+                    title: "Meal Nutrition Studio",
+
+                    description:
+
+                        "Estimate nutritional information from meal " +
+                        "photographs using a trained EfficientNetB0 model " +
+                        "running directly in the browser.",
+
+                    features: [
+
+                        "Live image-based deep learning inference",
+
+                        "ONNX Runtime Web model execution",
+
+                        "Numerical deployment validation",
+
+                        "Privacy-preserving local image processing"
+
+                    ],
+
+                    tags: [
+
+                        "Deep Learning",
+
+                        "Computer Vision",
+
+                        "ONNX",
+
+                        "TensorFlow",
+
+                        "Model Deployment"
+
+                    ],
+
+                    caption:
+
+                        "Deep learning model evaluation",
+
+                    action:
+
+                        "Launch nutrition studio"
+
+                }
+
+            };
+
+
+            try {
+
+                if (
+
+                    typeof portfolioProjects === "undefined" ||
+
+                    !Array.isArray(portfolioProjects)
+
+                ) {
+
+                    throw new Error("Project data unavailable");
+
+                }
+
+
+                // Automatically select projects with a demo URL.
+
+                const demos = portfolioProjects.filter(project => {
+
+                    return (
+
+                        typeof project.demo === "string" &&
+
+                        project.demo.trim()
+
+                    );
+
+                });
+
+
+                count.textContent =
+
+                    demos.length +
+
+                    (demos.length === 1
+                        ? " experiment"
+                        : " experiments") +
+
+                    " available";
+
+
+                if (!demos.length) {
+
+                    status.textContent =
+                        "No demonstrations published yet.";
+
+                    return;
+
+                }
+
+
+                // Create an experiment card for each available demo.
+
+                for (const project of demos) {
+
+                    const lab = {
+
+                        ...(details[project.id] || {}),
+
+                        ...(project.lab || {})
+
+                    };
+
+
+                    const card = createElement(
+
+                        "article",
+
+                        undefined,
+
+                        "experiment"
+
+                    );
+
+
+                    // Preview image
+
+                    if (project.image) {
+
+                        const figure = createElement(
+
+                            "figure",
+
+                            undefined,
+
+                            "preview"
+
+                        );
+
+                        const image = createElement("img");
+
+
+                        image.src = project.image;
+
+                        image.alt = project.imageAlt ||
+
+                            project.title + " experiment preview";
+
+                        image.loading = "lazy";
+
+
+                        image.addEventListener(
+
+                            "error",
+
+                            () => figure.remove(),
+
+                            { once: true }
+
+                        );
+
+
+                        figure.append(image);
+
+
+                        if (lab.caption) {
+
+                            figure.append(
+
+                                createElement(
+
+                                    "figcaption",
+
+                                    lab.caption
+
+                                )
+
+                            );
+
+                        }
+
+
+                        card.append(figure);
+
+                    }
+
+
+                    // Experiment content
+
+                    const body = createElement(
+
+                        "div",
+
+                        undefined,
+
+                        "body"
+
+                    );
+
+
+                    body.append(
+
+                        createElement(
+
+                            "p",
+
+                            project.category,
+
+                            "category"
+
+                        ),
+
+                        createElement(
+
+                            "h3",
+
+                            lab.title || project.title
+
+                        ),
+
+                        createElement(
+
+                            "p",
+
+                            lab.description || project.description,
+
+                            "description"
+
+                        )
+
+                    );
+
+
+                    // Main technical features
+
+                    if (
+
+                        Array.isArray(lab.features) &&
+
+                        lab.features.length
+
+                    ) {
+
+                        const featureList = createElement(
+
+                            "ul",
+
+                            undefined,
+
+                            "features"
+
+                        );
+
+
+                        lab.features.forEach(feature => {
+
+                            featureList.append(
+
+                                createElement("li", feature)
+
+                            );
+
+                        });
+
+
+                        body.append(featureList);
+
+                    }
+
+
+                    // Technology tags
+
+                    const tags = lab.tags ||
+
+                        project.technologies ||
+
+                        [];
+
+
+                    if (tags.length) {
+
+                        const tagBox = createElement(
+
+                            "div",
+
+                            undefined,
+
+                            "tags"
+
+                        );
+
+
+                        tags.forEach(tag => {
+
+                            tagBox.append(
+
+                                createElement("span", tag)
+
+                            );
+
+                        });
+
+
+                        body.append(tagBox);
+
+                    }
+
+
+                    // Action buttons
+
+                    const actions = createElement(
+
+                        "div",
+
+                        undefined,
+
+                        "actions"
+
+                    );
+
+
+                    const launch = createElement(
+
+                        "a",
+
+                        (lab.action || "Launch demo") + " ↗",
+
+                        "primary"
+
+                    );
+
+
+                    launch.href = project.demo;
+
+                    actions.append(launch);
+
+
+                    if (project.caseStudy) {
+
+                        const caseStudy = createElement(
+
+                            "a",
+
+                            "Read case study →",
+
+                            "secondary"
+
+                        );
+
+
+                        caseStudy.href = project.caseStudy;
+
+                        actions.append(caseStudy);
+
+                    }
+
+
+                    body.append(actions);
+
+                    card.append(body);
+
+                    grid.append(card);
+
+                }
+
+
+                status.hidden = true;
+
+            }
+
+
+            catch (error) {
+
+                status.classList.add("error");
+
+                status.textContent =
+
+                    "The project list could not load. " +
+
+                    "Refresh the page or open the experiments directly.";
+
+
+                const links = createElement("div");
+
+
+                const forecasting = createElement(
+
+                    "a",
+
+                    "Demand Intelligence Studio"
+
+                );
+
+                forecasting.href = "forecast-demo-v3.html";
+
+
+                const nutrition = createElement(
+
+                    "a",
+
+                    "Meal Nutrition Studio"
+
+                );
+
+                nutrition.href = "nutrition-demo.html";
+
+
+                links.append(
+
+                    forecasting,
+
+                    document.createTextNode(" · "),
+
+                    nutrition
+
+                );
+
+
+                status.append(links);
+
+            }
+
+        });
+
+    </script>
+
 </body>
+
 </html>
