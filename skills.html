@@ -11,10 +11,78 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}.hero-aside{max-width:650px}.matrix-labels,.skill-row{grid-template-columns:minmax(140px,.8fr) minmax(200px,1.2fr) minmax(170px,1fr);gap:14px}.skill-row,.matrix-labels{padding-inline:18px}.foundation{grid-template-columns:1fr;gap:24px}.roadmap article{padding:18px}}
 @media(max-width:700px){main{padding:30px 16px 58px}.nav-inner{padding:12px 16px;flex-direction:column;align-items:start;gap:7px}.brand{font-size:19px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero h1{font-size:45px}.hero p{font-size:16px}.hero-aside p{font-size:13px}.jump{margin-bottom:30px}.jump a{padding:7px 10px;font-size:12px}.section-head{flex-direction:column;align-items:start;gap:6px}.matrix-labels{display:none}.skill-row{grid-template-columns:1fr;gap:15px;padding:22px 18px}.skill-row:first-of-type{border-top:0}.proof{padding-left:13px}.section{margin-top:38px}.foundation{padding:23px 18px}.foundation-grid{grid-template-columns:1fr;gap:14px}.roadmap{grid-template-columns:1fr}.roadmap article{border-right:0;border-bottom:1px solid var(--border)}.roadmap article:last-child{border-bottom:0}.footer{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* =========================================
+   UNIFIED NAVIGATION STYLING
+   ========================================= */
+
+.nav .nav-links {
+    gap: 10px;
+}
+
+.nav .nav-links a {
+    background-color: #e8edf5;
+    color: #142033;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.nav .nav-links a:hover,
+.nav .nav-links a.active {
+    background-color: #dce5f5;
+    color: #2855dd;
+    text-decoration: none;
+}
+
+.nav .nav-links a[href="contact.html"] {
+    background-color: #2855dd;
+    color: #ffffff;
+}
+
+.nav .nav-links a[href="contact.html"]:hover {
+    background-color: #1d43bc;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+
+@media (min-width: 901px) {
+
+    .nav .nav-inner {
+        width: 94%;
+        max-width: none;
+        padding: 10px 0;
+        min-height: 64px;
+        box-sizing: border-box;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .nav .nav-links {
+        gap: 6px;
+    }
+
+    .nav .nav-links a {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+}
+
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a href="lab.html">Lab</a><a href="experience.html">Experience</a><a class="active" href="skills.html" aria-current="page">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
+<nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="index.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects-v3.html">Work</a><a href="lab.html">Lab</a><a href="experience.html">Experience</a><a class="active" href="skills.html" aria-current="page">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
 <main>
 <p class="breadcrumb"><a href="index.html">Portfolio</a><span>/</span>Technical skills</p>
 <header class="hero"><div><h1>What I can <span>build.</span></h1><p>I combine applied machine learning and analytical methods with an engineering background in complex technology systems.</p></div><aside class="hero-aside"><strong>Evidence over self-ratings.</strong><p>Each capability is connected to a project, coursework or professional experience. My AI engineering skills continue to evolve through hands-on work.</p></aside></header>
@@ -82,6 +150,6 @@
 <p class="roadmap-note">These are development goals, not claims of production-level expertise. New project evidence will be added here as the work progresses.</p>
 </section>
 </main>
-<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="home-v3.html">Back to portfolio</a><a href="https://www.linkedin.com/in/debasis-pani-63663097/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="contact.html">Contact →</a></footer>
+<footer class="footer"><span>Debasis Pani · Data Science &amp; Applied AI</span><a href="index.html">Back to portfolio</a><a href="https://www.linkedin.com/in/debasis-pani-63663097/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="contact.html">Contact →</a></footer>
 </body>
 </html>
