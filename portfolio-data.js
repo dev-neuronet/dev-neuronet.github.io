@@ -2,7 +2,7 @@ const portfolioProjects = [
 
     {
         id: "inventory-intelligence",
-        title: "AI-Powered Inventory Intelligence",
+        title: "Intelligent Demand Forecasting",
         category: "Applied AI & Forecasting",
         status: "Completed",
         featured: true,
