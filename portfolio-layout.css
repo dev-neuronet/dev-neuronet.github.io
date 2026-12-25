@@ -1,0 +1,269 @@
+/* =========================================
+   PORTFOLIO DESIGN SYSTEM
+   ========================================= */
+
+:root {
+
+    --bg: #f5f6f8;
+    --ink: #344054;
+    --muted: #475569;
+    --border: #dce1e8;
+    --blue: #2855dd;
+
+    --portfolio-width: 94%;
+    --portfolio-padding: 40px;
+
+}
+
+
+body {
+
+    font-family: Inter, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI",
+                 sans-serif;
+
+    font-size: 18px;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--ink);
+
+}
+
+
+/* =========================================
+   PAGE WIDTH AND ALIGNMENT
+   ========================================= */
+
+.nav .nav-inner,
+main {
+
+    width: var(--portfolio-width);
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--portfolio-padding);
+    padding-right: var(--portfolio-padding);
+
+}
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.nav {
+
+    background: rgba(245, 246, 248, 0.96);
+    border-bottom: 1px solid var(--border);
+
+}
+
+.nav .nav-inner {
+
+    min-height: 64px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+}
+
+.nav .brand {
+
+    font-size: 23px;
+    font-weight: 800;
+    color: #344054;
+
+}
+
+.nav .brand:hover {
+
+    text-decoration: none;
+
+}
+
+.nav .nav-links {
+
+    gap: 10px;
+
+}
+
+.nav .nav-links a {
+
+    background-color: #e8edf5;
+    color: #142033;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+
+}
+
+.nav .nav-links a:hover,
+.nav .nav-links a.active {
+
+    background-color: #dce5f5;
+    color: #2855dd;
+    text-decoration: none;
+
+}
+
+
+/* Highlighted Contact button */
+
+.nav .nav-links a[href$="contact.html"] {
+
+    background-color: #2855dd;
+    color: #ffffff;
+    border-color: #2855dd;
+
+}
+
+.nav .nav-links a[href$="contact.html"]:hover {
+
+    background-color: #1d43bc;
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   CONSISTENT TYPOGRAPHY
+   ========================================= */
+
+.hero h1 {
+
+    font-size: clamp(42px, 4vw, 58px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+
+}
+
+.hero p,
+.hero .intro,
+.story-copy p,
+.personal p {
+
+    font-size: 17px;
+    line-height: 1.6;
+    color: #344054;
+
+}
+
+.hero-note p,
+.hero-aside p {
+
+    font-size: 14px;
+
+}
+
+main h2,
+.section-head h2,
+.section-heading h2 {
+
+    font-size: clamp(28px, 2.9vw, 40px);
+    line-height: 1.15;
+
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+
+    width: 100%;
+    max-width: none;
+
+    padding: 36px calc(3% + var(--portfolio-padding));
+
+    background-color: #e8edf5;
+    border-top: 1px solid #d5ddea;
+
+    font-size: 14px;
+    color: #475569;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    :root {
+
+        --portfolio-padding: 28px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    :root {
+
+        --portfolio-width: calc(100% - 32px);
+        --portfolio-padding: 20px;
+
+    }
+
+    .nav .nav-inner {
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+    }
+
+    .nav .brand {
+
+        font-size: 20px;
+
+    }
+
+    .nav .nav-links {
+
+        gap: 6px;
+
+    }
+
+    .nav .nav-links a {
+
+        font-size: 12px;
+        padding: 7px 10px;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(34px, 7vw, 42px);
+
+    }
+
+    .hero p,
+    .hero .intro,
+    .story-copy p,
+    .personal p {
+
+        font-size: 16px;
+
+    }
+
+    .footer {
+
+        padding: 24px calc(16px + var(--portfolio-padding));
+
+    }
+
+}
