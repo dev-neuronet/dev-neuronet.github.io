@@ -419,7 +419,30 @@ body.studio-page {
     font-weight: 700;
 
 }
+/* Internship award styling */
 
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-highlight {
+
+    border-left: none;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+}
+
+
+#featured-projects
+[data-project="inventory-intelligence"]
+.studio-project-highlight::before {
+
+    content: "★";
+    color: #d4a017;
+    font-size: 23px;
+
+}
 /* Clickable project cards */
 
 #work #featured-projects .studio-project {
