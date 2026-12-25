@@ -9,14 +9,16 @@ const portfolioProjects = [
 
         description: "A demand-aware forecasting framework using seven regular-demand models, two-stage XGBoost and rolling RMSE/WAPE model selection. Generates 65-week forecasts and combines demand intelligence with machine learning-based inventory segmentation.",
 
-        technologies: [
-            "Python",
-            "Snowflake",
-            "Snowpark",
-            "XGBoost",
-            "ARIMA / SARIMA",
-            "Time-Series Forecasting"
-        ],
+technologies: [
+
+    "Python",
+    "Snowflake / Snowpark",
+    "Time-Series Forecasting",
+    "XGBoost",
+    "ARIMA / SARIMA",
+    "Model Validation"
+
+],
 
         highlight: "Best Internship Project Award",
 
