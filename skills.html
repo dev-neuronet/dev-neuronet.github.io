@@ -79,6 +79,38 @@
 
 }
 
+/* =========================================
+   CONSISTENT WEBSITE WIDTH
+   ========================================= */
+
+.nav .nav-inner,
+main,
+.footer {
+
+    width: 94%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+
+}
+
+
+/* Mobile page margins */
+
+@media (max-width: 700px) {
+
+    .nav .nav-inner,
+    main,
+    .footer {
+
+        width: calc(100% - 32px);
+
+    }
+
+}
+
 </style>
 </head>
 <body>
