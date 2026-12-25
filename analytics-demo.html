@@ -5,81 +5,420 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-    <title>Analytics Lab | Debasis Pani</title>
+    <meta name="description"
+          content="An interactive career services analytics
+          demonstration by Debasis Pani using synthetic
+          survey data and JavaScript.">
 
-    <link rel="stylesheet" href="style.css">
-
-    <script src="navigation.js" defer></script>
+    <title>Analytics Explorer | Debasis Pani</title>
 
     <style>
 
-        .dashboard-filters,
-        .dashboard-metrics,
-        .dashboard-grid {
-            display: grid;
-            gap: 20px;
-            margin: 25px 0;
+        :root {
+            --bg: #f5f6f8;
+            --paper: #ffffff;
+            --ink: #344054;
+            --muted: #475569;
+            --border: #dce1e8;
+            --blue: #2855dd;
+            --blue-soft: #edf2ff;
+            --navy: #0d1728;
+            --dark-card: #142338;
+            --dark-border: #32445e;
+            --dark-muted: #b6c5d9;
+            --mint: #68e1b4;
+            --mono: ui-monospace, SFMono-Regular, monospace;
         }
 
-        .dashboard-filters,
-        .dashboard-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        /* Global styling */
+
+        * {
+            box-sizing: border-box;
         }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", system-ui, sans-serif;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #90b4ff;
+            outline-offset: 4px;
+        }
+
+
+        /* Navigation */
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(245, 246, 248, 0.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1370px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 780;
+            letter-spacing: -1.2px;
+            color: var(--ink);
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+
+        /* Main layout */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 44px 30px 75px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 28px;
+        }
+
+        .breadcrumb span {
+            padding: 0 8px;
+        }
+
+
+        /* Studio introduction */
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 40px;
+            align-items: end;
+            margin-bottom: 30px;
+        }
+
+        .hero .eyebrow {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 4vw, 58px);
+            line-height: 1.1;
+            font-weight: 750;
+            letter-spacing: -0.05em;
+            margin: 14px 0 16px;
+        }
+
+        .hero .lead {
+            max-width: 850px;
+            font-size: 17px;
+            line-height: 1.65;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .hero-aside {
+            border-left: 2px solid var(--blue);
+            padding: 4px 0 4px 20px;
+        }
+
+        .hero-aside strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .hero .hero-aside p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 7px 0 10px;
+        }
+
+        .hero-aside a {
+            font-size: 14px;
+        }
+
+
+        /* Dataset summary */
+
+        .dataset-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-block: 1px solid var(--border);
+            padding: 22px 0;
+            margin-bottom: 30px;
+        }
+
+        .dataset-summary > div {
+            border-left: 1px solid var(--border);
+            padding: 0 22px;
+        }
+
+        .dataset-summary > div:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        .dataset-summary strong {
+            display: block;
+            font-size: 26px;
+            line-height: 1.3;
+            letter-spacing: -0.7px;
+            margin-bottom: 5px;
+        }
+
+        .dataset-summary span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+
+        /* Main analytics workspace */
+
+        .analytics-workspace {
+            background: var(--navy);
+            color: #eef3fa;
+            border: 1px solid #253852;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 15px 44px rgba(13, 23, 40, 0.12);
+        }
+
+        .workspace-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 23px 25px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .workspace-heading h2 {
+            font-size: 23px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin: 0;
+            color: #eef3fa;
+        }
+
+        .data-label {
+            padding: 5px 10px;
+            background: #1b3348;
+            border: 1px solid #405b73;
+            border-radius: 5px;
+            color: #c3daf8;
+            font-size: 12px;
+            font-family: var(--mono);
+        }
+
+        .workspace-content {
+            padding: 25px;
+        }
+
+
+        /* Dashboard filters */
+
+        .dashboard-filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+            padding-bottom: 23px;
+            border-bottom: 1px solid var(--dark-border);
+            margin-bottom: 23px;
+        }
+
+        .filter-field {
+            min-width: 0;
+        }
+
+        .filter-field label {
+            display: block;
+            color: #dce7f6;
+            font-size: 14px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .filter-field select {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            background: #142338;
+            color: #ffffff;
+            border: 1px solid #405671;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .reset-button {
+            min-height: 44px;
+            padding: 10px 17px;
+            background: #9abefa;
+            color: #0b172b;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .reset-button:hover {
+            background: #b6d1ff;
+        }
+
+
+        /* KPI summary cards */
 
         .dashboard-metrics {
+            display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
         }
 
         .dashboard-card {
-            background: #131e30;
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 24px;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            padding: 23px;
+            min-width: 0;
         }
 
         .dashboard-card h3 {
-            margin-top: 0;
+            color: #eef3fa;
+            font-size: 19px;
+            font-weight: 650;
+            letter-spacing: -0.3px;
+            margin: 0 0 18px;
+        }
+
+        .dashboard-card p {
+            color: var(--dark-muted);
+            margin: 0;
+            font-size: 14px;
         }
 
         .dashboard-value {
-            color: #93c5fd;
-            font-size: 34px;
-            font-weight: 700;
-            margin-top: 12px;
+            color: #9abefa;
+            font-size: clamp(28px, 3.3vw, 40px);
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+            font-variant-numeric: tabular-nums;
+            margin: 12px 0 8px;
+            overflow-wrap: anywhere;
         }
 
-        .dashboard-filters select {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            margin-top: 10px;
-            padding: 12px;
-            background: #0b1220;
-            color: #ffffff;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            font-size: 15px;
+        .metric-note {
+            color: #b6c5d9;
+            font-size: 12px;
+        }
+
+
+        /* Dashboard charts */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .dashboard-bar-row {
             margin: 20px 0;
         }
 
+        .dashboard-bar-row:last-child {
+            margin-bottom: 0;
+        }
+
         .dashboard-bar-label {
             display: flex;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
             color: #cbd5e1;
             font-size: 14px;
+            line-height: 1.5;
             margin-bottom: 8px;
+        }
+
+        .dashboard-bar-label span:last-child {
+            flex-shrink: 0;
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
         }
 
         .dashboard-bar-track {
             background: #263346;
             border-radius: 6px;
-            height: 13px;
+            height: 12px;
             overflow: hidden;
         }
 
@@ -89,505 +428,1391 @@
             transition: width 0.3s ease;
         }
 
-        .synthetic-note {
-            color: #93c5fd;
-            border-left: 3px solid #93c5fd;
-            background: #131e30;
-            padding: 16px 20px;
-            border-radius: 0 8px 8px 0;
+        .chart-caption {
+            display: block;
+            font-size: 13px;
+            color: var(--dark-muted);
+            margin-top: -9px;
+            margin-bottom: 14px;
         }
+
+        .workspace-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--dark-border);
+            padding: 15px 25px;
+            font-size: 13px;
+            color: var(--dark-muted);
+        }
+
+        .workspace-footer strong {
+            color: #d9e8fc;
+        }
+
+
+        /* Metric definitions */
+
+        .method-section {
+            margin-top: 35px;
+        }
+
+        .method-section h2 {
+            font-size: clamp(28px, 2.9vw, 40px);
+            line-height: 1.15;
+            letter-spacing: -0.8px;
+            margin: 0 0 18px;
+        }
+
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .definition-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .definition-card h3 {
+            font-size: 19px;
+            line-height: 1.3;
+            margin: 0 0 10px;
+        }
+
+        .definition-card p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .formula {
+            display: block;
+            padding: 10px 12px;
+            margin-top: 14px;
+            background: var(--blue-soft);
+            color: #304a85;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* NPS explanation */
+
+        .nps-definitions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .nps-definition {
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+        }
+
+        .nps-definition strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .nps-definition span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .promoters {
+            border-left: 3px solid #34d399;
+        }
+
+        .passives {
+            border-left: 3px solid #93c5fd;
+        }
+
+        .detractors {
+            border-left: 3px solid #f87171;
+        }
+
+
+        /* Demonstration context */
+
+        .about-demo {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .information-panel {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .information-panel h2 {
+            font-size: 24px;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin: 0 0 14px;
+        }
+
+        .information-panel p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.65;
+            margin: 0 0 15px;
+        }
+
+        .information-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 16px;
+        }
+
+        .tech span {
+            font: 500 13px/1.5 var(--mono);
+            background: #ebefff;
+            color: #304a85;
+            border-radius: 5px;
+            padding: 6px 9px;
+        }
+
+        .case-study-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+            padding: 10px 17px;
+            background: var(--blue);
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .case-study-button:hover {
+            background: #1d43bc;
+            text-decoration: none;
+        }
+
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+
+        /* Tablet responsiveness */
+
+        @media (max-width: 1000px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-aside {
+                max-width: 680px;
+            }
+
+            .about-demo {
+                grid-template-columns: 1fr;
+            }
+
+            .definition-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* Mobile responsiveness */
 
         @media (max-width: 700px) {
 
+            .hero h1 {
+                font-size: clamp(34px, 7vw, 42px);
+            }
+
+            .hero .lead {
+                font-size: 16px;
+            }
+
+            .dataset-summary {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .dataset-summary > div,
+            .dataset-summary > div:first-child {
+                padding: 0 0 0 12px;
+                border-left: 2px solid var(--border);
+            }
+
+            .dataset-summary strong {
+                font-size: 22px;
+            }
+
+            .workspace-heading {
+                padding: 17px 18px;
+                flex-wrap: wrap;
+            }
+
+            .workspace-heading h2 {
+                font-size: 20px;
+            }
+
+            .workspace-content {
+                padding: 16px;
+            }
+
             .dashboard-filters,
             .dashboard-metrics,
-            .dashboard-grid {
+            .dashboard-grid,
+            .definition-grid,
+            .nps-definitions {
                 grid-template-columns: 1fr;
+            }
+
+            .dashboard-card {
+                padding: 19px;
+            }
+
+            .dashboard-value {
+                font-size: 32px;
+            }
+
+            .dashboard-bar-label {
+                font-size: 13px;
+            }
+
+            .reset-button {
+                width: 100%;
+            }
+
+            .workspace-footer {
+                padding: 15px 18px;
+            }
+
+            .information-panel {
+                padding: 20px;
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
             }
 
         }
 
     </style>
 
+    <link rel="stylesheet" href="portfolio-layout.css?v=1">
+
 </head>
+
 
 <body>
 
-<main class="case-study">
 
-    <a class="case-link" href="career-services.html">
-        ← Back to Career Services Analytics
-    </a>
+    <!-- Navigation -->
 
-    <header class="case-intro">
+    <nav class="nav" aria-label="Portfolio navigation">
 
-        <h1>Career Services Analytics Lab</h1>
+        <div class="nav-inner">
 
-        <p>
-            Explore survey response patterns, student satisfaction
-            and Net Promoter Score through an interactive
-            analytical dashboard.
+            <a class="brand" href="index.html">
+                Debasis Pani<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="projects-v3.html">Work</a>
+
+                <a class="active" href="lab.html">Lab</a>
+
+                <a href="experience.html">Experience</a>
+
+                <a href="skills.html">Skills</a>
+
+                <a href="about.html">About</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+
+        <!-- Breadcrumb -->
+
+        <p class="breadcrumb">
+
+            <a href="index.html">Portfolio</a>
+
+            <span>/</span>
+
+            <a href="lab.html">Engineering Lab</a>
+
+            <span>/</span>
+
+            Analytics Explorer
+
         </p>
 
-        <p class="synthetic-note">
-            This demonstration uses entirely synthetic survey
-            records. It does not represent actual University
-            of Denver students or institutional performance.
-        </p>
 
-    </header>
+        <!-- Studio introduction -->
 
+        <header class="hero">
 
-    <!-- Interactive Filters -->
+            <div>
 
-    <div class="dashboard-filters">
+                <p class="eyebrow">
+                    BUSINESS INTELLIGENCE · INTERACTIVE ANALYTICS
+                </p>
 
-        <div class="dashboard-card">
+                <h1>Analytics Explorer</h1>
 
-            <label for="yearFilter">Academic Year</label>
+                <p class="lead">
+                    Explore student satisfaction, survey response
+                    patterns and Net Promoter Score through an
+                    interactive analytical dashboard. Filter the
+                    data by academic year and appointment topic
+                    to examine how the metrics change.
+                </p>
 
-            <select id="yearFilter">
-
-                <option value="all">All Academic Years</option>
-                <option value="2023-24">2023–24</option>
-                <option value="2024-25">2024–25</option>
-                <option value="2025-26">2025–26</option>
-
-            </select>
-
-        </div>
+            </div>
 
 
-        <div class="dashboard-card">
+            <aside class="hero-aside">
 
-            <label for="topicFilter">Appointment Topic</label>
+                <strong>Based on my career services work</strong>
 
-            <select id="topicFilter">
+                <p>
+                    This public demonstration recreates selected
+                    analytical concepts using fictional survey
+                    records, not actual university data.
+                </p>
 
-                <option value="all">All Topics</option>
-                <option>Resume Review</option>
-                <option>Interview Preparation</option>
-                <option>Career Exploration</option>
-                <option>Job Search</option>
+                <a href="career-services.html">
+                    Read the project case study →
+                </a>
 
-            </select>
+            </aside>
 
-        </div>
-
-    </div>
+        </header>
 
 
-    <!-- KPI Cards -->
+        <!-- Dataset summary -->
 
-    <div class="dashboard-metrics" aria-live="polite">
+        <div class="dataset-summary"
+             aria-label="Synthetic dataset overview">
 
-        <div class="dashboard-card">
+            <div>
 
-            <p>Survey Responses</p>
+                <strong>240</strong>
 
-            <div class="dashboard-value" id="totalResponses"></div>
+                <span>Fictional survey records</span>
 
-        </div>
+            </div>
 
-        <div class="dashboard-card">
+            <div>
 
-            <p>Average Satisfaction</p>
+                <strong>3 academic years</strong>
 
-            <div class="dashboard-value" id="averageRating"></div>
+                <span>Reporting period comparisons</span>
 
-        </div>
+            </div>
 
-        <div class="dashboard-card">
+            <div>
 
-            <p>Net Promoter Score</p>
+                <strong>4 service topics</strong>
 
-            <div class="dashboard-value" id="npsScore"></div>
+                <span>Appointment categories</span>
+
+            </div>
 
         </div>
 
-    </div>
 
+        <!-- Analytics workspace -->
 
-    <!-- Dashboard Visualizations -->
+        <section class="analytics-workspace"
+                 aria-labelledby="workspace-title">
 
-    <div class="dashboard-grid">
 
-        <article class="dashboard-card">
+            <div class="workspace-heading">
 
-            <h3>NPS Distribution</h3>
+                <h2 id="workspace-title">
+                    Career Services Dashboard
+                </h2>
 
-            <div id="npsChart"></div>
+                <span class="data-label">
+                    SYNTHETIC DATA
+                </span>
 
-        </article>
+            </div>
 
 
-        <article class="dashboard-card">
+            <div class="workspace-content">
 
-            <h3>Survey Responses by Topic</h3>
 
-            <div id="topicChart"></div>
+                <!-- Interactive filters -->
 
-        </article>
+                <div class="dashboard-filters">
 
+                    <div class="filter-field">
 
-        <article class="dashboard-card">
+                        <label for="yearFilter">
+                            Academic year
+                        </label>
 
-            <h3>Satisfaction Rating Distribution</h3>
+                        <select id="yearFilter">
 
-            <div id="ratingChart"></div>
+                            <option value="all">
+                                All Academic Years
+                            </option>
 
-        </article>
+                            <option value="2023-24">
+                                2023–24
+                            </option>
 
+                            <option value="2024-25">
+                                2024–25
+                            </option>
 
-        <article class="dashboard-card">
+                            <option value="2025-26">
+                                2025–26
+                            </option>
 
-            <h3>Average Satisfaction by Topic</h3>
-
-            <div id="topicRatingChart"></div>
-
-        </article>
-
-    </div>
-
-
-    <!-- Metric Definitions -->
-
-    <section>
-
-        <h2>Understanding the Metrics</h2>
-
-        <ul>
-
-            <li>
-                <strong>Survey responses:</strong>
-                Number of survey records matching the selected filters.
-            </li>
-
-            <li>
-                <strong>Average satisfaction:</strong>
-                Mean satisfaction rating on a scale of 1 to 5.
-            </li>
-
-            <li>
-                <strong>Net Promoter Score:</strong>
-                Percentage of promoters minus percentage of detractors.
-            </li>
-
-            <li>
-                <strong>Promoters:</strong> NPS responses of 9 or 10.
-            </li>
-
-            <li>
-                <strong>Passives:</strong> NPS responses of 7 or 8.
-            </li>
-
-            <li>
-                <strong>Detractors:</strong> NPS responses from 0 to 6.
-            </li>
-
-        </ul>
-
-    </section>
-
-
-    <section>
-
-        <h2>About This Demonstration</h2>
-
-        <p>
-            This browser-based dashboard recreates selected
-            analytical concepts from my career services work
-            using fictional data and JavaScript.
-        </p>
-
-        <p>
-            The original institutional dashboard was developed
-            using Tableau and Python. No confidential student
-            feedback or internal reporting data is included here.
-        </p>
-
-    </section>
-
-</main>
-
-
-<script>
-
-    // Define fictional survey categories
-
-    const years = ["2023-24", "2024-25", "2025-26"];
-
-    const topics = [
-        "Resume Review",
-        "Interview Preparation",
-        "Career Exploration",
-        "Job Search"
-    ];
-
-    const ratings = [2, 3, 3, 4, 4, 4, 5, 5, 5];
-
-    const npsValues = [5, 6, 7, 8, 8, 9, 9, 10, 10];
-
-
-    // Generate reproducible fictional records
-
-    let seed = 197;
-
-    function random() {
-
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-
-        return seed / 4294967296;
-
-    }
-
-    function pick(array) {
-
-        return array[Math.floor(random() * array.length)];
-
-    }
-
-    const records = [];
-
-    years.forEach((year, index) => {
-
-        const count = 60 + index * 20;
-
-        for (let i = 0; i < count; i++) {
-
-            records.push({
-
-                year: year,
-
-                topic: pick(topics),
-
-                rating: pick(ratings),
-
-                nps: pick(npsValues)
-
-            });
-
-        }
-
-    });
-
-
-    // Reusable chart component
-
-    function drawBars(containerId, items, scale, suffix) {
-
-        const container = document.getElementById(containerId);
-
-        container.innerHTML = items.map(item => {
-
-            const percentage = scale > 0
-                ? item.value / scale * 100
-                : 0;
-
-            return `
-
-                <div class="dashboard-bar-row">
-
-                    <div class="dashboard-bar-label">
-
-                        <span>${item.label}</span>
-
-                        <span>${item.display ?? item.value}${suffix}</span>
+                        </select>
 
                     </div>
 
-                    <div class="dashboard-bar-track">
 
-                        <div class="dashboard-bar-fill"
-                             style="width: ${percentage}%;
-                                    background: ${item.color};">
+                    <div class="filter-field">
+
+                        <label for="topicFilter">
+                            Appointment topic
+                        </label>
+
+                        <select id="topicFilter">
+
+                            <option value="all">
+                                All Topics
+                            </option>
+
+                            <option>Resume Review</option>
+
+                            <option>Interview Preparation</option>
+
+                            <option>Career Exploration</option>
+
+                            <option>Job Search</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="reset-button"
+                            id="resetFilters">
+
+                        Reset filters
+
+                    </button>
+
+                </div>
+
+
+                <!-- KPI cards -->
+
+                <div class="dashboard-metrics"
+                     aria-live="polite">
+
+                    <div class="dashboard-card">
+
+                        <p>Survey responses</p>
+
+                        <div class="dashboard-value"
+                             id="totalResponses">
                         </div>
+
+                        <span class="metric-note">
+                            Records matching selected filters
+                        </span>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <p>Average satisfaction</p>
+
+                        <div class="dashboard-value"
+                             id="averageRating">
+                        </div>
+
+                        <span class="metric-note">
+                            Mean rating on a five-point scale
+                        </span>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <p>Net Promoter Score</p>
+
+                        <div class="dashboard-value"
+                             id="npsScore">
+                        </div>
+
+                        <span class="metric-note">
+                            Scale from −100 to +100
+                        </span>
 
                     </div>
 
                 </div>
 
-            `;
 
-        }).join("");
+                <!-- Dashboard charts -->
 
-    }
-
-
-    // Calculate dashboard metrics
-
-    function updateDashboard() {
-
-        const selectedYear = document
-            .getElementById("yearFilter").value;
-
-        const selectedTopic = document
-            .getElementById("topicFilter").value;
+                <div class="dashboard-grid">
 
 
-        // Apply filters
+                    <article class="dashboard-card">
 
-        const filtered = records.filter(record =>
+                        <h3>NPS distribution</h3>
 
-            (selectedYear === "all" ||
-                record.year === selectedYear) &&
+                        <span class="chart-caption">
+                            Percentage of selected responses
+                        </span>
 
-            (selectedTopic === "all" ||
-                record.topic === selectedTopic)
+                        <div id="npsChart"></div>
 
-        );
-
-        const total = filtered.length;
-
-        const average = total > 0
-            ? filtered.reduce((sum, r) => sum + r.rating, 0) / total
-            : 0;
-
-        const promoters = filtered.filter(r => r.nps >= 9).length;
-
-        const passives = filtered.filter(
-            r => r.nps >= 7 && r.nps <= 8
-        ).length;
-
-        const detractors = filtered.filter(r => r.nps <= 6).length;
-
-        const nps = total > 0
-            ? (promoters - detractors) / total * 100
-            : 0;
+                    </article>
 
 
-        // Update KPI cards
+                    <article class="dashboard-card">
 
-        document.getElementById("totalResponses").textContent =
-            total;
+                        <h3>Survey responses by topic</h3>
 
-        document.getElementById("averageRating").textContent =
-            total ? average.toFixed(2) + " / 5" : "—";
+                        <span class="chart-caption">
+                            Response counts by appointment category
+                        </span>
 
-        document.getElementById("npsScore").textContent =
-            total ? Math.round(nps) : "—";
+                        <div id="topicChart"></div>
+
+                    </article>
 
 
-        // NPS distribution
+                    <article class="dashboard-card">
 
-        const npsGroups = [
+                        <h3>Satisfaction rating distribution</h3>
 
-            {
-                label: "Promoters",
-                count: promoters,
-                color: "#34d399"
-            },
+                        <span class="chart-caption">
+                            Response counts for ratings 1–5
+                        </span>
 
-            {
-                label: "Passives",
-                count: passives,
-                color: "#93c5fd"
-            },
+                        <div id="ratingChart"></div>
 
-            {
-                label: "Detractors",
-                count: detractors,
-                color: "#f87171"
-            }
+                    </article>
+
+
+                    <article class="dashboard-card">
+
+                        <h3>Average satisfaction by topic</h3>
+
+                        <span class="chart-caption">
+                            Mean satisfaction rating out of five
+                        </span>
+
+                        <div id="topicRatingChart"></div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="workspace-footer">
+
+                <span>
+                    <strong>Interactive analysis:</strong>
+                    all metrics update with the selected filters.
+                </span>
+
+                <span>
+                    Fictional records generated in JavaScript.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Metric definitions -->
+
+        <section class="method-section">
+
+            <h2>Understanding the metrics</h2>
+
+
+            <div class="definition-grid">
+
+
+                <article class="definition-card">
+
+                    <h3>Survey responses</h3>
+
+                    <p>
+                        The number of survey records matching
+                        the selected academic year and
+                        appointment topic.
+                    </p>
+
+                    <span class="formula">
+                        Count of filtered records
+                    </span>
+
+                </article>
+
+
+                <article class="definition-card">
+
+                    <h3>Average satisfaction</h3>
+
+                    <p>
+                        Summarizes student satisfaction using
+                        the average rating on a scale of
+                        one to five.
+                    </p>
+
+                    <span class="formula">
+                        Sum of ratings / Number of responses
+                    </span>
+
+                </article>
+
+
+                <article class="definition-card">
+
+                    <h3>Net Promoter Score</h3>
+
+                    <p>
+                        Measures recommendation sentiment by
+                        comparing the proportions of promoters
+                        and detractors.
+                    </p>
+
+                    <span class="formula">
+                        NPS = % Promoters − % Detractors
+                    </span>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- NPS response categories -->
+
+            <div class="nps-definitions">
+
+                <div class="nps-definition promoters">
+
+                    <strong>Promoters</strong>
+
+                    <span>Recommendation score of 9–10</span>
+
+                </div>
+
+                <div class="nps-definition passives">
+
+                    <strong>Passives</strong>
+
+                    <span>Recommendation score of 7–8</span>
+
+                </div>
+
+                <div class="nps-definition detractors">
+
+                    <strong>Detractors</strong>
+
+                    <span>Recommendation score of 0–6</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Demonstration context -->
+
+        <section class="about-demo">
+
+
+            <article class="information-panel">
+
+                <h2>From institutional analytics to the browser</h2>
+
+                <p>
+                    This browser-based dashboard recreates selected
+                    analytical concepts from my career services
+                    work using fictional data and JavaScript.
+                </p>
+
+                <p>
+                    My original institutional work involved preparing
+                    survey responses, developing analytical metrics,
+                    examining qualitative feedback and building
+                    interactive Tableau dashboards.
+                </p>
+
+                <div class="tech">
+
+                    <span>Python</span>
+
+                    <span>Tableau</span>
+
+                    <span>Qualtrics</span>
+
+                    <span>Business Intelligence</span>
+
+                    <span>Data Visualization</span>
+
+                    <span>JavaScript</span>
+
+                </div>
+
+            </article>
+
+
+            <article class="information-panel">
+
+                <h2>Data privacy and limitations</h2>
+
+                <p>
+                    All survey records in this demonstration
+                    are generated synthetically. The displayed
+                    results do not represent actual University
+                    of Denver students or institutional performance.
+                </p>
+
+                <p>
+                    No confidential student feedback, personally
+                    identifiable information or internal reporting
+                    data is included.
+                </p>
+
+                <a class="case-study-button"
+                   href="career-services.html">
+
+                    Explore the full case study →
+
+                </a>
+
+            </article>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <span>
+            Debasis Pani · Data Science &amp; Applied AI
+        </span>
+
+        <a href="index.html">Back to portfolio</a>
+
+        <a href="lab.html">Back to the Lab</a>
+
+        <a href="career-services.html">
+            Project case study →
+        </a>
+
+        <a href="https://github.com/dev-neuronet">
+            GitHub ↗
+        </a>
+
+    </footer>
+
+
+    <noscript>
+
+        <p style="padding: 20px">
+
+            JavaScript is required to explore this dashboard.
+
+        </p>
+
+    </noscript>
+
+
+    <!-- Dashboard JavaScript -->
+
+    <script>
+
+
+        /* Define fictional survey categories */
+
+        const years = [
+
+            "2023-24",
+
+            "2024-25",
+
+            "2025-26"
 
         ];
 
-        drawBars(
-            "npsChart",
 
-            npsGroups.map(group => ({
+        const topics = [
 
-                label: group.label,
+            "Resume Review",
 
-                value: total ? group.count / total * 100 : 0,
+            "Interview Preparation",
 
-                display: total
-                    ? (group.count / total * 100).toFixed(1)
-                    : "0.0",
+            "Career Exploration",
 
-                color: group.color
+            "Job Search"
 
-            })),
-
-            100,
-            "%"
-        );
+        ];
 
 
-        // Response volume by topic
+        const ratings = [
 
-        const topicCounts = topics.map(topic => ({
+            2, 3, 3, 4, 4, 4, 5, 5, 5
 
-            label: topic,
-
-            value: filtered.filter(r => r.topic === topic).length,
-
-            color: "#93c5fd"
-
-        }));
-
-        drawBars("topicChart", topicCounts, total, "");
+        ];
 
 
-        // Satisfaction rating distribution
+        const npsValues = [
 
-        const ratingCounts = [1, 2, 3, 4, 5].map(rating => ({
+            5, 6, 7, 8, 8, 9, 9, 10, 10
 
-            label: "Rating " + rating,
-
-            value: filtered.filter(r => r.rating === rating).length,
-
-            color: "#60a5fa"
-
-        }));
-
-        drawBars("ratingChart", ratingCounts, total, "");
+        ];
 
 
-        // Average satisfaction per topic
 
-        const topicAverages = topics.map(topic => {
+        /* Generate reproducible fictional records */
 
-            const group = filtered.filter(r => r.topic === topic);
+        let seed = 197;
 
-            const mean = group.length
-                ? group.reduce((sum, r) => sum + r.rating, 0) /
-                    group.length
-                : 0;
 
-            return {
+        function random() {
 
-                label: topic,
+            seed =
 
-                value: mean,
+                (seed * 1664525 + 1013904223) >>> 0;
 
-                display: group.length ? mean.toFixed(2) : "N/A",
 
-                color: "#34d399"
+            return seed / 4294967296;
 
-            };
+        }
+
+
+        function pick(array) {
+
+            return array[
+
+                Math.floor(random() * array.length)
+
+            ];
+
+        }
+
+
+        const records = [];
+
+
+        years.forEach((year, index) => {
+
+            const count = 60 + index * 20;
+
+
+            for (let i = 0; i < count; i++) {
+
+                records.push({
+
+                    year: year,
+
+                    topic: pick(topics),
+
+                    rating: pick(ratings),
+
+                    nps: pick(npsValues)
+
+                });
+
+            }
 
         });
 
-        drawBars("topicRatingChart", topicAverages, 5, "");
-
-    }
 
 
-    // Connect dashboard filters
+        /* Reusable chart component */
 
-    document.getElementById("yearFilter")
-        .addEventListener("change", updateDashboard);
+        function drawBars(
+            containerId,
+            items,
+            scale,
+            suffix
+        ) {
 
-    document.getElementById("topicFilter")
-        .addEventListener("change", updateDashboard);
+            const container =
+                document.getElementById(containerId);
 
 
-    // Initial dashboard rendering
+            container.innerHTML = items.map(item => {
 
-    updateDashboard();
+                const percentage =
 
-</script>
+                    scale > 0
+
+                        ? item.value / scale * 100
+
+                        : 0;
+
+
+                return `
+
+                    <div class="dashboard-bar-row">
+
+                        <div class="dashboard-bar-label">
+
+                            <span>${item.label}</span>
+
+                            <span>
+                                ${item.display ?? item.value}${suffix}
+                            </span>
+
+                        </div>
+
+                        <div class="dashboard-bar-track"
+                             aria-hidden="true">
+
+                            <div class="dashboard-bar-fill"
+
+                                 style="width: ${percentage}%;
+                                        background: ${item.color};">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+
+        /* Calculate dashboard metrics */
+
+        function updateDashboard() {
+
+
+            const selectedYear = document
+                .getElementById("yearFilter").value;
+
+
+            const selectedTopic = document
+                .getElementById("topicFilter").value;
+
+
+
+            /* Apply filters */
+
+            const filtered = records.filter(record =>
+
+                (selectedYear === "all" ||
+
+                    record.year === selectedYear) &&
+
+                (selectedTopic === "all" ||
+
+                    record.topic === selectedTopic)
+
+            );
+
+
+            const total = filtered.length;
+
+
+
+            /* Average satisfaction */
+
+            const average =
+
+                total > 0
+
+                    ? filtered.reduce(
+
+                        (sum, r) => sum + r.rating,
+
+                        0
+
+                    ) / total
+
+                    : 0;
+
+
+
+            /* NPS response classification */
+
+            const promoters = filtered.filter(
+
+                r => r.nps >= 9
+
+            ).length;
+
+
+            const passives = filtered.filter(
+
+                r => r.nps >= 7 && r.nps <= 8
+
+            ).length;
+
+
+            const detractors = filtered.filter(
+
+                r => r.nps <= 6
+
+            ).length;
+
+
+
+            /* Calculate Net Promoter Score */
+
+            const nps =
+
+                total > 0
+
+                    ? (promoters - detractors) / total * 100
+
+                    : 0;
+
+
+
+            /* Update KPI cards */
+
+            document.getElementById(
+                "totalResponses"
+            ).textContent = total;
+
+
+            document.getElementById(
+                "averageRating"
+            ).textContent =
+
+                total
+
+                    ? average.toFixed(2) + " / 5"
+
+                    : "—";
+
+
+            document.getElementById(
+                "npsScore"
+            ).textContent =
+
+                total
+
+                    ? Math.round(nps)
+
+                    : "—";
+
+
+
+            /* NPS distribution */
+
+            const npsGroups = [
+
+                {
+                    label: "Promoters",
+                    count: promoters,
+                    color: "#34d399"
+                },
+
+                {
+                    label: "Passives",
+                    count: passives,
+                    color: "#93c5fd"
+                },
+
+                {
+                    label: "Detractors",
+                    count: detractors,
+                    color: "#f87171"
+                }
+
+            ];
+
+
+            drawBars(
+
+                "npsChart",
+
+                npsGroups.map(group => ({
+
+                    label: group.label,
+
+                    value: total
+
+                        ? group.count / total * 100
+
+                        : 0,
+
+                    display: total
+
+                        ? (group.count / total * 100).toFixed(1)
+
+                        : "0.0",
+
+                    color: group.color
+
+                })),
+
+                100,
+
+                "%"
+
+            );
+
+
+
+            /* Response volume by topic */
+
+            const topicCounts = topics.map(topic => ({
+
+                label: topic,
+
+                value: filtered.filter(
+
+                    r => r.topic === topic
+
+                ).length,
+
+                color: "#93c5fd"
+
+            }));
+
+
+            drawBars(
+
+                "topicChart",
+
+                topicCounts,
+
+                total,
+
+                ""
+
+            );
+
+
+
+            /* Satisfaction rating distribution */
+
+            const ratingCounts =
+
+                [1, 2, 3, 4, 5].map(rating => ({
+
+                    label: "Rating " + rating,
+
+                    value: filtered.filter(
+
+                        r => r.rating === rating
+
+                    ).length,
+
+                    color: "#60a5fa"
+
+                }));
+
+
+            drawBars(
+
+                "ratingChart",
+
+                ratingCounts,
+
+                total,
+
+                ""
+
+            );
+
+
+
+            /* Average satisfaction by topic */
+
+            const topicAverages = topics.map(topic => {
+
+                const group = filtered.filter(
+
+                    r => r.topic === topic
+
+                );
+
+
+                const mean = group.length
+
+                    ? group.reduce(
+
+                        (sum, r) => sum + r.rating,
+
+                        0
+
+                    ) / group.length
+
+                    : 0;
+
+
+                return {
+
+                    label: topic,
+
+                    value: mean,
+
+                    display: group.length
+
+                        ? mean.toFixed(2)
+
+                        : "N/A",
+
+                    color: "#34d399"
+
+                };
+
+            });
+
+
+            drawBars(
+
+                "topicRatingChart",
+
+                topicAverages,
+
+                5,
+
+                ""
+
+            );
+
+        }
+
+
+
+        /* Connect dashboard filters */
+
+        document.getElementById("yearFilter")
+
+            .addEventListener(
+
+                "change",
+
+                updateDashboard
+
+            );
+
+
+        document.getElementById("topicFilter")
+
+            .addEventListener(
+
+                "change",
+
+                updateDashboard
+
+            );
+
+
+
+        /* Reset dashboard filters */
+
+        document.getElementById("resetFilters")
+
+            .addEventListener("click", () => {
+
+                document.getElementById(
+
+                    "yearFilter"
+
+                ).value = "all";
+
+
+                document.getElementById(
+
+                    "topicFilter"
+
+                ).value = "all";
+
+
+                updateDashboard();
+
+            });
+
+
+
+        /* Initial dashboard rendering */
+
+        updateDashboard();
+
+
+    </script>
+
 
 </body>
 
