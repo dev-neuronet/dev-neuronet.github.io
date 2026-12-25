@@ -114,12 +114,17 @@ technologies: [
 
         description: "Interactive dashboard development and survey feedback analysis exploring student satisfaction and career service performance.",
 
-        technologies: [
-            "Tableau",
-            "Python",
-            "TextBlob",
-            "Qualtrics"
-        ],
+technologies: [
+
+    "Python",
+    "Tableau",
+    "Data Visualization",
+    "Business Intelligence",
+    "Text Mining",
+    "Sentiment Analysis",
+    "Qualtrics"
+
+],
 
         image: "assets/analytics-preview.png",
         imageAlt: "Career services dashboard using synthetic data",
