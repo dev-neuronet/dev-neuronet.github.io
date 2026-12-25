@@ -50,7 +50,7 @@ technologies: [
 
 ],
 
-        highlight: "58.4% reduction in calorie prediction test MAE versus the mean baseline",
+        highlight: "Trained deep learning model & deployed directly in the browser.",
 
         image: "assets/nutrition-results.png",
         imageAlt: "Deep learning model performance comparison",
