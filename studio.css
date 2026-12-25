@@ -1569,3 +1569,28 @@ figcaption {
     }
 
 }
+/* =========================================
+   GLOBAL WEBSITE WIDTH
+   ========================================= */
+
+.studio-page .studio-container {
+
+    width: 94%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+
+/* Mobile page margins */
+
+@media (max-width: 700px) {
+
+    .studio-page .studio-container {
+
+        width: calc(100% - 32px);
+
+    }
+
+}
