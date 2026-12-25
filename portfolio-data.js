@@ -38,14 +38,17 @@ technologies: [
 
         description: "A computer vision framework evaluating convolutional neural networks and transfer learning for nutritional estimation from food images.",
 
-        technologies: [
-            "Python",
-            "TensorFlow",
-            "Keras",
-            "EfficientNetB0",
-            "Transfer Learning",
-            "ONNX Runtime Web"
-        ],
+technologies: [
+
+    "Python",
+    "Deep Learning",
+    "Computer Vision",
+    "CNNs",
+    "TensorFlow / Keras",
+    "Model Evaluation",
+    "Model Deployment"
+
+],
 
         highlight: "58.4% reduction in calorie prediction test MAE versus the mean baseline",
 
