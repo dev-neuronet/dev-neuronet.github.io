@@ -1491,3 +1491,81 @@ figcaption {
     }
 
 }
+/* =========================================
+   UNIFIED WEBSITE NAVIGATION
+   ========================================= */
+
+.studio-header .studio-nav-links a {
+
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 18px;
+    background-color: #e8edf5;
+    color: #142033;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+
+}
+
+
+.studio-header .studio-nav-links a:hover {
+
+    background-color: #dce5f5;
+    color: #2855dd;
+
+}
+
+
+/* Highlighted contact button */
+
+.studio-header .studio-nav-links a[href="contact.html"] {
+
+    background-color: #2855dd;
+    color: #ffffff;
+    border-color: #2855dd;
+
+}
+
+
+.studio-header .studio-nav-links a[href="contact.html"]:hover {
+
+    background-color: #1d43bc;
+    border-color: #1d43bc;
+    color: #ffffff;
+
+}
+
+
+/* Consistent desktop proportions */
+
+@media (min-width: 901px) {
+
+    .studio-header .studio-nav {
+
+        width: 94%;
+        max-width: none;
+        min-height: 64px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+    }
+
+
+    .studio-header .studio-nav-links {
+
+        gap: 10px;
+
+    }
+
+
+    .studio-header .studio-nav-links a {
+
+        font-size: 14px;
+        padding: 9px 14px;
+        min-height: 0;
+
+    }
+
+}
