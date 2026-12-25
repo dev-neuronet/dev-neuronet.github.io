@@ -9,7 +9,7 @@
             content="Deep learning experiment by Debasis Pani comparing custom CNNs and transfer
             learning for image-based nutritional estimation on Nutrition5k."
         >
-        <title>Meal Nutrition Estimation | Debasis Pani</title>
+        <title>AI-Powered Meal Nutrition Estimation | Debasis Pani</title>
 
         <style>
 
@@ -1040,12 +1040,106 @@
 
             }
 
-        </style>
-    </head>
+ /* =========================================
+   CASE STUDY REFINEMENTS
+   ========================================= */
+
+.hero .eyebrow {
+
+    color: #2855dd;
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.hero .lead {
+
+    font-size: 17px;
+    line-height: 1.6;
+    color: #344054;
+
+}
+
+
+/* Section typography */
+
+.content section h2 {
+
+    font-size: clamp(28px, 2.9vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+
+}
+
+.content section > p {
+
+    font-size: 17px;
+    line-height: 1.6;
+    color: #344054;
+
+}
+
+.subgrid p,
+.error-grid p,
+.bullets,
+.callout,
+.meal-comparison p {
+
+    font-size: 16px;
+    line-height: 1.6;
+
+}
+
+
+/* Project metrics */
+
+.metric strong {
+
+    font-size: 26px;
+
+}
+
+.metric span {
+
+    font-size: 15px;
+
+}
+
+
+/* Technology tags */
+
+.tech span {
+
+    font-size: 13px;
+    padding: 5px 8px;
+    background: #edf1ff;
+    border-radius: 5px;
+
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .hero .lead,
+    .content section > p {
+
+        font-size: 16px;
+
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="portfolio-layout.css?v=1">
+
+</head>
     <body>
         <nav class="nav" aria-label="Portfolio navigation">
             <div class="nav-inner">
-                <a class="brand" href="home-v3.html">Debasis Pani<span>.</span></a>
+                <a class="brand" href="index.html">Debasis Pani<span>.</span></a>
                 <div class="nav-links">
                     <a class="active" href="projects-v3.html">Work</a>
                     <a href="lab.html">Lab</a>
@@ -1065,14 +1159,14 @@
             <header class="hero">
                 <div>
                     <p class="eyebrow">COMPUTER VISION · MULTI-OUTPUT REGRESSION</p>
-                    <h1>Estimating meal nutrition <span>from images.</span></h1>
-                    <p class="lead">
-                        An experiment comparing custom convolutional neural networks and pretrained
-                        image models for estimating calories, protein, carbohydrates and fat from a
-                        single overhead food photograph.
-                    </p>
+                   <h1>AI-Powered <span>Meal Nutrition Estimation</span></h1>
+<p class="lead">
+    Trained, evaluated and deployed deep learning
+    models for image-based nutritional estimation
+    and browser-side inference.
+</p>
                     <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center;">
-                        <a class="btn" href="nutrition-demo.html">Launch live AI model ↗</a>
+                        <a class="btn" href="nutrition-demo.html">Live macro estimation from a photo →</a>
                         <a href="#results">Explore model evaluation ↓</a>
                     </div>
                 </div>
@@ -1106,10 +1200,10 @@
                     <strong>70.06 kcal</strong>
                     <span>Held-out calorie MAE</span>
                 </div>
-                <div class="metric">
-                    <strong class="green">58.4%</strong>
-                    <span>Lower calorie MAE vs. mean baseline</span>
-                </div>
+<div class="metric">
+    <strong class="green">In-browser</strong>
+    <span>Live ONNX model inference</span>
+</div>
             </div>
             <div class="layout">
                 <nav class="toc" aria-label="Case study sections">
@@ -1396,14 +1490,17 @@
                             baseline. This is multi-output regression: four continuous quantities,
                             not food categories.
                         </p>
-                        <div class="tech">
-                            <span>Python</span>
-                            <span>TensorFlow</span>
-                            <span>Keras</span>
-                            <span>NumPy</span>
-                            <span>Pandas</span>
-                            <span>Google Colab GPU</span>
-                        </div>
+<div class="tech">
+
+    <span>Python</span>
+    <span>Deep Learning</span>
+    <span>Computer Vision</span>
+    <span>CNNs</span>
+    <span>TensorFlow / Keras</span>
+    <span>Model Evaluation</span>
+    <span>Model Deployment</span>
+
+</div>
                         <div class="pipeline" aria-label="Model prediction pipeline">
                             <div><strong>RGB image</strong>224 × 224 pixels</div>
                             <div>
@@ -1624,12 +1721,15 @@
 
                     <section id="contribution">
                         <h2>My contribution</h2>
-                        <p>
-                            I prepared the dataset, developed the baseline and CNNs, adapted
-                            pretrained backbones, trained and validated the models, compared test
-                            errors and built a Colab photo-inference demonstration using the
-                            selected checkpoint.
-                        </p>
+<p>
+    I prepared the dataset, developed and evaluated
+    convolutional neural networks, trained and validated
+    the models, and compared their performance against
+    a baseline. I also converted the selected trained
+    model to ONNX, validated its numerical consistency
+    and deployed it directly in the browser, enabling
+    users to experiment with their own meal photographs.
+</p>
                         <p>
                             The browser explorer displays recorded experimental results, not live
                             model inference. These test-set MAEs are averages, not guaranteed error
@@ -1656,7 +1756,7 @@
 
         <footer class="footer">
             <span>Debasis Pani · Data Science &amp; Applied AI</span>
-            <a href="home-v3.html">Back to portfolio</a>
+            <a href="index.html">Back to portfolio</a>
             <a href="lab.html">Engineering Lab</a>
             <a href="contact.html">Contact →</a>
         </footer>
