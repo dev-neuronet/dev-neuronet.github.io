@@ -1,0 +1,211 @@
+/* =========================================
+   PORTFOLIO VIDEO COMPONENT
+   ========================================= */
+
+
+[data-portfolio-video][hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Video launch button */
+
+.portfolio-video-trigger {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+    margin-top: 16px;
+
+    background: #2855dd;
+    color: #ffffff;
+
+    border: 1px solid #2855dd;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+
+.portfolio-video-trigger:hover {
+
+    background: #1e40af;
+
+}
+
+
+.portfolio-video-trigger:focus-visible,
+.portfolio-video-close:focus-visible {
+
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+
+}
+
+
+/* Cinema overlay */
+
+.portfolio-video-dialog {
+
+    width: min(1000px, 92vw);
+    max-width: 92vw;
+    max-height: 90vh;
+
+    padding: 0;
+    margin: auto;
+
+    background: #111827;
+    color: #ffffff;
+
+    border: 1px solid #334155;
+    border-radius: 16px;
+
+    box-shadow: 0 24px 80px
+                rgba(0, 0, 0, 0.3);
+
+    overflow: auto;
+
+}
+
+
+.portfolio-video-dialog:not([open]) {
+
+    display: none;
+
+}
+
+
+.portfolio-video-dialog::backdrop {
+
+    background: rgba(15, 23, 42, 0.8);
+
+}
+
+
+/* Video header */
+
+.portfolio-video-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 16px 24px;
+
+}
+
+
+.portfolio-video-header h2 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 600;
+
+}
+
+
+.portfolio-video-close {
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background: #263449;
+    color: #ffffff;
+
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+}
+
+
+.portfolio-video-close:hover {
+
+    background: #40536d;
+
+}
+
+
+/* Video playback */
+
+.portfolio-video-media {
+
+    display: block;
+
+    width: 100%;
+    max-height: 72vh;
+
+    background: #000000;
+
+    object-fit: contain;
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .portfolio-video-dialog {
+
+        width: 96vw;
+        max-width: 96vw;
+
+        border-radius: 10px;
+
+    }
+
+    .portfolio-video-header {
+
+        padding: 12px 16px;
+
+    }
+
+    .portfolio-video-header h2 {
+
+        font-size: 16px;
+
+    }
+
+    .portfolio-video-trigger {
+
+        font-size: 14px;
+
+        padding: 11px 16px;
+
+    }
+
+}
+
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-video-trigger {
+
+        transition: none;
+
+    }
+
+}
