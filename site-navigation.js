@@ -39,7 +39,7 @@ const parentSections = {
     "career-outcomes.html": "Projects",
     "career-services.html": "Projects",
 
-    "forecast-demo-v3.html": "Lab",
+    "forecast-demo.html": "Lab",
     "nutrition-demo.html": "Lab",
     "analytics-demo.html": "Lab"
 
