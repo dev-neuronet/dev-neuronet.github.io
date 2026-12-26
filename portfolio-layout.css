@@ -267,3 +267,163 @@ main h2,
     }
 
 }
+/* Responsive case study layout */
+
+@media (max-width: 700px) {
+
+    main:has(> .layout > .toc) .hero {
+
+        gap: 18px;
+
+        margin-bottom: 24px;
+
+    }
+
+
+    main:has(> .layout > .toc) .hero h1 {
+
+        font-size: clamp(30px, 7.5vw, 38px);
+
+        line-height: 1.15;
+
+    }
+
+
+    main:has(> .layout > .toc) .hero .lead {
+
+        font-size: 16px;
+
+        line-height: 1.65;
+
+    }
+
+
+    main:has(> .layout > .toc) .project-aside {
+
+        padding-left: 14px;
+
+    }
+
+
+    main:has(> .layout > .toc) .project-aside dd {
+
+        font-size: 14px;
+
+    }
+
+
+    main:has(> .layout > .toc) .toc {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    main:has(> .layout > .toc) .toc strong {
+
+        grid-column: 1 / -1;
+
+        font-size: 14px;
+
+    }
+
+
+    main:has(> .layout > .toc) .toc a {
+
+        display: flex;
+
+        align-items: center;
+
+        min-height: 44px;
+
+        padding: 8px 10px;
+
+        font-size: 13px;
+
+        line-height: 1.4;
+
+        border: 1px solid #dce1e8;
+
+        border-radius: 6px;
+
+        background-color: #ffffff;
+
+    }
+
+
+    .layout > .content {
+
+        min-width: 0;
+
+    }
+
+
+    .layout > .content > section {
+
+        margin-bottom: 30px;
+
+        scroll-margin-top: 100px;
+
+    }
+
+
+    .layout > .content > section h2 {
+
+        font-size: 26px;
+
+        line-height: 1.25;
+
+    }
+
+
+    .layout > .content > section > p {
+
+        font-size: 16px;
+
+        line-height: 1.65;
+
+    }
+
+
+    .layout .table-scroll,
+
+    .layout .meal-table-wrap {
+
+        max-width: 100%;
+
+        overflow-x: auto;
+
+    }
+
+
+    .layout .targets button,
+
+    .layout .scenario-buttons button {
+
+        min-height: 44px;
+
+        font-size: 13px;
+
+    }
+
+
+    main:has(> .layout > .toc) .hero a:is(
+        .button,
+        .btn,
+        .primary-button
+    ) {
+
+        min-height: 44px;
+
+        text-align: center;
+
+    }
+
+}
