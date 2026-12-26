@@ -427,3 +427,279 @@ main h2,
     }
 
 }
+
+/* Mobile professional pages */
+
+@media (max-width: 700px) {
+
+
+    /* EXPERIENCE PAGE */
+
+    .timeline .job-panel,
+
+    .education-section .education-card {
+
+        grid-template-columns: 1fr;
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+
+    .timeline .job-meta {
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--border);
+
+        padding-bottom: 10px;
+
+    }
+
+
+    .timeline .job-copy h3 {
+
+        font-size: 21px;
+
+        line-height: 1.3;
+
+    }
+
+
+    .timeline .job-copy li {
+
+        font-size: 15px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .timeline .tags span {
+
+        font-size: 12px;
+
+    }
+
+
+    .timeline .links {
+
+        gap: 10px;
+
+    }
+
+
+    .timeline .links a {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        min-height: 44px;
+
+        font-size: 13px;
+
+    }
+
+
+
+    /* SKILLS PAGE */
+
+    #applied .skill-row {
+
+        grid-template-columns: 1fr;
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+
+    #applied .skill-row h3 {
+
+        font-size: 20px;
+
+    }
+
+
+    #applied .skill-row p {
+
+        font-size: 15px;
+
+        line-height: 1.6;
+
+    }
+
+
+    #applied .proof {
+
+        padding-left: 12px;
+
+    }
+
+
+    .jump a {
+
+        min-height: 44px;
+
+    }
+
+
+    #engineering .foundation-grid,
+
+    #learning .roadmap {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    /* ABOUT PAGE */
+
+    main:has(> .story) .hero {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+
+    main:has(> .story) .hero .lead {
+
+        font-size: 20px;
+
+        line-height: 1.5;
+
+    }
+
+
+    main:has(> .story) .portrait {
+
+        width: min(100%, 240px);
+
+        justify-self: center;
+
+    }
+
+
+    main:has(> .story) .hero .actions {
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    main:has(> .story) .hero .actions a {
+
+        min-height: 44px;
+
+    }
+
+
+    .story,
+
+    .personal,
+
+    .intro-video,
+
+    .principles,
+
+    .education {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .connect {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 20px;
+
+    }
+
+
+    .connect a {
+
+        text-align: center;
+
+        min-height: 44px;
+
+    }
+
+
+
+    /* CONTACT PAGE */
+
+    .contact-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+
+    .contact-primary,
+
+    .resume {
+
+        padding: 20px;
+
+    }
+
+
+    .contact-primary .email {
+
+        font-size: clamp(16px, 4.5vw, 22px);
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    .contact-layout .actions {
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .contact-layout .actions a,
+
+    .contact-layout .actions button {
+
+        min-height: 44px;
+
+        align-items: center;
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+
+    .link-list a {
+
+        min-height: 56px;
+
+    }
+
+}
