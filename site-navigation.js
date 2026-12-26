@@ -99,6 +99,113 @@ navigationItems.forEach(function (item) {
 });
 
 
-navigation.replaceChildren(fragment);
+    navigation.replaceChildren(fragment);
+
+
+    /* Responsive navigation */
+
+    const responsiveStyle =
+        document.createElement("link");
+
+    responsiveStyle.rel = "stylesheet";
+
+    responsiveStyle.href =
+        "site-navigation.css?v=1";
+
+
+    responsiveStyle.addEventListener("load", function () {
+
+        const navBar = navigation.parentElement;
+
+        navigation.id =
+            navigation.id || "site-navigation-links";
+
+        navigation.classList.add("site-menu-links");
+
+
+        const menuButton = document.createElement("button");
+
+        menuButton.type = "button";
+
+        menuButton.className = "site-menu-toggle";
+
+        menuButton.setAttribute(
+            "aria-controls",
+            navigation.id
+        );
+
+
+        const icon = document.createElement("span");
+
+        icon.className = "site-menu-icon";
+
+        icon.setAttribute("aria-hidden", "true");
+
+
+        const label = document.createElement("span");
+
+        menuButton.append(icon, label);
+
+
+        function setMenuOpen(open) {
+
+            navigation.classList.toggle("is-open", open);
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            label.textContent = open ? "Close" : "Menu";
+
+        }
+
+
+        setMenuOpen(false);
+
+
+        menuButton.addEventListener("click", function () {
+
+            setMenuOpen(
+                menuButton.getAttribute("aria-expanded")
+                !== "true"
+            );
+
+        });
+
+
+        navBar.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Escape" &&
+                menuButton.getAttribute("aria-expanded") === "true"
+            ) {
+
+                setMenuOpen(false);
+
+                menuButton.focus();
+
+            }
+
+        });
+
+
+        window.matchMedia("(max-width: 1050px)")
+            .addEventListener("change", function () {
+
+                setMenuOpen(false);
+
+            });
+
+
+        navigation.before(menuButton);
+
+        navBar.classList.add("site-menu-ready");
+
+    }, { once: true });
+
+
+    document.head.appendChild(responsiveStyle);
+
 
 })();
