@@ -49,6 +49,237 @@
 
 <link rel="stylesheet" href="portfolio-layout.css?v=1">
 <script src="site-navigation.js?v=1" defer></script>
+<style>
+
+    /* Mobile nutrition inference studio */
+
+    @media (max-width: 700px) {
+
+        .hero h1 {
+
+            font-size: 34px;
+
+        }
+
+
+        .hero .lead {
+
+            font-size: 16px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .model-meta {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            font-size: 12px;
+
+            gap: 12px;
+
+        }
+
+
+        .studio-head {
+
+            flex-wrap: wrap;
+
+            padding: 16px;
+
+            gap: 8px;
+
+        }
+
+
+        .studio-head h2 {
+
+            font-size: 20px;
+
+        }
+
+
+        .workspace {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+
+        .input-pane,
+
+        .output-pane {
+
+            padding: 16px;
+
+        }
+
+
+        .pane-heading {
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+        }
+
+
+        .pane-heading h3 {
+
+            font-size: 17px;
+
+        }
+
+
+        .drop {
+
+            aspect-ratio: 4 / 3;
+
+            min-height: 210px;
+
+            padding: 16px;
+
+        }
+
+
+        .drop.has-image {
+
+            padding: 0;
+
+        }
+
+
+        .studio .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr) auto;
+
+            gap: 10px;
+
+        }
+
+
+        #example {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .studio .btn {
+
+            font-size: 14px;
+
+            min-height: 44px;
+
+        }
+
+
+        #analyze {
+
+            min-width: 0;
+
+        }
+
+
+        .live-status {
+
+            min-height: 0;
+
+            font-size: 13px;
+
+        }
+
+
+        .calorie {
+
+            padding: 16px;
+
+        }
+
+
+        .calorie-number strong {
+
+            font-size: 48px;
+
+        }
+
+
+        .macro strong {
+
+            font-size: 24px;
+
+        }
+
+
+        .estimate-note {
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .studio-foot {
+
+            padding: 14px 16px;
+
+            gap: 8px;
+
+        }
+
+    }
+
+
+    @media (max-width: 420px) {
+
+        .macros {
+
+            grid-template-columns: 1fr;
+
+            gap: 8px;
+
+        }
+
+
+        .macro {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 12px 16px;
+
+        }
+
+
+        .macro .metric-name {
+
+            font-size: 14px;
+
+        }
+
+
+        .macro strong {
+
+            margin: 0;
+
+            white-space: nowrap;
+
+        }
+
+    }
+
+</style>
 </head>
 
 <body>
