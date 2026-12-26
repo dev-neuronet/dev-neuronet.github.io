@@ -26,7 +26,7 @@ technologies: [
         imageAlt: "Forecasting demonstration using synthetic demand data",
 
         caseStudy: "forecasting.html",
-        demo: "forecast-demo-v3.html"
+        demo: "forecast-demo.html"
     },
 
     {
