@@ -27,47 +27,78 @@
     );
 
 
-    const currentPage =
-        window.location.pathname.split("/").pop()
-        || "index.html";
+const currentPage =
+    window.location.pathname.split("/").pop()
+    || "index.html";
 
 
-    const fragment = document.createDocumentFragment();
+const parentSections = {
+
+    "forecasting.html": "Projects",
+    "nutrition.html": "Projects",
+    "career-outcomes.html": "Projects",
+    "career-services.html": "Projects",
+
+    "forecast-demo-v3.html": "Lab",
+    "nutrition-demo.html": "Lab",
+    "analytics-demo.html": "Lab"
+
+};
 
 
-    navigationItems.forEach(function (item) {
-
-        const existing = existingLinks.find(
-            link => link.textContent.trim() === item.label
-        );
+const fragment = document.createDocumentFragment();
 
 
-        const link = existing
-            ? existing.cloneNode(true)
-            : document.createElement("a");
+navigationItems.forEach(function (item) {
+
+    const existing = existingLinks.find(
+        link => link.textContent.trim() === item.label
+    );
 
 
-        link.href = item.href;
-
-        link.textContent = item.label;
-
-
-        if (currentPage === item.href) {
-
-            link.setAttribute("aria-current", "page");
-
-        } else {
-
-            link.removeAttribute("aria-current");
-
-        }
+    const link = existing
+        ? existing.cloneNode(true)
+        : document.createElement("a");
 
 
-        fragment.appendChild(link);
+    link.href = item.href;
 
-    });
+    link.textContent = item.label;
 
 
-    navigation.replaceChildren(fragment);
+    const isCurrentPage = currentPage === item.href;
+
+    const isParentSection =
+        parentSections[currentPage] === item.label;
+
+
+    link.classList.toggle(
+        "active",
+        (isCurrentPage || isParentSection)
+        && item.label !== "Contact"
+    );
+
+
+    if (isCurrentPage) {
+
+        link.setAttribute("aria-current", "page");
+
+    } else if (isParentSection) {
+
+        link.setAttribute("aria-current", "location");
+
+    } else {
+
+        link.removeAttribute("aria-current");
+
+    }
+
+
+    fragment.appendChild(link);
+
+});
+
+
+navigation.replaceChildren(fragment);
 
 })();
