@@ -1594,3 +1594,12 @@ figcaption {
     }
 
 }
+/* Highlight the current navigation tab */
+
+.studio-header .studio-nav-links
+a[aria-current="page"]:not([href="contact.html"]) {
+
+    background-color: #dce5f5;
+    color: #2855dd;
+
+}
