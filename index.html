@@ -1168,6 +1168,83 @@ body.studio-page {
     }
 
 </style>
+
+    <style>
+
+    /* Mobile footer refinement */
+
+    @media (max-width: 700px) {
+
+        .studio-footer {
+
+            padding: 24px 0 !important;
+
+            margin-top: 30px;
+
+        }
+
+
+        .studio-footer .section-heading {
+
+            flex-direction: column;
+
+            align-items: stretch !important;
+
+            gap: 18px !important;
+
+        }
+
+
+        .studio-footer h3 {
+
+            font-size: 22px !important;
+
+        }
+
+
+        .studio-footer p {
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .studio-footer .hero-actions {
+
+            display: grid !important;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 10px !important;
+
+            width: 100%;
+
+        }
+
+
+        .studio-footer .studio-button {
+
+            font-size: 14px !important;
+
+            min-height: 44px !important;
+
+            padding: 10px 14px !important;
+
+        }
+
+
+        .studio-footer a[href="contact.html"] {
+
+            grid-column: 1 / -1;
+
+        }
+
+    }
+
+</style>
 </head>
 
 <body class="studio-page">
