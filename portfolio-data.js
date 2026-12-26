@@ -129,7 +129,39 @@ technologies: [
         image: "assets/analytics-preview.png",
         imageAlt: "Career services dashboard using synthetic data",
 
-caseStudy: "career-services.html"
+caseStudy: "career-services.html",
+
+demo: "analytics-demo.html",
+
+lab: {
+
+    title: "Analytics Explorer",
+
+    description: "Explore survey responses, student satisfaction and Net Promoter Score through an interactive dashboard using synthetic data.",
+
+    features: [
+
+        "Interactive academic year and topic filters",
+        "Dynamic KPI calculations and visualizations",
+        "Synthetic data for privacy protection"
+
+    ],
+
+    tags: [
+
+        "Business Intelligence",
+        "Data Analytics",
+        "Statistics",
+        "JavaScript",
+        "Data Visualization"
+
+    ],
+
+    caption: "Interactive analytics using synthetic data",
+
+    action: "Launch analytics explorer"
+
+},
     },
 
     {
