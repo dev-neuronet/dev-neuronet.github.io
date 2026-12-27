@@ -10,8 +10,9 @@
 
     <meta
         name="description"
-        content="Debasis Pani's ongoing University of Denver career outcomes research:
-        data integration, outcome classification, missing-data analysis and statistics."
+        content="Debasis Pani's ongoing University of Denver career outcomes analysis:
+        graduate-level data integration, reporting coverage, statistical methodology
+        and institutional decision support."
     >
 
     <title>Student Career Outcomes Intelligence | Debasis Pani</title>
@@ -1084,9 +1085,9 @@
 <h1>Student Career Outcomes Intelligence</h1>
 
 <p class="lead">
-    Investigating graduate career outcomes, internship
-    participation and student engagement through
-    statistical analysis.
+    Analyzing graduate career outcomes, internship participation
+    and career service engagement while accounting for differences
+    in reporting coverage across academic cohorts.
 </p>
 
                 <a class="primary-button" href="#methods-explorer">
@@ -1150,11 +1151,11 @@
 
                 <strong>In this case study</strong>
 
-                <a href="#objective">Research objective</a>
+                <a href="#objective">Analytical objective</a>
                 <a href="#integration">Data integration</a>
                 <a href="#classification">Outcome classification</a>
                 <a href="#methods-explorer">Interactive methodology</a>
-                <a href="#analysis">Research methodology</a>
+                <a href="#analysis">Statistical methodology</a>
                 <a href="#progress">My contribution</a>
                 <a href="#value">Institutional value</a>
 
@@ -1167,19 +1168,20 @@
 
                 <section id="objective">
 
-                    <h2>Understanding what happens after graduation</h2>
+                    <h2>Understanding graduate career outcomes</h2>
 
                     <p>
-                        Reliable career outcome information helps universities evaluate
-                        their student support services, identify gaps in reporting and
-                        make better-informed institutional decisions.
+                        The objective is to understand how internship participation,
+                        career service engagement and academic characteristics
+                        relate to reported post-graduation career outcomes.
                     </p>
 
                     <p>
-                        This project builds on earlier University of Denver research.
-                        My current work extends that analysis using newer data,
-                        additional academic cohorts and a broader institutional
-                        perspective.
+                        As part of my Data Analyst role, I am extending earlier
+                        institutional research using newer records and a broader
+                        multi-cohort analytical framework. A central challenge
+                        is distinguishing differences in outcomes from differences
+                        in how successfully those outcomes are captured.
                     </p>
 
                     <div class="grid-three">
@@ -1189,8 +1191,8 @@
                             <h3>Academic context</h3>
 
                             <p>
-                                How do outcomes differ across degree levels,
-                                colleges and graduation cohorts?
+                                How do reported outcomes and data coverage differ
+                                across degree levels, colleges and graduation cohorts?
                             </p>
 
                         </article>
@@ -1200,8 +1202,8 @@
                             <h3>Career preparation</h3>
 
                             <p>
-                                How is internship participation associated with
-                                observed post-graduation outcomes?
+                                How does recorded internship participation relate
+                                to outcome availability and positive outcomes?
                             </p>
 
                         </article>
@@ -1211,8 +1213,8 @@
                             <h3>Service engagement</h3>
 
                             <p>
-                                Which patterns appear when career service
-                                participation and outcome knowledge are compared?
+                                Do graduates with recorded career service engagement
+                                differ in reporting coverage or known outcomes?
                             </p>
 
                         </article>
@@ -1223,8 +1225,9 @@
 
                         <strong>Research principle:</strong>
 
-                        A poorly documented outcome is not necessarily an unsuccessful
-                        outcome. Missing information must be analyzed separately.
+                        Missing outcome information is not evidence of an unsuccessful
+                        outcome. Outcome availability and outcome status must be
+                        analyzed separately.
 
                     </div>
 
@@ -1238,9 +1241,10 @@
                     <h2>Building an analytical dataset</h2>
 
                     <p>
-                        Integrate academic, career outcome and engagement records
-                        using consistent identifiers, cohort definitions and
-                        validated business rules.
+                        The analysis combines academic records, graduate outcomes and
+                        career engagement data. Consistent identifiers, cohort
+                        definitions and outcome rules are essential to constructing
+                        comparable graduate-level measures.
                     </p>
 
                     <div class="architecture">
@@ -1290,8 +1294,8 @@
                             <strong>Data preparation and integration</strong>
 
                             <p>
-                                Standardization · Missing values · Duplicate handling
-                                · Join validation
+                                Identifier standardization · Missing values · Duplicate
+                                resolution · Join cardinality checks
                             </p>
 
                         </div>
@@ -1303,8 +1307,8 @@
                             <strong>Consistent analysis definitions</strong>
 
                             <p>
-                                Cohort assignment · Outcome classification
-                                · Engagement groups
+                                Graduate-level unit of analysis · Cohort assignment
+                                · Outcomes · Engagement indicators
                             </p>
 
                         </div>
@@ -1329,13 +1333,48 @@
 
                     </div>
 
+                    <div class="grid-three" style="margin-top: 14px;">
+
+                        <article class="panel">
+                            <h3>Record linkage</h3>
+                            <p>
+                                Standardize identifiers, examine unmatched
+                                records and check join cardinality. Aggregate
+                                event records at the relevant graduate level
+                                before joining when appropriate.
+                            </p>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Academic grouping</h3>
+                            <p>
+                                Account for students with multiple majors.
+                                Overall cohort totals should count graduates
+                                once within the defined cohort, while
+                                program-level groups may overlap.
+                            </p>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Engagement coverage</h3>
+                            <p>
+                                Derive indicators from recorded internships
+                                and career engagement. No matched event
+                                does not necessarily establish that a student
+                                never participated.
+                            </p>
+                        </article>
+
+                    </div>
+
                     <div class="callout">
 
                         <strong>Data quality:</strong>
 
-                        Students may have multiple academic or engagement records.
-                        Check record uniqueness and join cardinality before
-                        calculating graduate-level metrics.
+                        Students can have multiple majors and engagement records.
+                        A one-to-many join can inflate graduate counts unless
+                        records are aggregated or resolved at the intended
+                        analytical grain before metrics are calculated.
 
                     </div>
 
@@ -1349,9 +1388,10 @@
                     <h2>Standardizing career outcomes</h2>
 
                     <p>
-                        Four outcome categories support consistent comparisons.
-                        Unknown outcomes remain visible rather than being treated
-                        as negative outcomes or silently removed.
+                        The analysis maps outcomes into four mutually exclusive categories
+                        using consistent project definitions. Unknown outcomes are
+                        retained in the cohort denominator and treated separately
+                        from recorded non-positive outcomes.
                     </p>
 
                     <div class="grid-two">
@@ -1405,8 +1445,9 @@
                             </h3>
 
                             <p>
-                                Graduates for whom a post-graduation outcome
-                                is not known.
+                                Graduates for whom a post-graduation outcome is not
+                                known. This reflects missing information, not
+                                an unsuccessful career outcome.
                             </p>
 
                         </article>
@@ -1426,9 +1467,11 @@
 <div data-portfolio-video="careerOutcomes" hidden></div>
 
                     <p>
-                        A cohort may appear to have stronger career outcomes simply
-                        because more of its graduates have a recorded outcome.
-                        Compare knowledge rates and positive outcomes separately.
+                        The same observed positive outcome rate among graduates with
+                        known outcomes can coexist with very different reporting
+                        coverage. The fictional comparison below demonstrates why
+                        recorded positives, outcome knowledge and positive outcomes
+                        among known graduates answer different questions.
                     </p>
 
                     <div class="explorer">
@@ -1451,7 +1494,7 @@
                         </div>
 
                         <div class="scenario-buttons"
-                             aria-label="Select hypothetical scenario" hidden>
+                             role="group" aria-label="Select hypothetical scenario" hidden>
 
                             <button type="button"
                                     data-scenario="0"
@@ -1716,8 +1759,9 @@
                             <h3>Knowledge rate</h3>
 
                             <p>
-                                Measures how many graduates have an outcome recorded,
-                                including those seeking or not seeking.
+                                Measures reporting coverage: graduates with a known
+                                outcome, including those seeking or not seeking,
+                                divided by the entire cohort.
                             </p>
 
                             <div class="formula">
@@ -1731,8 +1775,10 @@
                             <h3>Positive outcome rate among known</h3>
 
                             <p>
-                                Measures the positive share of graduates whose
-                                outcomes are known, using this project's definition.
+                                Measures the positive share among graduates with known
+                                outcomes. This project's definition includes all
+                                three known categories in the denominator. When
+                                none are known, the rate is undefined.
                             </p>
 
                             <div class="formula">
@@ -1743,6 +1789,49 @@
 
                     </div>
 
+                    <div class="callout">
+
+                        <strong>Relationship between the measures:</strong>
+
+                        The recorded positive share of all graduates equals
+                        the knowledge rate multiplied by the positive rate
+                        among known outcomes, when both are expressed as
+                        proportions. It is not an estimate of the true
+                        positive outcome rate when outcomes are missing.
+
+                    </div>
+
+                    <div class="panel" style="margin-top: 14px;">
+
+                        <h3>Missing-outcome sensitivity: fictional example</h3>
+
+                        <p>
+                            In the explorer's first scenario, Cohort A has
+                            72 recorded positive outcomes and 20 unknown
+                            outcomes among 100 fictional graduates. If all
+                            unknown outcomes are non-positive, the total
+                            positive share would be 72%. If all unknown
+                            outcomes are positive, it would be 92%.
+                        </p>
+
+                        <div class="formula">
+                            Lower bound = Positive / Total
+                        </div>
+
+                        <div class="formula">
+                            Upper bound = (Positive + Unknown) / Total
+                        </div>
+
+                        <p style="margin-top: 12px;">
+                            These are illustrative worst-case bounds,
+                            not confidence intervals or university findings.
+                            They require no assumption about the distribution
+                            of missing outcomes, but assume recorded outcomes
+                            are correctly classified.
+                        </p>
+
+                    </div>
+
                 </section>
 
 
@@ -1750,11 +1839,13 @@
 
                 <section id="analysis">
 
-                    <h2>Research methodology</h2>
+                    <h2>Statistical methodology</h2>
 
                     <p>
-                        The analytical framework connects group-level comparisons
-                        to data quality, uncertainty and interpretation.
+                        The analysis begins with descriptive comparisons and separates
+                        outcome knowledge from positive outcome status. The next
+                        phase will evaluate whether observed differences persist
+                        under appropriate statistical comparisons.
                     </p>
 
                     <ul class="research-list">
@@ -1764,8 +1855,10 @@
                             <strong>Descriptive analysis</strong>
 
                             <span>
-                                Outcome distributions, knowledge rates and
-                                missing-data patterns across graduate groups.
+                                Summarize outcome counts, knowledge rates and
+                                positive shares among known graduates. Show
+                                denominators alongside rates so group size and
+                                coverage remain visible.
                             </span>
 
                         </li>
@@ -1775,8 +1868,10 @@
                             <strong>Academic segmentation</strong>
 
                             <span>
-                                Comparisons by degree level, college and
-                                graduation cohort using consistent denominators.
+                                Compare degree levels, colleges and graduation
+                                cohorts using consistent outcome definitions.
+                                Examine subgroup patterns before interpreting
+                                pooled comparisons.
                             </span>
 
                         </li>
@@ -1786,9 +1881,9 @@
                             <strong>Career engagement</strong>
 
                             <span>
-                                Compare internship participation and service
-                                engagement with both outcome knowledge and
-                                recorded positive outcomes.
+                                Compare recorded internship and service engagement
+                                groups separately for outcome knowledge and
+                                positive outcomes among known graduates.
                             </span>
 
                         </li>
@@ -1798,8 +1893,38 @@
                             <strong>Statistical inference</strong>
 
                             <span>
-                                Planned hypothesis tests and effect-size estimates,
-                                subject to sample size and appropriate assumptions.
+                                Planned: test the association between engagement
+                                and outcome availability separately from the
+                                association with positive outcomes among known
+                                graduates. Consider chi-square tests or Fisher's
+                                exact test for suitable two-by-two tables.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Effect sizes and uncertainty</strong>
+
+                            <span>
+                                Planned: report percentage-point differences,
+                                confidence intervals and group sample sizes.
+                                Interpret statistical significance alongside
+                                the practical size of observed differences.
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <strong>Confounding and selection</strong>
+
+                            <span>
+                                Planned: compare within degree levels and
+                                cohorts and assess whether adjusted models
+                                are appropriate. Missing outcomes may be
+                                systematically related to engagement or
+                                actual career status.
                             </span>
 
                         </li>
@@ -1809,8 +1934,9 @@
                             <strong>Longitudinal analysis</strong>
 
                             <span>
-                                Planned comparisons across multiple years as
-                                additional compatible records become available.
+                                Planned: compare multiple years as compatible
+                                records become available, using comparable
+                                cohort definitions and follow-up windows.
                             </span>
 
                         </li>
@@ -1821,10 +1947,10 @@
 
                         <strong>Interpretation:</strong>
 
-                        Differences in observed outcomes may reflect reporting
-                        coverage, selection effects and confounding variables.
-                        An association between engagement and outcomes is not
-                        evidence of causation on its own.
+                        Differences may reflect reporting coverage, self-selection,
+                        academic characteristics or other confounders. Statistical
+                        significance alone cannot establish causality, and restricting
+                        comparisons to known outcomes may introduce selection bias.
 
                     </div>
 
@@ -1838,33 +1964,39 @@
                     <h2>My contribution and current progress</h2>
 
                     <p>
-                        The project extends previous institutional research.
-                        My contribution focuses on preparing newer data,
-                        implementing consistent definitions and developing
-                        analytical comparisons across academic and engagement groups.
+                        My contribution focuses on building a consistent analytical
+                        dataset, defining outcome and engagement measures and
+                        examining their relationships across academic groups.
+                        The project is ongoing; inferential results and multi-year
+                        conclusions are not presented as completed findings.
                     </p>
 
                     <div class="grid-two">
 
                         <article class="progress-card">
 
-                            <h3>Initial work</h3>
+                            <h3>Work completed to date</h3>
 
                             <ul>
 
                                 <li>
-                                    Data preparation, standardization and
-                                    integration.
+                                    Prepared, cleaned and standardized academic,
+                                    outcome and engagement records.
                                 </li>
 
                                 <li>
-                                    Outcome classification and missing-data
-                                    analysis.
+                                    Applied a consistent four-category outcome
+                                    framework and analyzed missing outcomes.
                                 </li>
 
                                 <li>
-                                    Descriptive comparisons across academic
-                                    and career engagement characteristics.
+                                    Compared knowledge rates and positive outcome
+                                    rates across academic and engagement groups.
+                                </li>
+
+                                <li>
+                                    Investigated multiple-major records and
+                                    graduate-level counting definitions.
                                 </li>
 
                             </ul>
@@ -1873,22 +2005,23 @@
 
                         <article class="progress-card planned">
 
-                            <h3>Next phase</h3>
+                            <h3>Planned next phase</h3>
 
                             <ul>
 
                                 <li>
-                                    Deeper event-level engagement analysis.
+                                    Extend event-level engagement analysis, including
+                                    participation frequency and event categories.
                                 </li>
 
                                 <li>
-                                    Statistical testing and effect-size
-                                    interpretation.
+                                    Evaluate suitable hypothesis tests, effect sizes,
+                                    uncertainty and potential selection bias.
                                 </li>
 
                                 <li>
-                                    Multi-year comparisons as additional
-                                    data becomes available.
+                                    Align cohort definitions and reporting windows
+                                    for multi-year comparisons.
                                 </li>
 
                             </ul>
@@ -1919,9 +2052,10 @@
                     <h2>Supporting institutional decisions</h2>
 
                     <p>
-                        The intended value is to strengthen understanding of
-                        career outcomes and help stakeholders decide where
-                        further research or improved data collection is needed.
+                        The intended value is to help university stakeholders distinguish
+                        gaps in career outcome reporting from differences in
+                        observed outcomes and identify where further investigation
+                        or improved data collection would be useful.
                     </p>
 
                     <div class="grid-three">
@@ -1931,8 +2065,8 @@
                             <h3>Better visibility</h3>
 
                             <p>
-                                Identify where outcome information is available
-                                and where reporting gaps remain.
+                                Identify groups with lower reporting coverage and
+                                prioritize improvements in outcome collection.
                             </p>
 
                         </article>
@@ -1942,8 +2076,9 @@
                             <h3>Program evaluation</h3>
 
                             <p>
-                                Support evidence-informed evaluation of career
-                                development services and student engagement.
+                                Support evidence-informed review of career services
+                                without attributing differences to participation
+                                alone.
                             </p>
 
                         </article>
@@ -1953,8 +2088,8 @@
                             <h3>Research continuity</h3>
 
                             <p>
-                                Establish consistent definitions and methods
-                                for subsequent cohort comparisons.
+                                Maintain consistent metrics, analysis definitions
+                                and comparable follow-up windows for future cohorts.
                             </p>
 
                         </article>
@@ -1965,10 +2100,10 @@
 
                         <strong>Public portfolio scope:</strong>
 
-                        This ongoing research case study describes methodology
-                        and intended institutional value, not confidential findings.
-                        No student-level records or personally identifiable
-                        information are disclosed.
+                        This ongoing case study describes analytical methodology
+                        and intended institutional value. All public explorer
+                        counts are fictional. No internal findings, student-level
+                        records or personally identifiable information are disclosed.
 
                     </div>
 
@@ -2067,7 +2202,7 @@
                     unknown: 100
                 },
 
-                heading: "No recorded outcomes means no known-outcome rate.",
+                heading: "No known outcomes: the conditional positive rate is undefined.",
 
                 explanation:
                     " Cohort B has no known outcomes, so its positive rate among " +
