@@ -195,7 +195,61 @@ main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:1
 <section id="forecasting"><div class="section-header"><h2>Forecasting methodology</h2><p>Rather than applying a single model across all items, the engine routes demand series to eligible candidates based on their behavior.</p></div>
 <div class="panel table-scroll"><table class="routing"><thead><tr><th scope="col">Demand behavior</th><th scope="col">Occurrence rate*</th><th scope="col">Eligible strategies</th></tr></thead><tbody><tr><td>Extremely intermittent</td><td>0–&lt;25%</td><td>Zero-demand baseline vs two-stage XGBoost</td></tr><tr><td>Intermittent</td><td>25–&lt;50%</td><td>Two-stage XGBoost</td></tr><tr><td>Mixed demand</td><td>50–&lt;75%</td><td>Seven regular-demand candidates plus two-stage XGBoost</td></tr><tr><td>Regular demand</td><td>75–100%</td><td>Seven regular-demand candidates</td></tr></tbody></table></div>
 <p class="caption">*Occurrence rate = proportion of weeks with nonzero demand. The bands shown are the routing configuration of the public synthetic demonstration.</p>
-<div class="model-groups"><article class="mini-card"><h3>Final regular-demand candidates</h3><div class="chips"><span>Last Value</span><span>Recent Mean</span><span>SES</span><span>Holt Trend</span><span>ARIMA</span><span>SARIMA</span><span>XGBoost</span></div><p style="margin-top:12px">Simple baselines, classical statistical models and a global feature-based model compete where eligible.</p></article><article class="mini-card"><h3>Initial model exploration</h3><p>The broader research phase also explored seasonal naive, drift, damped Holt, Holt-Winters and intermittent-demand methods including Croston, SBA and TSB before narrowing the final regular-demand candidate set.</p></article></div>
+<div class="model-groups">
+
+    <article class="mini-card">
+
+        <h3>Final regular-demand candidates</h3>
+
+        <div class="chips">
+
+            <span>Last Value</span>
+            <span>Recent Mean</span>
+            <span>SES</span>
+            <span>Holt Trend</span>
+            <span>ARIMA</span>
+            <span>SARIMA</span>
+            <span>XGBoost</span>
+
+        </div>
+
+        <p style="margin-top: 12px;">
+            Simple baselines, classical statistical models
+            and a global feature-based model compete where
+            eligible.
+        </p>
+
+    </article>
+
+
+    <article class="mini-card">
+
+        <h3>Why 14 models became seven</h3>
+
+        <p>
+            I evaluated forecasting accuracy, model diversity,
+            processing time and computational requirements
+            before narrowing the regular-demand model library.
+        </p>
+
+        <p style="margin-top: 12px;">
+            Seasonal Naive and Drift added limited incremental
+            value. Damped Holt overlapped with Holt Trend,
+            while Holt-Winters introduced additional fitting
+            costs. SARIMA remained as a flexible seasonal
+            forecasting approach.
+        </p>
+
+        <p style="margin-top: 12px;">
+            Croston, SBA and TSB were replaced by a dedicated
+            two-stage approach for intermittent demand.
+            The final model library balanced forecasting
+            performance, scalability and maintainability.
+        </p>
+
+    </article>
+
+</div>
 <h3 style="font-size:21px;letter-spacing:-.5px;margin:25px 0 10px">Two-stage forecasting for intermittent demand</h3>
 <div class="two-stage"><article class="mini-card"><h3>Stage 1 · Occurrence</h3><p>XGBoost classification estimates whether demand is likely to occur.</p></article><div class="join" aria-hidden="true">→</div><article class="mini-card"><h3>Stage 2 · Quantity</h3><p>XGBoost regression estimates quantity on positive-demand observations.</p></article><div class="join" aria-hidden="true">→</div><article class="mini-card"><h3>Threshold gate</h3><p>Return the quantity forecast when the occurrence probability meets the threshold; otherwise predict zero.</p></article></div>
 <p class="body-copy">Separating demand occurrence from positive-demand quantity addresses a fundamental difficulty of sparse demand: many weeks have no transactions, but the weeks when demand occurs still need useful quantity estimates.</p>
