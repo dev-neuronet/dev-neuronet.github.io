@@ -1744,13 +1744,34 @@ necessarily improve generalization.
                     </section>
 
                     <section id="limitations">
-                        <h2>What the average error hides</h2>
-                        <p>
-                            Performance was not uniform across meals. The model tended to
-                            overestimate lower-calorie meals and underestimate higher-calorie meals.
-                            In one held-out example, a meal labeled 1,013 kcal was predicted at 638
-                            kcal, an underestimate of about 375 kcal.
-                        </p>
+<h2>Error analysis & model limitations</h2>
+
+<p>
+    Overall test MAE provides a useful performance
+    summary, but it does not reveal how prediction
+    errors vary across different nutritional ranges.
+</p>
+
+<p>
+    The model tended to overestimate lower-calorie
+    meals and underestimate higher-calorie meals.
+    This pattern is consistent with regression
+    toward the mean, although its underlying cause
+    requires further investigation.
+</p>
+
+<p>
+    For the 38 test meals exceeding 600 kcal,
+    calorie MAE was approximately three times
+    the overall test MAE.
+</p>
+
+<p>
+    In one held-out example, a meal containing
+    1,013 kcal was predicted at 638 kcal,
+    highlighting the limitations of estimating
+    nutritional quantities from visual information alone.
+</p>
                         <div class="error-grid">
                             <article>
                                 <h3>All held-out test images</h3>
