@@ -352,6 +352,78 @@ main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:1
 </p>
    <div class="cutoffs" aria-label="Example chronological evaluation workflow"><div>Training + rolling validation</div><div>13-week holdout</div><div>65-week future forecast</div></div><p class="caption">Chronological process; block widths illustrate the sequence, not duration to scale.</p>
 <div class="highlight"><strong>Key finding:</strong> No single model performed best for every demand pattern. The framework selects models based on measured performance rather than assuming that the most complex algorithm is always superior.</div>
+<h3 style="font-size: 21px; margin-top: 28px;">
+
+    Model Selection in Practice
+
+</h3>
+
+<p class="body-copy">
+
+    The following example demonstrates how the combined
+    ranking approach can produce a different model
+    selection decision than relying on RMSE alone.
+
+</p>
+
+<div class="panel table-scroll">
+
+    <table class="routing">
+
+        <thead>
+
+            <tr>
+                <th>Model</th>
+                <th>RMSE</th>
+                <th>WAPE</th>
+                <th>Combined Rank</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>Holt Trend</td>
+                <td>21.83</td>
+                <td>18.55%</td>
+                <td style="color: #08785a; font-weight: 700;">
+                    2.0 · Selected
+                </td>
+            </tr>
+
+            <tr>
+                <td>SARIMA</td>
+                <td>21.38</td>
+                <td>19.65%</td>
+                <td>2.5</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<p class="body-copy">
+
+    Although SARIMA achieved the lowest RMSE,
+    Holt Trend achieved the lowest WAPE and
+    a better combined rank across the two metrics.
+
+    This illustrates why model selection should
+    reflect multiple evaluation criteria rather
+    than a single error metric.
+
+</p>
+
+<p class="caption">
+
+    Results from rolling cross-validation on the public
+    synthetic regular-demand benchmark.
+    These are not Hercules Industries performance figures.
+
+</p>
 </section>
 <section id="segmentation"><div class="section-header"><h2>Inventory segmentation</h2><p>Forecasting estimates future demand. Segmentation helps distinguish the way different items should be managed.</p></div>
 <div class="triple"><article class="mini-card"><h3>Demand intelligence</h3><p>Purchasing frequency, variability, historical demand and occurrence patterns.</p></article><article class="mini-card"><h3>Supply intelligence</h3><p>Supply-related and operational characteristics of the inventory.</p></article><article class="mini-card"><h3>Business intelligence</h3><p>Existing business classifications and inventory management priorities.</p></article></div>
