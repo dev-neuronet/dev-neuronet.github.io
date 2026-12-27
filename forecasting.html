@@ -326,7 +326,31 @@ main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:1
 <section id="validation"><div class="section-header"><h2>Model validation and selection</h2><p>Preserving time order was essential to evaluate model performance without training on future observations.</p></div>
 <div class="workflow"><article><strong>Rolling validation</strong><p>Compare eligible models on chronological 13-week forecast windows. Use the same validation periods for each competing model within a series.</p></article><article><strong>Recursive features</strong><p>Forecast weeks sequentially, updating dependent lag features using previous predictions rather than actual future demand.</p></article><article><strong>Rank-based selection</strong><p>Rank models on RMSE and WAPE, then combine the ranks with equal weighting. Lower combined rank is preferred.</p></article><article><strong>Final backtesting</strong><p>Check performance on a separate 13-week holdout without using those results to select the winner.</p></article><article><strong>Future forecast</strong><p>Refit with available history after evaluation, then produce a 65-week demand forecast.</p></article></div>
 <div class="formula" aria-label="Combined ranking formula"><div><strong>50%</strong>RMSE rank</div><div class="plus" aria-hidden="true">+</div><div><strong>50%</strong>WAPE rank</div><div class="plus" aria-hidden="true">=</div><div><strong>Combined</strong>model rank</div></div>
-<div class="cutoffs" aria-label="Example chronological evaluation workflow"><div>Training + rolling validation</div><div>13-week holdout</div><div>65-week future forecast</div></div><p class="caption">Chronological process; block widths illustrate the sequence, not duration to scale.</p>
+<p class="body-copy">
+
+    <strong>Why RMSE and WAPE?</strong>
+
+    RMSE penalizes larger individual forecasting errors,
+    while WAPE measures total absolute forecast error
+    relative to observed demand.
+
+    Combining these metrics evaluates both the magnitude
+    of individual forecasting errors and overall
+    demand-relative performance.
+
+</p>
+
+<p class="body-copy">
+
+    Instead of averaging the raw metric values, I ranked
+    competing models separately using RMSE and WAPE.
+
+    This avoids directly combining metrics with different
+    scales and units, while giving both evaluation
+    criteria equal importance.
+
+</p>
+   <div class="cutoffs" aria-label="Example chronological evaluation workflow"><div>Training + rolling validation</div><div>13-week holdout</div><div>65-week future forecast</div></div><p class="caption">Chronological process; block widths illustrate the sequence, not duration to scale.</p>
 <div class="highlight"><strong>Key finding:</strong> No single model performed best for every demand pattern. The framework selects models based on measured performance rather than assuming that the most complex algorithm is always superior.</div>
 </section>
 <section id="segmentation"><div class="section-header"><h2>Inventory segmentation</h2><p>Forecasting estimates future demand. Segmentation helps distinguish the way different items should be managed.</p></div>
