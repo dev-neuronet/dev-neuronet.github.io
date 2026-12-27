@@ -23,6 +23,14 @@ main{max-width:1370px;margin:auto;padding:45px 30px 80px}.breadcrumb{font-size:1
 
 <link rel="stylesheet" href="portfolio-layout.css?v=1">
 <script src="site-navigation.js?v=1" defer></script>
+
+<!-- Portfolio video component -->
+
+<link rel="stylesheet" href="portfolio-video.css">
+
+<script src="portfolio-videos.js" defer></script>
+
+<script src="portfolio-video-player.js" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="Portfolio navigation"><div class="nav-inner"><a class="brand" href="index.html">Debasis Pani<span>.</span></a><div class="nav-links"><a href="projects.html">Work</a><a href="lab.html">Lab</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a class="active" aria-current="page" href="about.html">About</a><a href="contact.html">Contact</a></div></div></nav>
@@ -42,7 +50,11 @@ main{max-width:1370px;margin:auto;padding:45px 30px 80px}.breadcrumb{font-size:1
 <div><!-- Insert accessible video player and transcript here. --></div>
 </section>
 
-<section class="story" aria-labelledby="story-title"><div><h2 id="story-title">How I got here</h2></div><div class="story-copy">
+<section class="story" aria-labelledby="story-title"><div><h2 id="story-title">How I got here</h2>
+<!-- Professional journey video -->
+
+<div data-portfolio-video="personalJourney" hidden></div>
+</div><div class="story-copy">
 <p>My background is in electronics and telecommunications engineering. I started out with Nokia Siemens Networks and Huawei, then spent much of my career at du in the United Arab Emirates, working with enterprise systems, service operations and technical teams.</p>
 <p>I enjoyed figuring out why systems behaved the way they did. Investigating incidents, monitoring service performance and automating routine work often meant making sense of incomplete information. That experience made me curious about what we could learn from the data those systems produced.</p>
 <p>In 2025, I moved to the United States to pursue my master’s degree. During my internship at Hercules Industries, I worked on <a href="forecasting.html">inventory intelligence</a>, using demand forecasting and machine learning to help inform inventory planning. Presenting the project to business leaders and receiving the <strong>Best Internship Project Award</strong> was a rewarding moment in my transition into data science.</p>
