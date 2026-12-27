@@ -11,6 +11,11 @@
 
     <title>Career Services Analytics | Debasis Pani</title>
 
+    <meta name="description"
+          content="Career services analytics case study by Debasis Pani.
+          Qualtrics survey data, KPI development, Tableau reporting,
+          Python text mining and sentiment analysis.">
+
     <style>
 
         :root {
@@ -692,9 +697,9 @@
 <h1>Career Services Analytics</h1>
 
 <p class="lead">
-    Developed interactive dashboards and analyzed survey
-    feedback using business intelligence and natural
-    language processing.
+    Developed Tableau dashboards and Python-based text analysis
+    to examine satisfaction, recommendation scores and written
+    feedback from university career services surveys.
 </p>
 
 <a class="primary-button" href="#dashboard">
@@ -747,7 +752,7 @@
 
                 <strong>KPI Analytics</strong>
 
-                <span>Satisfaction and recommendation metrics</span>
+                <span>Satisfaction, NPS and response distributions</span>
 
             </div>
 
@@ -755,7 +760,7 @@
 
                 <strong>Text Analytics</strong>
 
-                <span>Qualitative survey feedback</span>
+                <span>Written feedback and sentiment analysis</span>
 
             </div>
 
@@ -763,7 +768,7 @@
 
                 <strong>Interactive BI</strong>
 
-                <span>Tableau dashboard development</span>
+                <span>Tableau reporting and academic-year filters</span>
 
             </div>
 
@@ -804,65 +809,45 @@
                     <h2>Understanding the student experience</h2>
 
                     <p>
-
-                        Career development teams collect feedback from
-                        students to understand the effectiveness of advising,
-                        identify opportunities for improvement and support
-                        better-informed service decisions.
-
+                        How can a career services team understand what
+                        students value, where their experience differs and
+                        which aspects of the service may need attention?
                     </p>
 
                     <p>
-
-                        My work focuses on organizing survey data,
-                        defining analytical metrics and transforming
-                        student feedback into interactive visualizations
-                        that stakeholders can explore.
-
+                        My work as a Data Analyst at the University of Denver
+                        combines survey-based performance measurement with
+                        exploratory analysis of written feedback. The aim is
+                        to make the information easier to compare and interpret
+                        without treating survey ratings as a complete measure
+                        of service effectiveness.
                     </p>
-
 
                     <div class="grid-three">
 
                         <article class="panel">
-
                             <h3>Student satisfaction</h3>
-
                             <p>
-
-                                Analyze satisfaction ratings and
-                                differences across service topics.
-
+                                Compare valid satisfaction ratings across
+                                career service topics and time periods.
                             </p>
-
                         </article>
 
-
                         <article class="panel">
-
-                            <h3>Service performance</h3>
-
+                            <h3>Recommendation</h3>
                             <p>
-
-                                Understand response patterns and
-                                recommendation metrics.
-
+                                Examine Net Promoter Score (NPS) and the
+                                distribution of recommendation responses.
                             </p>
-
                         </article>
 
-
                         <article class="panel">
-
                             <h3>Qualitative feedback</h3>
-
                             <p>
-
-                                Explore recurring themes, sentiment
-                                and opportunities for improvement.
-
+                                Explore open-ended responses to understand
+                                experiences that numerical ratings alone
+                                may not explain.
                             </p>
-
                         </article>
 
                     </div>
@@ -878,8 +863,9 @@
 
                     <p>
 
-                        The analytical workflow combines structured
-                        survey metrics with unstructured feedback.
+                        I use Python and Pandas to prepare structured survey fields
+                        and open-ended responses, then organize the resulting
+                        measures for interactive reporting in Tableau.
 
                     </p>
 
@@ -895,7 +881,7 @@
                             <p>
 
                                 Satisfaction ratings · Service topics
-                                · Recommendation scores · Written feedback
+                                · Recommendation scores · Open-ended feedback
 
                             </p>
 
@@ -911,7 +897,7 @@
 
                             <p>
 
-                                Python · Pandas · Cleaning
+                                Python · Pandas · Data types
                                 · Missing values · Standardization
 
                             </p>
@@ -946,8 +932,8 @@
                                 <p>
 
                                     Text preprocessing
-                                    · Sentiment analysis
-                                    · Recurring feedback themes
+                                    · TextBlob sentiment polarity
+                                    · Word frequencies and feedback exploration
 
                                 </p>
 
@@ -975,6 +961,58 @@
 
                     </div>
 
+                    <div class="grid-three" style="margin-top:20px;">
+
+                        <article class="panel">
+
+                            <h3>Unit of analysis</h3>
+
+                            <p>
+                                Treat a survey response as a record, not as
+                                a unique student. Check the available record
+                                identifiers and distinguish duplicate records
+                                from legitimate repeat responses.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Data quality</h3>
+
+                            <p>
+                                Standardize service categories, check rating
+                                and recommendation ranges, and distinguish
+                                missing values from valid answers. Use the
+                                valid responses for each metric separately.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <h3>Reporting periods</h3>
+
+                            <p>
+                                Group survey reporting dates into academic
+                                years running from July through June.
+                                For example, July 2025 through June 2026
+                                belongs to the 2025–26 academic year.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="callout">
+                        <strong>Data modeling consideration:</strong>
+                        Multiple written responses can belong to one survey
+                        record. When analyzing individual feedback prompts,
+                        keep the survey-level metrics separate so that
+                        expanding text responses does not multiply survey
+                        counts or distort satisfaction and NPS.
+                    </div>
+
                 </section>
 
 
@@ -983,44 +1021,81 @@
                 <section id="dashboard">
 
                     <h2>Dashboard design and reporting</h2>
+
                     <!-- Analytics engineering video -->
 
-<div data-portfolio-video="careerServices" hidden></div>
+                    <div data-portfolio-video="careerServices" hidden></div>
 
                     <p>
-
-                        This public demonstration recreates the analytical
-                        concepts behind the dashboard using fictional
-                        survey responses.
-
+                        I developed interactive Tableau dashboards to
+                        organize survey measures by academic year and
+                        service topic. The reporting approach connects
+                        aggregate KPIs to the underlying response
+                        distributions and written feedback.
                     </p>
-
 
                     <figure class="dashboard">
 
                         <img
                             src="assets/analytics-preview.png"
-                            alt="Synthetic career services analytics dashboard"
+                            alt="Synthetic career services analytics dashboard showing satisfaction, recommendation and response distributions"
                             loading="lazy"
                         >
 
                         <figcaption>
-
-                            Synthetic dashboard demonstration.
-                            No confidential university data is presented.
-
+                            Public demonstration using fictional survey
+                            responses. This is not a screenshot of the
+                            confidential university dashboard.
                         </figcaption>
 
                     </figure>
-<div class="dashboard-actions">
 
-    <a class="primary-button" href="analytics-demo.html">
-        Explore interactive dashboard →
-    </a>
+                    <div class="dashboard-actions">
 
-</div>
+                        <a class="primary-button" href="analytics-demo.html">
+                            Explore interactive dashboard →
+                        </a>
 
+                    </div>
 
+                    <div class="grid-three" style="margin-top:24px;">
+
+                        <article class="panel">
+                            <h3>KPI overview</h3>
+                            <p>
+                                Present response counts, average satisfaction
+                                and NPS together so visitors can interpret
+                                summary metrics alongside feedback volume.
+                            </p>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Interactive filtering</h3>
+                            <p>
+                                Explore service categories and academic
+                                years. Compare filtered response groups
+                                rather than relying only on overall averages.
+                            </p>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Feedback distributions</h3>
+                            <p>
+                                Examine rating distributions and
+                                recommendation categories to see differences
+                                that a single average can conceal.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <div class="callout">
+                        <strong>Public implementation:</strong>
+                        The Analytics Explorer is a separate synthetic-data
+                        demonstration of the reporting concepts used in
+                        this project. It does not connect to the university's
+                        Qualtrics data or internal Tableau environment.
+                    </div>
 
                 </section>
 
@@ -1032,121 +1107,123 @@
                     <h2>Performance measurement</h2>
 
                     <p>
-
-                        Different metrics provide different perspectives
-                        on student experiences. They should be interpreted
-                        alongside response counts and missing information.
-
+                        Each KPI answers a different question. I distinguish
+                        survey volume from satisfaction and recommendation
+                        measures, because their valid populations and
+                        interpretations are not necessarily the same.
                     </p>
-
 
                     <div class="grid-two">
 
                         <article class="panel">
 
                             <div class="metric-label">
-
                                 SATISFACTION
-
                             </div>
 
                             <h3>Average satisfaction</h3>
 
                             <p>
-
-                                Summarize valid satisfaction ratings
-                                across appointments and service topics.
-
+                                Calculate the mean of valid satisfaction
+                                ratings on the survey scale. Exclude
+                                missing or invalid values rather than
+                                replacing them with zero.
                             </p>
 
                             <div class="formula">
-
-                                Sum of valid ratings / Valid responses
-
+                                Sum of valid ratings / Count of valid ratings
                             </div>
 
-                        </article>
+                            <p style="margin-top:12px;">
+                                Consider the distribution and valid response
+                                count alongside each group mean.
+                            </p>
 
+                        </article>
 
                         <article class="panel">
 
                             <div class="metric-label">
-
                                 RECOMMENDATION
-
                             </div>
 
                             <h3>Net Promoter Score</h3>
 
                             <p>
-
-                                Compare the percentages of promoters
-                                and detractors among valid
-                                recommendation responses.
-
+                                Group valid 0–10 recommendation responses
+                                into promoters (9–10), passives (7–8) and
+                                detractors (0–6).
                             </p>
 
                             <div class="formula">
-
-                                NPS = % Promoters − % Detractors
-
+                                NPS = 100 × (Promoters − Detractors)
+                                / Valid recommendation responses
                             </div>
 
-                        </article>
+                            <p style="margin-top:12px;">
+                                Passives remain in the denominator.
+                                NPS ranges from −100 to +100 and is
+                                reported as a score, not a percentage.
+                            </p>
 
+                        </article>
 
                         <article class="panel">
 
                             <div class="metric-label">
-
-                                ENGAGEMENT
-
+                                FEEDBACK VOLUME
                             </div>
 
                             <h3>Response distributions</h3>
 
                             <p>
-
-                                Explore feedback volume across
-                                service topics and reporting periods.
-
+                                Compare survey response counts by service
+                                topic and reporting period. A count of
+                                submitted surveys is not the number of
+                                unique students or the service utilization
+                                rate. A true response rate requires an
+                                eligible invitation denominator.
                             </p>
 
                         </article>
 
-
                         <article class="panel">
 
                             <div class="metric-label">
-
                                 TIME-BASED ANALYSIS
-
                             </div>
 
                             <h3>Academic-year comparisons</h3>
 
                             <p>
-
-                                Organize reporting periods from
-                                July through June to support
-                                consistent academic-year analysis.
-
+                                Use consistent July–June reporting periods.
+                                Account for differences in valid response
+                                counts and coverage when comparing groups
+                                or reporting periods. Calculate pooled KPIs
+                                from their underlying counts, not unweighted
+                                averages of group-level scores.
                             </p>
 
                         </article>
 
                     </div>
 
+                    <div class="callout">
+                        <strong>Illustrative NPS calculation:</strong>
+                        With 10 fictional valid responses, 6 promoters,
+                        2 passives and 2 detractors, NPS is
+                        100 × (6 − 2) / 10 = +40.
+                        This example does not use university survey data.
+                    </div>
 
                     <div class="callout">
-
-                        <strong>Analytical consideration:</strong>
-
-                        Survey responses may not represent every student
-                        who used career services. Differences in response
-                        volumes and respondent characteristics should
-                        be considered when interpreting comparisons.
-
+                        <strong>Interpretation:</strong>
+                        Survey responses may not represent all service
+                        users. Smaller groups, missing answers and
+                        self-selection can affect observed differences.
+                        These measures describe respondents' reported
+                        experiences; they do not establish the causal
+                        effect of career advising on student outcomes.
                     </div>
 
                 </section>
@@ -1159,70 +1236,89 @@
                     <h2>Understanding qualitative feedback</h2>
 
                     <p>
-
-                        Numerical scores provide a useful measure of
-                        satisfaction, but written feedback can help
-                        explain the experiences behind those scores.
-
+                        The survey contains multiple open-ended prompts.
+                        I use Python text mining and TextBlob sentiment
+                        analysis to explore written responses alongside
+                        the structured metrics, rather than relying
+                        solely on numerical ratings.
                     </p>
-
 
                     <div class="grid-three">
 
                         <article class="panel">
 
-                            <h3>Text preprocessing</h3>
+                            <h3>Text preparation</h3>
 
                             <p>
-
-                                Prepare open-ended responses for
-                                analysis and handle missing or
-                                unusable feedback.
-
+                                Identify nonempty comments, standardize
+                                usable text and retain the prompt context.
+                                Avoid treating missing feedback as neutral.
+                                For sentiment, preserve meaningful wording
+                                such as negation and punctuation.
                             </p>
 
                         </article>
-
 
                         <article class="panel">
 
                             <h3>Sentiment analysis</h3>
 
                             <p>
-
-                                Use TextBlob to examine sentiment
-                                polarity and explore broad
-                                patterns in student comments.
-
+                                Use TextBlob's lexicon-based polarity
+                                score as an exploratory baseline.
+                                Scores range from −1 (negative) to +1
+                                (positive), with zero indicating neutral
+                                polarity under the scoring method.
                             </p>
 
                         </article>
 
-
                         <article class="panel">
 
-                            <h3>Feedback exploration</h3>
+                            <h3>Text visualization</h3>
 
                             <p>
-
-                                Investigate recurring terms and
-                                themes through text visualization
-                                and descriptive analysis.
-
+                                Explore recurring terms using frequency
+                                analysis and word clouds. Interpret
+                                prominent terms in the context of the
+                                relevant question and feedback.
                             </p>
 
                         </article>
 
                     </div>
 
-
                     <div class="callout">
+                        <strong>Methodological limitation:</strong>
+                        TextBlob is a general-purpose sentiment approach,
+                        not a deep learning model trained on university
+                        feedback. It may misinterpret sarcasm, mixed
+                        experiences and domain-specific language.
+                        Frequent words also do not establish validated
+                        themes. Human review is important before using
+                        these exploratory signals in service decisions.
+                    </div>
 
-                        <strong>Model limitation:</strong>
+                    <div class="grid-two" style="margin-top:20px;">
 
-                        Automated sentiment scores may misinterpret
-                        sarcasm, context or mixed feedback. Human review
-                        remains important when interpreting results.
+                        <article class="panel">
+                            <h3>Interpretation</h3>
+                            <p>
+                                Compare written feedback with quantitative
+                                patterns while keeping valid text counts
+                                separate from survey-level response counts.
+                            </p>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Possible next step</h3>
+                            <p>
+                                Review a labeled sample of comments and
+                                compare automated sentiment with human
+                                judgments before adopting more advanced
+                                NLP methods or reporting sentiment as a KPI.
+                            </p>
+                        </article>
 
                     </div>
 
@@ -1236,36 +1332,66 @@
                     <h2>My contribution</h2>
 
                     <p>
-
-                        I work with survey data from Qualtrics,
-                        prepare structured and unstructured responses,
-                        develop performance metrics and build Tableau
-                        dashboards to support career services reporting.
-
+                        This is part of my professional work with
+                        Career &amp; Professional Development at the
+                        University of Denver, rather than a standalone
+                        academic assignment.
                     </p>
 
-                    <p>
+                    <div class="grid-two">
 
-                        My responsibilities also include exploring
-                        qualitative feedback through text analysis
-                        and organizing reporting around academic years
-                        and service categories.
+                        <article class="panel">
+                            <h3>Data preparation</h3>
+                            <p>
+                                Organize Qualtrics survey exports and
+                                prepare structured and open-ended
+                                responses for analysis using Python
+                                and Pandas.
+                            </p>
+                        </article>
 
-                    </p>
+                        <article class="panel">
+                            <h3>Metric development</h3>
+                            <p>
+                                Develop satisfaction, recommendation
+                                and response volume measures for
+                                academic-year and service-topic
+                                comparisons.
+                            </p>
+                        </article>
 
+                        <article class="panel">
+                            <h3>Business intelligence</h3>
+                            <p>
+                                Develop interactive Tableau dashboards
+                                that combine summary indicators,
+                                response distributions and filters.
+                            </p>
+                        </article>
 
-<div class="tech">
+                        <article class="panel">
+                            <h3>Text analytics</h3>
+                            <p>
+                                Apply TextBlob sentiment analysis,
+                                text mining and visual exploration to
+                                help interpret open-ended feedback.
+                            </p>
+                        </article>
 
-    <span>Python</span>
-    <span>Tableau</span>
-    <span>Data Visualization</span>
-    <span>Business Intelligence</span>
-    <span>Text Mining</span>
-    <span>Sentiment Analysis</span>
-    <span>Qualtrics</span>
-    <span>KPI Development</span>
+                    </div>
 
-</div>
+                    <div class="tech">
+                        <span>Python</span>
+                        <span>Pandas</span>
+                        <span>Tableau</span>
+                        <span>Qualtrics</span>
+                        <span>TextBlob</span>
+                        <span>Data Analysis</span>
+                        <span>Data Visualization</span>
+                        <span>Business Intelligence</span>
+                        <span>NLP</span>
+                        <span>KPI Development</span>
+                    </div>
 
                 </section>
 
@@ -1283,55 +1409,54 @@
                             <h3>Performance visibility</h3>
 
                             <p>
-
-                                Make survey metrics easier to
-                                interpret and compare.
-
+                                Provide a consistent view of satisfaction,
+                                recommendation and survey volume across
+                                reporting periods.
                             </p>
 
                         </article>
-
 
                         <article class="panel">
 
                             <h3>Student feedback</h3>
 
                             <p>
-
-                                Help identify recurring concerns
-                                and opportunities for improvement.
-
+                                Surface patterns in written responses
+                                that can guide further investigation
+                                and discussion.
                             </p>
 
                         </article>
-
 
                         <article class="panel">
 
                             <h3>Decision support</h3>
 
                             <p>
-
-                                Provide analytical context for
-                                evaluating career development services.
-
+                                Help stakeholders examine feedback
+                                with appropriate context, including
+                                response counts and limitations.
                             </p>
 
                         </article>
 
                     </div>
 
+                    <div class="callout">
+                        <strong>Future improvements:</strong>
+                        Where the data allows, track metric coverage and
+                        missingness by reporting period, validate sentiment
+                        with a reviewed sample and incorporate invitation
+                        counts to measure survey response rates.
+                    </div>
 
                     <div class="privacy-note">
-
                         <strong>Data privacy:</strong>
-
-                        This portfolio presents analytical methodology
-                        and a synthetic demonstration. No actual student
-                        responses, personally identifiable information
-                        or confidential institutional findings are
-                        published.
-
+                        This case study shares the analytical approach and
+                        a fictional-data demonstration. It does not publish
+                        actual student responses, personally identifiable
+                        information, internal dashboard screenshots or
+                        confidential institutional findings.
                     </div>
 
                 </section>
