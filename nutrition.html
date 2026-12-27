@@ -1585,13 +1585,35 @@
                             </article>
 
                             <article>
-                                <h3>Two custom CNNs</h3>
-                                <p>
-                                    CNN 1: 16→32→64 filters, Dense 32, 25,796 parameters. CNN 2:
-                                    32→64→128→128 filters, Dense 64, 30% dropout, 249,348
-                                    parameters. Both use global average pooling and four linear
-                                    outputs.
-                                </p>
+<h3>Custom CNN architectures</h3>
+
+<p>
+    Two CNN architectures were developed from scratch
+    to investigate how model depth and capacity affect
+    nutritional prediction.
+</p>
+
+<p>
+    <strong>CNN 1:</strong> 16 → 32 → 64 filters,
+    Dense 32 and 25,796 trainable parameters.
+</p>
+
+<p>
+    <strong>CNN 2:</strong> 32 → 64 → 128 → 128 filters,
+    Dense 64, 30% dropout and 249,348 parameters.
+</p>
+
+<p>
+    Both architectures use global average pooling
+    to reduce the dimensionality of extracted features
+    without introducing a large fully connected layer.
+</p>
+
+<p>
+    CNN 2 increases representational capacity while
+    introducing dropout to help control overfitting.
+    Both models use four linear regression outputs.
+</p>
                             </article>
 
                             <article>
