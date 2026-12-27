@@ -1499,13 +1499,28 @@
                     </section>
 
                     <section id="modeling">
-                        <h2>Model design</h2>
-                        <p>
-                            Inspired by my interest in food and nutrition, I wanted to test whether
-                            image features such as shape, texture and arrangement could beat a mean
-                            baseline. This is multi-output regression: four continuous quantities,
-                            not food categories.
-                        </p>
+<h2>Problem formulation & model design</h2>
+
+<p>
+    The objective was to estimate calories, protein,
+    carbohydrates and fat directly from a single meal
+    photograph, without requiring ingredient information
+    or portion measurements as model inputs.
+</p>
+
+<p>
+    I formulated this as a multi-output regression problem,
+    where a convolutional neural network learns shared
+    visual features and predicts four continuous nutritional
+    quantities from a single RGB image.
+</p>
+
+<p>
+    To determine whether visual information improves
+    prediction, I compared custom CNN architectures and
+    pretrained neural networks against a statistical
+    baseline that does not use image information.
+</p>
 <div class="tech">
 
     <span>Python</span>
