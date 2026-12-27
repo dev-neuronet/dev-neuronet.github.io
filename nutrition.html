@@ -1480,11 +1480,20 @@
 
                             <article>
                                 <h3>Leakage prevention</h3>
-                                <p>
-                                    Keep the official test subset unchanged. Group train/validation
-                                    images by collection day to reduce leakage risk; this is not a
-                                    verified physical-plate identifier.
-                                </p>
+<p>
+    Preserved the official test subset for independent
+    model evaluation. The remaining images were divided
+    into training and validation sets by collection day
+    to reduce potential information leakage.
+</p>
+
+<p>
+    Training data was used to learn model parameters,
+    validation data guided model selection and the test
+    set was reserved for final performance evaluation.
+    Collection-day grouping reduces leakage risk but
+    does not guarantee separation of physical plates.
+</p>
                             </article>
 
                             <article>
