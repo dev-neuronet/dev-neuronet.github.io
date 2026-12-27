@@ -54,9 +54,42 @@ const portfolioVideos = {
 
     },
 
-    personalJourney: {
+      personalJourney: {
 
         title: "My Professional Journey",
+        enabled: false,
+        source: "",
+        poster: "",
+        captions: ""
+
+    },
+
+
+    forecastDemo: {
+
+        title: "Watch the Forecasting Studio",
+        enabled: false,
+        source: "",
+        poster: "",
+        captions: ""
+
+    },
+
+
+    nutritionDemo: {
+
+        title: "Watch Live AI Inference",
+        enabled: false,
+        source: "",
+        poster: "",
+        captions: ""
+
+    },
+
+
+    analyticsDemo: {
+
+        title: "Watch the Analytics Explorer",
         enabled: false,
         source: "",
         poster: "",
