@@ -1874,7 +1874,91 @@ necessarily improve generalization.
                             nutrition tracking tool.
                         </div>
                     </section>
+<section id="deployment">
 
+    <h2>Model deployment & browser inference</h2>
+
+    <p>
+        To make the trained model accessible beyond
+        the notebook environment, I converted the
+        selected EfficientNetB0 model from TensorFlow
+        to ONNX and integrated it into a browser-based
+        inference application.
+    </p>
+
+    <div class="pipeline"
+         aria-label="Browser inference pipeline">
+
+        <div>
+            <strong>Image input</strong>
+            User-uploaded photograph
+        </div>
+
+        <div>
+            <strong>Preprocessing</strong>
+            Resize and RGB tensor preparation
+        </div>
+
+        <div>
+            <strong>ONNX Runtime</strong>
+            Local neural network inference
+        </div>
+
+        <div>
+            <strong>Inverse scaling</strong>
+            Nutritional estimates in kcal and grams
+        </div>
+
+    </div>
+
+    <div class="subgrid">
+
+        <article>
+
+            <h3>Model conversion</h3>
+
+            <p>
+                Resolved unexpected normalization inputs
+                during conversion to produce a model
+                with a single image input tensor of
+                shape [1, 224, 224, 3] and a regression
+                output tensor of shape [1, 4].
+            </p>
+
+        </article>
+
+        <article>
+
+            <h3>Numerical validation</h3>
+
+            <p>
+                Compared TensorFlow and ONNX predictions
+                using five representative test inputs.
+                All conversion checks passed, with a
+                maximum observed absolute output
+                difference of 0.002321.
+            </p>
+
+        </article>
+
+        <article>
+
+            <h3>Client-side inference</h3>
+
+            <p>
+                Deployed the model using ONNX Runtime Web
+                and JavaScript. Image preprocessing and
+                prediction execute locally in the
+                browser without sending uploaded meal
+                photographs to an inference server.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+                    
                     <section id="contribution">
                         <h2>My contribution</h2>
 <p>
