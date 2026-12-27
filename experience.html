@@ -772,6 +772,71 @@ main,
 
 }
 
+
+        /* Role-specific responsibilities and readable content */
+
+        .job-copy {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .job-copy .summary {
+            font-size: 16px;
+            line-height: 1.65;
+            color: #344054;
+        }
+
+        .job-copy li {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #344054;
+        }
+
+        .job-copy li strong {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .role-block {
+            padding: 12px 0 4px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .role-block:last-child {
+            border-bottom: 0;
+        }
+
+        .role-block .role {
+            border-bottom: 0;
+            padding: 0 0 7px;
+        }
+
+        .role-block .role strong {
+            color: var(--ink);
+            font-size: 16px;
+        }
+
+        .role-block ul {
+            margin-bottom: 12px;
+        }
+
+        .job-copy .links a {
+            font-size: 14px;
+        }
+
+        @media (max-width: 640px) {
+
+            .job-copy .summary,
+            .job-copy li {
+                font-size: 15px;
+            }
+
+            .hero h1 {
+                font-size: clamp(34px, 10vw, 45px);
+            }
+
+        }
+
 </style>
 
 <link rel="stylesheet" href="portfolio-layout.css?v=2">
@@ -781,9 +846,7 @@ main,
 
 <body>
 
-    <!-- =========================================
-         NAVIGATION
-         ========================================= -->
+    <!-- Navigation -->
 
     <nav class="nav" aria-label="Portfolio navigation">
 
@@ -795,7 +858,9 @@ main,
 
             <div class="nav-links">
 
-                <a href="projects.html">Work</a>
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
 
                 <a href="lab.html">Lab</a>
 
@@ -820,29 +885,23 @@ main,
 
     <main>
 
-        <!-- Breadcrumb -->
-
-       
-
-
-        <!-- =========================================
-             HERO SECTION
-             ========================================= -->
+        <!-- Introduction -->
 
         <header class="hero">
 
             <div>
 
                 <h1>
-                    From engineering to
-                    <span>applied AI.</span>
+                    Professional <span>experience.</span>
                 </h1>
 
                 <p>
-                    More than a decade in technology and
-                    telecommunications, now building on that
-                    experience through applied data science,
-                    machine learning and graduate research.
+                    My current work focuses on data science, machine
+                    learning and analytics. I draw on more than a
+                    decade of technology and engineering experience
+                    when approaching real-world problems involving
+                    data quality, system reliability and business
+                    decisions.
                 </p>
 
             </div>
@@ -852,9 +911,8 @@ main,
                 <strong>Currently</strong>
 
                 <p>
-                    Data Analyst Assistant at the University
-                    of Denver, alongside an MS in Applied
-                    Data Science &amp; AI.
+                    Data Analyst Assistant at the University of Denver,
+                    pursuing an MS in Applied Data Science &amp; AI.
                 </p>
 
             </aside>
@@ -862,9 +920,7 @@ main,
         </header>
 
 
-        <!-- =========================================
-             PROFESSIONAL HIGHLIGHTS
-             ========================================= -->
+        <!-- Professional highlights -->
 
         <div class="evidence">
 
@@ -883,8 +939,7 @@ main,
                 <strong>4.0 GPA</strong>
 
                 <span>
-                    Graduate studies in Applied
-                    Data Science &amp; AI
+                    MS in Applied Data Science &amp; AI
                 </span>
 
             </div>
@@ -902,9 +957,7 @@ main,
         </div>
 
 
-        <!-- =========================================
-             PROFESSIONAL JOURNEY
-             ========================================= -->
+        <!-- Professional journey -->
 
         <div class="section-heading">
 
@@ -914,14 +967,11 @@ main,
 
         </div>
 
-
         <ol class="timeline"
             aria-label="Professional experience in reverse chronological order">
 
 
-            <!-- =====================================
-                 CURRENT ROLE: UNIVERSITY OF DENVER
-                 ===================================== -->
+            <!-- University of Denver -->
 
             <li class="job" style="--node:#2452d8">
 
@@ -943,12 +993,9 @@ main,
 
                     </div>
 
-
                     <div class="job-copy">
 
-                        <h3>
-                            Data Analyst Assistant | Part-time
-                        </h3>
+                        <h3>Data Analyst Assistant | Part-time</h3>
 
                         <p class="organization">
                             University of Denver ·
@@ -956,59 +1003,71 @@ main,
                         </p>
 
                         <p class="summary">
-                            Supporting institutional decision-making
-                            through student career outcomes research,
-                            survey analysis and interactive dashboards.
+                            My work covers graduate career outcomes,
+                            advising activity and survey feedback to
+                            support institutional reporting and help
+                            understand the student experience.
                         </p>
 
                         <ul>
 
                             <li>
-                                Analyze graduate career outcomes by
-                                degree level, internship participation
-                                and career services engagement.
+                                Prepare and validate graduate career
+                                outcomes and engagement records using
+                                Python and Pandas, with attention to
+                                missing information and consistent
+                                definitions.
                             </li>
 
                             <li>
-                                Clean and validate historical records
-                                and survey responses to support
-                                reproducible statistical analysis.
+                                Compare outcome knowledge rates and
+                                positive career outcomes across degree
+                                levels, internships and career service
+                                engagement. Examine differences without
+                                assuming a causal relationship.
                             </li>
 
                             <li>
-                                Develop Tableau dashboards and analyze
-                                qualitative feedback through text mining
-                                and sentiment analysis.
+                                Develop Tableau dashboards for historical
+                                advising activity and survey feedback,
+                                including satisfaction, Net Promoter Score
+                                and academic-year comparisons.
                             </li>
 
                             <li>
-                                Communicate findings through accessible
-                                visualizations for university stakeholders.
+                                Analyze open-ended Qualtrics feedback using
+                                text mining and TextBlob sentiment analysis,
+                                and communicate findings to career services
+                                stakeholders through reports and visualizations.
                             </li>
 
                         </ul>
 
-
                         <div class="tags">
 
                             <span>Python</span>
+                            <span>Pandas</span>
                             <span>Statistics</span>
                             <span>Tableau</span>
                             <span>Qualtrics</span>
-                            <span>Text Analytics</span>
+                            <span>TextBlob</span>
+                            <span>Data Visualization</span>
 
                         </div>
-
 
                         <div class="links">
 
                             <a class="primary"
                                href="career-outcomes.html">
-                                Student outcomes research →
+                                Student career outcomes →
                             </a>
 
                             <a href="career-services.html">
                                 Career services analytics →
+                            </a>
+
+                            <a href="analytics-demo.html">
+                                Explore synthetic dashboard →
                             </a>
 
                         </div>
@@ -1020,9 +1079,7 @@ main,
             </li>
 
 
-            <!-- =====================================
-                 HERCULES INDUSTRIES
-                 ===================================== -->
+            <!-- Hercules Industries -->
 
             <li class="job" style="--node:#4975e3">
 
@@ -1040,7 +1097,6 @@ main,
 
                     </div>
 
-
                     <div class="job-copy">
 
                         <h3>Data Scientist Intern</h3>
@@ -1050,55 +1106,65 @@ main,
                         </p>
 
                         <p class="summary">
-                            Designed a demand-aware inventory
-                            intelligence framework integrating automated
-                            forecasting and machine learning-based
-                            inventory segmentation.
+                            Designed an inventory intelligence framework
+                            that accounts for different demand behaviors
+                            and combines automated forecasting with
+                            machine learning-based inventory segmentation.
+                            The framework provides analytical inputs for
+                            future inventory planning decisions.
                         </p>
 
                         <ul>
 
                             <li>
-                                Developed weekly demand forecasting
-                                across warehouse-item combinations
+                                Built weekly warehouse-item demand
+                                histories and engineered lag, rolling,
+                                seasonality and demand-frequency features
                                 using Snowflake, Snowpark and Python.
                             </li>
 
                             <li>
-                                Evaluated fourteen initial forecasting
-                                approaches; refined the framework to seven
-                                regular-demand models and a two-stage
+                                Explored fourteen forecasting approaches,
+                                narrowed the regular-demand candidate set
+                                to seven models and developed a two-stage
                                 XGBoost strategy for intermittent demand.
                             </li>
 
                             <li>
-                                Implemented rolling RMSE/WAPE ranking,
-                                chronological validation, independent
-                                backtesting and 65-week demand forecasts.
+                                Evaluated competing models using
+                                chronological validation, rolling RMSE/WAPE
+                                rankings and independent backtesting.
+                                Produced 65-week demand forecasts.
                             </li>
 
                             <li>
-                                Combined machine learning-based
-                                behavioral clusters with existing ABC
-                                classifications to support differentiated
-                                inventory planning.
+                                Combined machine learning-based inventory
+                                clusters with existing business
+                                classifications to characterize inventory
+                                items and support differentiated policies.
+                            </li>
+
+                            <li>
+                                Explored how forecast errors over supplier
+                                lead times could inform safety-stock
+                                recommendations and support future inventory
+                                optimization.
                             </li>
 
                         </ul>
-
 
                         <div class="award">
 
                             Best Internship Project Award
 
                             <span>
-                                Presented the project's methodology
-                                and business value to board members,
-                                department heads and HR representatives.
+                                Recognized for the project after presenting
+                                its technical approach and business value
+                                to board members, department heads and
+                                HR representatives.
                             </span>
 
                         </div>
-
 
                         <div class="tags">
 
@@ -1107,21 +1173,21 @@ main,
                             <span>Snowpark</span>
                             <span>XGBoost</span>
                             <span>ARIMA / SARIMA</span>
-                            <span>Time Series</span>
+                            <span>Time-Series Forecasting</span>
+                            <span>Machine Learning</span>
                             <span>Clustering</span>
 
                         </div>
-
 
                         <div class="links">
 
                             <a class="primary"
                                href="forecasting.html">
-                                Explore case study →
+                                Explore forecasting case study →
                             </a>
 
                             <a href="forecast-demo.html">
-                                Demand Intelligence Studio ↗
+                                Demand Intelligence Studio →
                             </a>
 
                         </div>
@@ -1133,9 +1199,7 @@ main,
             </li>
 
 
-            <!-- =====================================
-                 DU TELECOMMUNICATIONS
-                 ===================================== -->
+            <!-- du — Telecommunications & Technology Operations -->
 
             <li class="job previous"
                 style="--node:#8aa3de">
@@ -1154,7 +1218,6 @@ main,
 
                     </div>
 
-
                     <div class="job-copy">
 
                         <h3>
@@ -1168,74 +1231,108 @@ main,
                         </p>
 
                         <p class="summary">
-                            Roles spanning value-added services
-                            engineering, systems administration
-                            and technology operations leadership.
+                            Worked across technology operations, value-added
+                            services engineering and systems administration.
+                            These roles developed my ability to work with
+                            complex systems, diagnose problems using
+                            operational evidence and improve repetitive
+                            processes.
                         </p>
-
 
                         <div class="roles">
 
-                            <div class="role">
+                            <div class="role-block">
 
-                                <strong>VAS Engineer</strong>
+                                <div class="role">
 
-                                <span>
-                                    Dec 2015 – Aug 2025
-                                </span>
+                                    <strong>VAS Engineer</strong>
+
+                                    <span>
+                                        Dec 2015 – Aug 2025
+                                    </span>
+
+                                </div>
+
+                                <ul>
+
+                                    <li>
+                                        Analyzed operational and customer
+                                        service data to monitor KPIs,
+                                        investigate recurring issues and
+                                        identify performance trends.
+                                    </li>
+
+                                    <li>
+                                        Developed Excel macros for routine
+                                        operational tasks, reducing manual
+                                        intervention by up to 40%.
+                                    </li>
+
+                                    <li>
+                                        Supported enterprise systems,
+                                        including Linux-based infrastructure
+                                        and MySQL replication, and investigated
+                                        network and cloud infrastructure
+                                        incidents.
+                                    </li>
+
+                                    <li>
+                                        Worked with technical teams to
+                                        identify root causes, restore
+                                        services and support disaster
+                                        recovery planning.
+                                    </li>
+
+                                </ul>
 
                             </div>
 
+                            <div class="role-block">
 
-                            <div class="role">
+                                <div class="role">
 
-                                <strong>
-                                    Cognitive Operation Team Lead
-                                </strong>
+                                    <strong>
+                                        Cognitive Operation Team Lead
+                                    </strong>
 
-                                <span>
-                                    Dec 2012 – Dec 2015
-                                </span>
+                                    <span>
+                                        Dec 2012 – Dec 2015
+                                    </span>
+
+                                </div>
+
+                                <ul>
+
+                                    <li>
+                                        Led a team of eight responsible
+                                        for day-to-day telecommunications
+                                        and cloud operations, coordinating
+                                        technical incident response.
+                                    </li>
+
+                                    <li>
+                                        Prioritized system improvement
+                                        tasks, allocated work according
+                                        to technical strengths and
+                                        trained colleagues on systems
+                                        and troubleshooting tools.
+                                    </li>
+
+                                </ul>
 
                             </div>
 
                         </div>
 
-
-                        <ul>
-
-                            <li>
-                                Managed and supported enterprise
-                                telecommunications systems and services.
-                            </li>
-
-                            <li>
-                                Analyzed operational KPIs, customer
-                                usage patterns and system performance
-                                data to identify recurring issues.
-                            </li>
-
-                            <li>
-                                Automated repetitive reporting and
-                                operational workflows.
-                            </li>
-
-                            <li>
-                                Coordinated technical teams, incident
-                                response and service reliability across
-                                complex technology environments.
-                            </li>
-
-                        </ul>
-
-
                         <div class="tags">
 
-                            <span>Enterprise Systems</span>
-                            <span>Operational Analytics</span>
-                            <span>Automation</span>
-                            <span>Incident Management</span>
-                            <span>Team Leadership</span>
+                            <span>Operational Data Analysis</span>
+                            <span>Linux</span>
+                            <span>MySQL</span>
+                            <span>Excel Automation</span>
+                            <span>Root-Cause Analysis</span>
+                            <span>System Reliability</span>
+                            <span>Technical Leadership</span>
 
                         </div>
 
@@ -1246,9 +1343,7 @@ main,
             </li>
 
 
-            <!-- =====================================
-                 EARLIER PROFESSIONAL EXPERIENCE
-                 ===================================== -->
+            <!-- Earlier engineering experience -->
 
             <li class="job previous"
                 style="--node:#bdcce5">
@@ -1263,7 +1358,6 @@ main,
 
                     </div>
 
-
                     <div class="job-copy">
 
                         <h3>
@@ -1275,32 +1369,34 @@ main,
                         </p>
 
                         <p class="summary">
-                            Built my engineering foundation through
-                            telecommunications infrastructure,
-                            technical problem solving and
-                            network operations.
+                            Established my engineering foundation in
+                            telecommunications infrastructure, network
+                            operations and technical troubleshooting.
                         </p>
 
                         <ul>
 
                             <li>
-                                Supported core network infrastructure
-                                and telecommunications services.
+                                Supported core network infrastructure,
+                                systems integration and telecommunications
+                                services.
                             </li>
 
                             <li>
-                                Developed experience with systems
-                                integration, troubleshooting and
-                                fault management.
-                            </li>
-
-                            <li>
-                                Worked in complex technical
-                                environments where operational
-                                reliability was essential.
+                                Investigated network faults, developed
+                                structured troubleshooting practices and
+                                worked to maintain service reliability.
                             </li>
 
                         </ul>
+
+                        <div class="tags">
+
+                            <span>Network Engineering</span>
+                            <span>Systems Integration</span>
+                            <span>Fault Management</span>
+
+                        </div>
 
                     </div>
 
@@ -1311,9 +1407,7 @@ main,
         </ol>
 
 
-        <!-- =========================================
-             EDUCATION
-             ========================================= -->
+        <!-- Education -->
 
         <section class="education-section"
                  aria-labelledby="education-title">
@@ -1323,7 +1417,6 @@ main,
                 <h2 id="education-title">Education</h2>
 
             </div>
-
 
             <article class="education-card">
 
@@ -1339,22 +1432,20 @@ main,
 
                 </div>
 
-
                 <div>
 
-                    <h3>
-                        MS in Applied Data Science &amp; AI
-                    </h3>
+                    <h3>MS in Applied Data Science &amp; AI</h3>
 
                     <p class="school">
                         University of Denver
                     </p>
 
                     <p>
-                        GPA: 4.0 · Graduate coursework and
-                        applied projects in machine learning,
-                        deep learning, statistics, programming
-                        and data analytics.
+                        GPA: 4.0 · Graduate studies in programming,
+                        mathematics, statistics, machine learning,
+                        deep learning, databases and data visualization.
+                        Coursework and applied projects complement my
+                        professional data science work.
                     </p>
 
                     <div class="links">
@@ -1363,7 +1454,46 @@ main,
                             Explore academic and applied projects →
                         </a>
 
+                        <a href="skills.html">
+                            View technical skills →
+                        </a>
+
                     </div>
+
+                </div>
+
+            </article>
+
+            <article class="education-card">
+
+                <div>
+
+                    <time class="date" datetime="2009-08">
+                        Aug 2009
+                    </time>
+
+                    <span class="place">
+                        Odisha, India
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Bachelor of Technology in Electronics
+                        &amp; Telecommunication Engineering
+                    </h3>
+
+                    <p class="school">
+                        Biju Patnaik University of Technology
+                    </p>
+
+                    <p>
+                        Engineering degree underpinning my subsequent
+                        work in telecommunications and enterprise
+                        technology systems.
+                    </p>
 
                 </div>
 
@@ -1374,9 +1504,7 @@ main,
     </main>
 
 
-    <!-- =========================================
-         FOOTER
-         ========================================= -->
+    <!-- Footer -->
 
     <footer class="footer">
 
