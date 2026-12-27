@@ -1724,11 +1724,22 @@
                             </table>
                         </div>
                         <div class="callout">
-                            <strong>Finding:</strong> Increasing CNN capacity improved validation
-                            calorie MAE from 82.75 to 80.74 kcal and protein error, but worsened
-                            carbohydrate and fat errors slightly. Fine-tuning helped EfficientNetB0,
-                            not MobileNetV2, in this run. Several design choices changed together,
-                            so no single change can be credited with the improvement.
+                            <strong>Finding:</strong> Increasing CNN capacity reduced validation calorie
+MAE from 82.75 to 80.74 kcal, but did not improve
+every nutritional target.
+
+Fine-tuning reduced EfficientNetB0's validation
+MSE from 0.254938 to 0.245531, whereas MobileNetV2's
+MSE increased from 0.302041 to 0.304660.
+
+Fine-tuned EfficientNetB0 was selected because it
+achieved the lowest validation MSE among the
+evaluated models, not because of its architectural
+complexity or reputation.
+
+These results demonstrate that increasing model
+complexity or fine-tuning pretrained layers does not
+necessarily improve generalization.
                         </div>
                     </section>
 
