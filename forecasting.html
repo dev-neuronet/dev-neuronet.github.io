@@ -190,7 +190,50 @@ main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:1
 <div class="arrow" aria-hidden="true">↓</div><div class="node source"><strong>Integrated inventory intelligence</strong><small>Demand forecasts + differentiated inventory personas</small></div><div class="arrow" aria-hidden="true">↓</div><div class="node source future"><strong>Future inventory optimization</strong><small>Safety stock · reorder points · inventory policies</small><small>Proposed next phase</small></div>
 <p class="arch-caption">Conceptual architecture for the public case study. Proprietary implementations and internal decision rules are omitted.</p>
 </div>
-<div class="triple"><article class="mini-card"><h3>Weekly history</h3><p>Aggregate and validate demand at the warehouse-item level.</p></article><article class="mini-card"><h3>Demand features</h3><p>Lagged demand, rolling statistics, date features, occurrence rates and zero-demand patterns.</p></article><article class="mini-card"><h3>Scalable processing</h3><p>Distributed processing and memory-aware data workflows using Snowflake and Snowpark.</p></article></div>
+<div class="triple">
+
+    <article class="mini-card">
+
+        <h3>Forecasting Granularity</h3>
+
+        <p>
+            Structured historical demand into weekly
+            warehouse-item time series, preserving
+            zero-demand observations to distinguish
+            regular and intermittent demand behavior.
+        </p>
+
+    </article>
+
+
+    <article class="mini-card">
+
+        <h3>Feature Engineering</h3>
+
+        <p>
+            Engineered lag features, rolling statistics,
+            calendar features, demand occurrence rates
+            and zero-demand streaks to capture seasonality,
+            variability and intermittent demand patterns.
+        </p>
+
+    </article>
+
+
+    <article class="mini-card">
+
+        <h3>Memory-Aware Processing</h3>
+
+        <p>
+            Retained large-scale data processing within
+            Snowflake and Snowpark, using Pandas only for
+            smaller datasets or individual time series
+            requiring local statistical model fitting.
+        </p>
+
+    </article>
+
+</div>
 </section>
 <section id="forecasting"><div class="section-header"><h2>Forecasting methodology</h2><p>Rather than applying a single model across all items, the engine routes demand series to eligible candidates based on their behavior.</p></div>
 <div class="panel table-scroll"><table class="routing"><thead><tr><th scope="col">Demand behavior</th><th scope="col">Occurrence rate*</th><th scope="col">Eligible strategies</th></tr></thead><tbody><tr><td>Extremely intermittent</td><td>0–&lt;25%</td><td>Zero-demand baseline vs two-stage XGBoost</td></tr><tr><td>Intermittent</td><td>25–&lt;50%</td><td>Two-stage XGBoost</td></tr><tr><td>Mixed demand</td><td>50–&lt;75%</td><td>Seven regular-demand candidates plus two-stage XGBoost</td></tr><tr><td>Regular demand</td><td>75–100%</td><td>Seven regular-demand candidates</td></tr></tbody></table></div>
