@@ -1497,12 +1497,36 @@
                             </article>
 
                             <article>
-                                <h3>Target scaling</h3>
-                                <p>
-                                    Check for missing, negative or nonfinite labels. Standardize
-                                    each target using training-only means and standard deviations;
-                                    reverse scaling for MAE.
-                                </p>
+<h3>Target standardization</h3>
+
+<p>
+    Calories and macronutrients differ substantially
+    in their numerical scales. Training directly on
+    their original values could allow larger-scale
+    targets to dominate the loss function.
+</p>
+
+<p>
+    Each target was standardized independently using
+    its training-set mean and standard deviation.
+</p>
+
+<p>
+    <strong>Standardization:</strong><br>
+    z = (y − μ) / σ
+</p>
+
+<p>
+    <strong>Inverse transformation:</strong><br>
+    y = z × σ + μ
+</p>
+
+<p>
+    The same training statistics were applied during
+    validation, testing and inference. Predictions
+    were transformed back into kcal and grams for
+    interpretation and performance evaluation.
+</p>
                             </article>
                         </div>
                     </section>
