@@ -1617,13 +1617,35 @@
                             </article>
 
                             <article>
-                                <h3>Transfer learning</h3>
-                                <p>
-                                    Reuse ImageNet features in MobileNetV2 and EfficientNetB0 with a
-                                    shared head: global average pooling, Dense 64, 30% dropout and
-                                    four outputs. Fine-tune upper layers with batch normalization
-                                    frozen.
-                                </p>
+<h3>Transfer learning & fine-tuning</h3>
+
+<p>
+    MobileNetV2 and EfficientNetB0 were selected as
+    pretrained feature extractors to investigate whether
+    knowledge learned from ImageNet could improve
+    prediction on a relatively small meal image dataset.
+</p>
+
+<p>
+    <strong>Frozen backbone:</strong>
+    Preserve pretrained convolutional weights and
+    train only the custom regression head.
+</p>
+
+<p>
+    <strong>Fine-tuned backbone:</strong>
+    Unfreeze selected upper layers and continue
+    training at a lower learning rate to adapt
+    visual features to the nutritional prediction task.
+</p>
+
+<p>
+    Both architectures use a shared regression head
+    consisting of global average pooling, Dense 64,
+    30% dropout and four linear outputs.
+    Batch normalization layers remain frozen
+    during fine-tuning.
+</p>
                             </article>
                         </div>
                     </section>
