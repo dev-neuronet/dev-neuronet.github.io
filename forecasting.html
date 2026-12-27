@@ -295,7 +295,33 @@ main{max-width:1370px;margin:auto;padding:44px 30px 85px}.breadcrumb{font-size:1
 </div>
 <h3 style="font-size:21px;letter-spacing:-.5px;margin:25px 0 10px">Two-stage forecasting for intermittent demand</h3>
 <div class="two-stage"><article class="mini-card"><h3>Stage 1 · Occurrence</h3><p>XGBoost classification estimates whether demand is likely to occur.</p></article><div class="join" aria-hidden="true">→</div><article class="mini-card"><h3>Stage 2 · Quantity</h3><p>XGBoost regression estimates quantity on positive-demand observations.</p></article><div class="join" aria-hidden="true">→</div><article class="mini-card"><h3>Threshold gate</h3><p>Return the quantity forecast when the occurrence probability meets the threshold; otherwise predict zero.</p></article></div>
-<p class="body-copy">Separating demand occurrence from positive-demand quantity addresses a fundamental difficulty of sparse demand: many weeks have no transactions, but the weeks when demand occurs still need useful quantity estimates.</p>
+<p class="body-copy">
+
+    In highly intermittent demand series, a conventional
+    regression model can be influenced by the large number
+    of zero-demand observations, potentially underestimating
+    demand when it actually occurs.
+
+    I separated the forecasting problem into two distinct
+    learning tasks: binary classification to estimate demand
+    occurrence and regression trained on positive-demand
+    observations to estimate demand quantity.
+
+</p>
+
+<p class="body-copy">
+
+    This approach introduces an important trade-off.
+    A higher occurrence probability threshold can reduce
+    unnecessary forecasts but may miss genuine demand events.
+
+    A lower threshold can capture more demand events but
+    increase false-positive forecasts.
+
+    Segment-specific threshold optimization remains an
+    opportunity for further improvement.
+
+</p>
 </section>
 <section id="validation"><div class="section-header"><h2>Model validation and selection</h2><p>Preserving time order was essential to evaluate model performance without training on future observations.</p></div>
 <div class="workflow"><article><strong>Rolling validation</strong><p>Compare eligible models on chronological 13-week forecast windows. Use the same validation periods for each competing model within a series.</p></article><article><strong>Recursive features</strong><p>Forecast weeks sequentially, updating dependent lag features using previous predictions rather than actual future demand.</p></article><article><strong>Rank-based selection</strong><p>Rank models on RMSE and WAPE, then combine the ranks with equal weighting. Lower combined rank is preferred.</p></article><article><strong>Final backtesting</strong><p>Check performance on a separate 13-week holdout without using those results to select the winner.</p></article><article><strong>Future forecast</strong><p>Refit with available history after evaluation, then produce a 65-week demand forecast.</p></article></div>
