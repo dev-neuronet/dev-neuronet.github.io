@@ -1652,12 +1652,28 @@
 
                     <section id="validation">
                         <h2>Training &amp; model selection</h2>
-                        <p>
-                            All neural networks used MSE on four standardized targets to balance
-                            their different units and give larger errors more weight. Checkpoints
-                            and model selection used validation MSE; final MAE was reported in kcal
-                            and grams on the held-out test set.
-                        </p>
+<p>
+    Mean Squared Error (MSE) was used as the training
+    loss function across all four standardized targets.
+    Standardization reduces the influence of differences
+    in target scales, while squaring prediction errors
+    places greater emphasis on larger deviations.
+</p>
+
+<p>
+    Model selection and checkpoint saving were based
+    on validation MSE rather than test performance.
+    This preserves the held-out test set for independent
+    evaluation of the selected model.
+</p>
+
+<p>
+    Mean Absolute Error (MAE) was used for reporting
+    final performance after reversing standardization.
+    Unlike standardized MSE, MAE provides an interpretable
+    average absolute prediction error in the original
+    units of kcal and grams.
+</p>
                         <div class="subgrid">
                             <article>
                                 <h3>Optimization</h3>
