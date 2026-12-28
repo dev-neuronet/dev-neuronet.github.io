@@ -222,11 +222,9 @@
 
             </div>
 
-            <a href="https://policies.google.com/privacy"
-               target="_blank"
-               rel="noopener noreferrer">
-                Google Privacy Policy
-            </a>
+<a href="privacy.html">
+    Website Privacy Notice
+</a>
 
         </div>
 
