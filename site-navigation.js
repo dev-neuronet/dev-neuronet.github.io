@@ -2,6 +2,9 @@
 
 (function () {
 
+
+    /* Navigation configuration */
+
     const navigationItems = [
 
         { label: "Home", href: "index.html" },
@@ -19,7 +22,11 @@
         ".studio-nav-links, .nav-links"
     );
 
+
     if (!navigation) return;
+
+
+    const navBar = navigation.parentElement;
 
 
     const existingLinks = Array.from(
@@ -27,111 +34,147 @@
     );
 
 
-const currentPage =
-    window.location.pathname.split("/").pop()
-    || "index.html";
+    const currentPage =
+        window.location.pathname.split("/").pop()
+        || "index.html";
 
 
-const parentSections = {
+    const parentSections = {
 
-    "forecasting.html": "Projects",
-    "nutrition.html": "Projects",
-    "career-outcomes.html": "Projects",
-    "career-services.html": "Projects",
+        "forecasting.html": "Projects",
+        "nutrition.html": "Projects",
+        "career-outcomes.html": "Projects",
+        "career-services.html": "Projects",
 
-    "forecast-demo.html": "Lab",
-    "nutrition-demo.html": "Lab",
-    "analytics-demo.html": "Lab"
+        "forecast-demo.html": "Lab",
+        "nutrition-demo.html": "Lab",
+        "analytics-demo.html": "Lab"
 
-};
-
-
-const fragment = document.createDocumentFragment();
+    };
 
 
-navigationItems.forEach(function (item) {
-
-    const existing = existingLinks.find(
-        link => link.textContent.trim() === item.label
-    );
+    const fragment = document.createDocumentFragment();
 
 
-    const link = existing
-        ? existing.cloneNode(true)
-        : document.createElement("a");
+    /* Generate navigation links */
+
+    navigationItems.forEach(function (item) {
 
 
-    link.href = item.href;
+        const existing = existingLinks.find(
 
-    link.textContent = item.label;
+            link => link.textContent.trim() === item.label
 
-
-    const isCurrentPage = currentPage === item.href;
-
-    const isParentSection =
-        parentSections[currentPage] === item.label;
+        );
 
 
-    link.classList.toggle(
-        "active",
-        (isCurrentPage || isParentSection)
-        && item.label !== "Contact"
-    );
+        const link = existing
+
+            ? existing.cloneNode(true)
+
+            : document.createElement("a");
 
 
-    if (isCurrentPage) {
+        link.href = item.href;
 
-        link.setAttribute("aria-current", "page");
-
-    } else if (isParentSection) {
-
-        link.setAttribute("aria-current", "location");
-
-    } else {
-
-        link.removeAttribute("aria-current");
-
-    }
+        link.textContent = item.label;
 
 
-    fragment.appendChild(link);
+        const isCurrentPage =
+            currentPage === item.href;
 
-});
+
+        const isParentSection =
+            parentSections[currentPage] === item.label;
+
+
+        link.classList.toggle(
+
+            "active",
+
+            (isCurrentPage || isParentSection)
+            && item.label !== "Contact"
+
+        );
+
+
+        if (isCurrentPage) {
+
+
+            link.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+
+        } else if (isParentSection) {
+
+
+            link.setAttribute(
+                "aria-current",
+                "location"
+            );
+
+
+        } else {
+
+
+            link.removeAttribute("aria-current");
+
+
+        }
+
+
+        fragment.appendChild(link);
+
+
+    });
 
 
     navigation.replaceChildren(fragment);
 
 
-    /* Responsive navigation */
+    /* Responsive navigation initialization */
 
-    const responsiveStyle =
-        document.createElement("link");
+    function initializeResponsiveNavigation() {
 
-    responsiveStyle.rel = "stylesheet";
-
-    responsiveStyle.href =
-        "site-navigation.css?v=1";
-
-
-    responsiveStyle.addEventListener("load", function () {
-
-        const navBar = navigation.parentElement;
 
         navigation.id =
             navigation.id || "site-navigation-links";
 
+
         navigation.classList.add("site-menu-links");
 
 
-        const menuButton = document.createElement("button");
+        /* Reuse existing menu button when available */
+
+        let menuButton = navBar.querySelector(
+            ".site-menu-toggle"
+        );
+
+
+        if (!menuButton) {
+
+
+            menuButton = document.createElement("button");
+
+            navigation.before(menuButton);
+
+
+        }
+
 
         menuButton.type = "button";
 
         menuButton.className = "site-menu-toggle";
 
+
         menuButton.setAttribute(
+
             "aria-controls",
+
             navigation.id
+
         );
 
 
@@ -144,19 +187,38 @@ navigationItems.forEach(function (item) {
 
         const label = document.createElement("span");
 
-        menuButton.append(icon, label);
+        label.className = "site-menu-label";
 
+
+        menuButton.replaceChildren(icon, label);
+
+
+        /* Open or close mobile menu */
 
         function setMenuOpen(open) {
 
-            navigation.classList.toggle("is-open", open);
 
-            menuButton.setAttribute(
-                "aria-expanded",
-                String(open)
+            navigation.classList.toggle(
+                "is-open",
+                open
             );
 
-            label.textContent = open ? "Close" : "Menu";
+
+            menuButton.setAttribute(
+
+                "aria-expanded",
+
+                String(open)
+
+            );
+
+
+            label.textContent = open
+
+                ? "Close"
+
+                : "Menu";
+
 
         }
 
@@ -166,46 +228,119 @@ navigationItems.forEach(function (item) {
 
         menuButton.addEventListener("click", function () {
 
+
             setMenuOpen(
+
                 menuButton.getAttribute("aria-expanded")
                 !== "true"
+
             );
+
 
         });
 
 
+        /* Keyboard accessibility */
+
         navBar.addEventListener("keydown", function (event) {
 
+
             if (
+
                 event.key === "Escape" &&
-                menuButton.getAttribute("aria-expanded") === "true"
+
+                menuButton.getAttribute("aria-expanded")
+                === "true"
+
             ) {
+
 
                 setMenuOpen(false);
 
                 menuButton.focus();
 
+
             }
+
 
         });
 
 
+        /* Reset menu when screen size changes */
+
         window.matchMedia("(max-width: 1050px)")
+
             .addEventListener("change", function () {
 
+
                 setMenuOpen(false);
+
 
             });
 
 
-        navigation.before(menuButton);
-
         navBar.classList.add("site-menu-ready");
 
-    }, { once: true });
+
+    }
 
 
-    document.head.appendChild(responsiveStyle);
+    /* Check whether stylesheet already exists */
+
+    const existingStylesheet = Array.from(
+
+        document.querySelectorAll('link[rel="stylesheet"]')
+
+    ).find(function (stylesheet) {
+
+
+        return new URL(
+
+            stylesheet.href,
+
+            document.baseURI
+
+        ).pathname.endsWith("/site-navigation.css");
+
+
+    });
+
+
+    if (existingStylesheet) {
+
+
+        initializeResponsiveNavigation();
+
+
+    } else {
+
+
+        const responsiveStyle =
+            document.createElement("link");
+
+
+        responsiveStyle.rel = "stylesheet";
+
+
+        responsiveStyle.href =
+            "site-navigation.css?v=1";
+
+
+        responsiveStyle.addEventListener(
+
+            "load",
+
+            initializeResponsiveNavigation,
+
+            { once: true }
+
+        );
+
+
+        document.head.appendChild(responsiveStyle);
+
+
+    }
 
 
 })();
