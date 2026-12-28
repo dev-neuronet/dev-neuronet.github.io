@@ -1,0 +1,200 @@
+/* =========================================
+   ANALYTICS PREFERENCES
+   ========================================= */
+
+
+/* Floating consent panel */
+
+.analytics-consent {
+
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 1000;
+
+    width: min(420px, calc(100vw - 48px));
+
+    box-sizing: border-box;
+
+    padding: 24px;
+
+    background: #ffffff;
+    color: #273447;
+
+    border: 1px solid #d6dce6;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 40px rgba(20, 32, 51, 0.12);
+
+    font-family: inherit;
+
+}
+
+
+.analytics-consent[hidden] {
+
+    display: none !important;
+
+}
+
+
+.analytics-consent h2 {
+
+    margin: 0 0 12px;
+
+    color: #142033;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+
+}
+
+
+.analytics-consent p {
+
+    margin: 0 0 18px;
+
+    color: #465469;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+}
+
+
+/* Consent buttons */
+
+.analytics-consent-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+}
+
+
+.analytics-consent-actions button {
+
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: #edf1f8;
+    color: #2347b8;
+
+    border: 1px solid #cdd7e8;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+
+.analytics-consent-actions button:hover {
+
+    background: #dce5f5;
+
+}
+
+
+/* Privacy policy link */
+
+.analytics-consent a {
+
+    color: #465469;
+
+    font-size: 12px;
+
+    text-decoration: underline;
+
+}
+
+
+/* Permanent footer preference control */
+
+.analytics-preferences-button {
+
+    background: transparent;
+
+    border: none;
+
+    padding: 6px 0;
+
+    color: inherit;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+}
+
+
+/* Keyboard accessibility */
+
+.analytics-consent button:focus-visible,
+
+.analytics-consent a:focus-visible,
+
+.analytics-preferences-button:focus-visible {
+
+    outline: 2px solid #2855dd;
+
+    outline-offset: 4px;
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .analytics-consent {
+
+        right: 12px;
+
+        bottom: max(
+            12px,
+            env(safe-area-inset-bottom)
+        );
+
+        width: calc(100vw - 24px);
+
+        padding: 18px;
+
+        max-height: 80vh;
+
+        overflow-y: auto;
+
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .analytics-consent-actions button {
+
+        transition: none;
+
+    }
+
+}
