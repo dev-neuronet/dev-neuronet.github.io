@@ -198,3 +198,51 @@
     }
 
 }
+
+/* Footer privacy and analytics controls */
+
+.analytics-footer-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    max-width: 100%;
+
+    padding: 12px 24px 20px;
+
+    color: #465469;
+
+}
+
+
+.analytics-footer-links a,
+
+.analytics-footer-links button {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+.analytics-footer-links a:hover,
+
+.analytics-footer-links button:hover {
+
+    color: #2855dd;
+
+    text-decoration: underline;
+
+}
