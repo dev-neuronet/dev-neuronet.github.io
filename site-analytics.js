@@ -281,7 +281,9 @@
 
             showPanel(false);
 
-            preferencesButton.focus();
+           preferencesButton.focus({
+    preventScroll: true
+});
 
         });
 
@@ -295,7 +297,9 @@
 
             showPanel(false);
 
-            preferencesButton.focus();
+preferencesButton.focus({
+    preventScroll: true
+});
 
         });
 
@@ -308,10 +312,27 @@
     );
 
 
-    const footer = document.querySelector("footer");
+const footer = document.querySelector("footer");
 
-    (footer || document.body)
-        .appendChild(preferencesButton);
+
+const privacyLink = document.createElement("a");
+
+privacyLink.href = "privacy.html";
+
+privacyLink.className = "analytics-preferences-button";
+
+privacyLink.textContent = "Privacy";
+
+
+const footerLinks = document.createElement("div");
+
+footerLinks.className = "analytics-footer-links";
+
+footerLinks.append(privacyLink, preferencesButton);
+
+
+(footer || document.body)
+    .appendChild(footerLinks);
 
     document.body.appendChild(panel);
 
